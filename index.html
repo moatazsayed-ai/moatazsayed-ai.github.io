@@ -220,16 +220,17 @@ html[dir=rtl] .step{padding:26px 0 10px clamp(12px,2vw,28px)}
 .btn.ghost{border-color:var(--hl);color:var(--hi)}
 .btn.ghost:hover{border-color:var(--hi);background:none;color:var(--hi)}
 /* about */
-.abt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,88px);align-items:center}
+#about{padding-top:clamp(40px,5vw,72px)}
+.abt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,88px);align-items:start}
 .abt .ph{margin:0;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--tile)}
 .abt .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.abx .lbl{display:block;font:500 13px var(--brandf);letter-spacing:.12em;text-transform:uppercase;color:var(--sig);margin-bottom:18px}
+.abx .lbl{display:block;font:500 13px var(--brandf);letter-spacing:.12em;text-transform:uppercase;color:var(--sig);margin-bottom:14px}
 html[lang=ar] .abx .lbl{letter-spacing:0;font:600 15px var(--body)}
-.abx h2{font-size:clamp(40px,4.6vw,76px);line-height:1.05;max-width:12em}
+.abx h2{font-size:clamp(36px,3.8vw,62px);line-height:1.05;max-width:13em}
 html[lang=ar] .abx h2{line-height:1.25}
-.abx p{color:var(--mute);font-size:clamp(17px,1.4vw,19px);max-width:34em;margin:22px 0 20px}
-.abx ul{list-style:none;padding:0;margin:0 0 28px;border-top:1px solid var(--rule);max-width:34em}
-.abx li{padding:12px 0;border-bottom:1px solid var(--rule);font-weight:500;display:flex;gap:12px}
+.abx p{color:var(--mute);font-size:clamp(16px,1.3vw,18px);line-height:1.65;max-width:36em;margin:16px 0 18px}
+.abx ul{list-style:none;padding:0;margin:0 0 22px;border-top:1px solid var(--rule);max-width:34em}
+.abx li{padding:10px 0;border-bottom:1px solid var(--rule);font-weight:500;display:flex;gap:12px}
 .abx li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sig);flex:none;margin-top:.55em}
 /* brief */
 .brief{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px clamp(24px,4vw,64px);margin-top:clamp(30px,4vw,56px);padding-top:26px;border-top:1px solid var(--rule);scroll-margin-top:90px}
