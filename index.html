@@ -63,6 +63,27 @@ p{margin:0}
 .hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;background:none;pointer-events:none}
 html[dir=rtl] .hero::before{inset:-40% auto auto -10%}
 .hero .wrap{position:relative}
+.stage{position:relative;isolation:isolate;min-height:clamp(560px,82vh,900px);display:flex;flex-direction:column}
+.stage > .wrap{flex:1;display:flex;flex-direction:column;width:100%}
+.stage .mega{margin-top:auto}
+.hvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity 1.2s ease}
+.hvid.on{opacity:1}
+.stage::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,18,18,.72) 0%,rgba(18,18,18,.28) 34%,rgba(18,18,18,.42) 62%,#121212 100%),linear-gradient(90deg,rgba(18,18,18,.55),transparent 65%)}
+html[dir=rtl] .stage::after{background:linear-gradient(180deg,rgba(18,18,18,.72) 0%,rgba(18,18,18,.28) 34%,rgba(18,18,18,.42) 62%,#121212 100%),linear-gradient(270deg,rgba(18,18,18,.55),transparent 65%)}
+.rec{position:absolute;inset-inline-end:max(4.5vw,18px);bottom:clamp(18px,2.4vw,30px);margin:0;display:flex;align-items:center;gap:8px;font:500 12px var(--brandf);letter-spacing:.06em;color:rgba(241,236,227,.72)}
+html[lang=ar] .rec{font:500 13px var(--body);letter-spacing:0}
+.rec i{width:8px;height:8px;border-radius:50%;background:#E0432B;animation:recb 1.6s steps(2,start) infinite}
+@keyframes recb{to{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.rec i{animation:none}}
+@media(max-width:700px){.rec{position:static;margin:-8px 0 22px;font-size:11.5px}.stage{min-height:clamp(560px,78vh,760px)}}
+/* concept lab */
+.lab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px clamp(24px,4vw,64px);align-items:end;margin-top:clamp(40px,6vw,88px);padding:clamp(28px,4vw,48px) 0 clamp(8px,1.5vw,16px);border-top:2px solid var(--ink)}
+.lab .lbl{grid-column:1/-1;display:flex;align-items:center;gap:10px;font:500 13px var(--brandf);letter-spacing:.14em;text-transform:uppercase;color:var(--sig)}
+.lab .lbl::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sig)}
+.lab h3{font-size:clamp(34px,3.6vw,58px);line-height:1.06}
+html[lang=ar] .lab h3{line-height:1.25}
+.lab p{color:var(--mute);font-size:clamp(16px,1.3vw,18px);max-width:34em;margin:0}
+@media(max-width:800px){.lab{grid-template-columns:minmax(0,1fr)}}
 .hmeta{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:clamp(22px,3vw,36px) 0 18px;border-bottom:1px solid var(--hl)}
 .who{display:flex;align-items:center;gap:12px}
 .who .av{width:56px;height:24px;display:grid;place-items:center;color:var(--hi);flex:none}.who .av svg{width:100%;height:100%}
@@ -377,9 +398,13 @@ label.f{display:block;margin:14px 0 5px;font-weight:600;font-size:14px}
 
 <main>
 <section class="hero" id="hero">
+  <div class="stage">
+  <video class="hvid" muted loop playsinline preload="none" poster="films/hero-poster.jpg" aria-hidden="true"></video>
   <div class="wrap">
     <div class="hmeta"><div class="who"><span class="av" id="av"></span><div><b id="kName"></b><span id="kRole"></span></div></div><span class="live"><i></i><span data-t="avail"></span></span></div>
     <h1 class="mega" id="headline"></h1>
+    <p class="rec"><i></i><span data-t="recCap"></span></p>
+  </div>
   </div>
   <div class="strip" aria-label="work"><div class="track" id="track"></div></div>
   <div class="wrap"><div class="hfoot"><div><p id="pitch"></p></div><div class="hcta"><a class="btn go" href="#brief"><span data-t="start"></span><span class="arr"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="btn ghost" href="#work"><span data-t="seeWork"></span><span class="arr"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div></div>
@@ -444,12 +469,12 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paras = s => String(s||'').split(/\n+/).filter(Boolean).map(p => '<p>'+esc(p)+'</p>').join('');
 const T = {
- ar:{start:'ابدأ مشروعك',aboutL:'عن معتز',bH:'ابدأ مشروعك في 3 أسئلة.',bSub:'جاوب بسرعة، وهيتفتح واتساب برسالة جاهزة فيها كل التفاصيل.',bQ1:'محتاج إيه؟',bQ2:'البراند إيه، وبيعمل إيه؟',bQ2p:'مثلاً: كافيه في الرياض، عايزين نعلن عن منيو الشتا',bQ3:'عايزه إمتى؟',bO1:['فيلم إعلاني','فيلم إيموشنال للبراند','فيديوهات UGC','حملة سوشيال','فيديو لمنتج أو تطبيق','موقع أو UI/UX','لسه مش متأكد'],bO3:['خلال أسبوعين','خلال شهر','لسه بخطط'],bNote:'الرسالة بتتفتح عندك الأول، وتقدر تعدّلها قبل ما تبعتها.',bWa:'ابعت على واتساب',bMail:'ابعت إيميل',bHi:'أهلاً معتز، شفت البورتفوليو بتاعك.',bL1:'محتاج',bL2:'البراند',bL3:'الوقت',conceptNote:'مشروع Concept بمبادرة شخصية لعرض الفكرة وطريقة الشغل، ومش بتكليف من {b}. الأسماء والعلامات التجارية ملك أصحابها.',footConcept:'المشاريع المكتوب عليها Concept مبادرات شخصية ومش بتكليف من البراندات.',concept:'Concept',conceptFor:'مشروع Concept لـ',market:'لبراندات في مصر والخليج',flag:'المشروع الأبرز',how:'اتعمل إزاي',tools:'الأدوات',certsH:'شهادات',verify:'تحقق من الشهادة ↗',cpPhone:'انسخ الرقم',cpMail:'انسخ الإيميل',cpDone:'اتنسخ',ctaCase:'عجبك الشغل؟ يلا نعمل فيلمك.',waBtn:'كلّمني واتساب',mailBtn:'ابعت إيميل',reelErr:'الفيلم ما اشتغلش هنا.',reel:'Play reel • Play reel • Play reel • ',reelL:'شغّل الشوريل',work:'الأعمال',approach:'طريقة الشغل',contact:'تواصل',avail:'متاح لمشاريع جديدة',seeWork:'شوف الأعمال',workedWith:'اشتغلت مع',selected:'أعمال مختارة',all:'الكل',
+ ar:{start:'ابدأ مشروعك',aboutL:'عن معتز',recCap:'لقطات من أفلام إفهم وSKAWR · كلها متعملة بالـ AI',labH:'أفكار لبراندات شدّتني، عملتها من غير ما حد يطلبها.',labP:'ده المعمل بتاعي: باخد براند، وأدور على فكرة تستاهل، وأعملها كاملة زي ما كنت هسلّمها لعميل. مش بتكليف من البراندات، لكنها معمولة من الأول للآخر بنفس مستوى شغل العملاء.',bH:'ابدأ مشروعك في 3 أسئلة.',bSub:'جاوب بسرعة، وهيتفتح واتساب برسالة جاهزة فيها كل التفاصيل.',bQ1:'محتاج إيه؟',bQ2:'البراند إيه، وبيعمل إيه؟',bQ2p:'مثلاً: كافيه في الرياض، عايزين نعلن عن منيو الشتا',bQ3:'عايزه إمتى؟',bO1:['فيلم إعلاني','فيلم إيموشنال للبراند','فيديوهات UGC','حملة سوشيال','فيديو لمنتج أو تطبيق','موقع أو UI/UX','لسه مش متأكد'],bO3:['خلال أسبوعين','خلال شهر','لسه بخطط'],bNote:'الرسالة بتتفتح عندك الأول، وتقدر تعدّلها قبل ما تبعتها.',bWa:'ابعت على واتساب',bMail:'ابعت إيميل',bHi:'أهلاً معتز، شفت البورتفوليو بتاعك.',bL1:'محتاج',bL2:'البراند',bL3:'الوقت',conceptNote:'من الـ Concept Lab: فكرة عملتها بمبادرة شخصية لـ {b}، ومش بتكليف منهم. الأسماء والعلامات التجارية ملك أصحابها.',footConcept:'مشاريع الـ Concept Lab مبادرات شخصية ومش بتكليف من البراندات.',concept:'Concept Lab',conceptFor:'Concept Lab لـ',market:'لبراندات في مصر والخليج',flag:'المشروع الأبرز',how:'اتعمل إزاي',tools:'الأدوات',certsH:'شهادات',verify:'تحقق من الشهادة ↗',cpPhone:'انسخ الرقم',cpMail:'انسخ الإيميل',cpDone:'اتنسخ',ctaCase:'عجبك الشغل؟ يلا نعمل فيلمك.',waBtn:'كلّمني واتساب',mailBtn:'ابعت إيميل',reelErr:'الفيلم ما اشتغلش هنا.',reel:'Play reel • Play reel • Play reel • ',reelL:'شغّل الشوريل',work:'الأعمال',approach:'طريقة الشغل',contact:'تواصل',avail:'متاح لمشاريع جديدة',seeWork:'شوف الأعمال',workedWith:'اشتغلت مع',selected:'أعمال مختارة',all:'الكل',
   approachH:'من فكرة واحدة لفيلم كامل، بالذكاء الاصطناعي.',services:'الخدمات',viewCase:'شوف المشروع',video:'فيلم',client:'العميل',year:'السنة',type:'المجال',deliv:'التسليمات',idea:'الفكرة',
   next:'المشروع اللي بعده',back:'رجوع',copy:'انسخ اللينك',copied:'اتنسخ اللينك',copyFail:'انسخ اللينك من شريط العنوان',top:'لفوق ↑',empty:'مفيش أعمال في التصنيف ده لسه.',
   ctaH:'يلا نعمل\nحاجة <em>تتشاف.</em>',noContact:'بيانات التواصل هتظهر هنا بعد ما تضيفها من لوحة التحكم.',wa:'واتساب',mail:'إيميل',ig:'إنستجرام',sep:'، ',portfolio:'بورتفوليو',
   steps:[['الفكرة والسكريبت','بريف واضح، فكرة واحدة قوية، وسكريبت متوقّت بالثانية.','img/cm-moods.jpg'],['اللقطات بالـ AI','كل مشهد بيتولّد ويتظبط لقطة لقطة: نفس الأبطال، نفس الإضاءة، نفس العالم.','img/efham-4.jpg'],['الصوت','فويس أوفر بلهجة الجمهور، ومزيكا ومؤثرات معمولة للفيلم ده بالذات.','img/efham-5.jpg'],['المونتاج والتسليم','مونتاج وموشن، وتسليم 21:9 وكل المقاسات اللي المنصات محتاجاها.','films/cin-aqar.jpg']]},
- en:{start:'Start a project',aboutL:'About Moataz',bH:'Start a project in 3 questions.',bSub:'Answer quickly and WhatsApp opens with a ready message holding the details.',bQ1:'What do you need?',bQ2:'What is the brand, and what does it do?',bQ2p:'e.g. a café in Riyadh launching a winter menu',bQ3:'When do you need it?',bO1:['Ad film','Emotional brand film','UGC videos','Social campaign','Product or app video','Website or UI/UX','Not sure yet'],bO3:['Within 2 weeks','Within a month','Just planning'],bNote:'The message opens on your side first, so you can edit it before sending.',bWa:'Send on WhatsApp',bMail:'Send by email',bHi:'Hi Moataz, I saw your portfolio.',bL1:'Need',bL2:'Brand',bL3:'Timing',conceptNote:'A self-initiated concept project made to show the idea and the process. Not commissioned by {b}. Names and trademarks belong to their owners.',footConcept:'Projects marked Concept are self-initiated and not commissioned by the brands.',concept:'Concept',conceptFor:'Concept project for',market:'For brands in Egypt & the Gulf',flag:'Featured',how:'How it was made',tools:'Tools',certsH:'Certificates',verify:'Verify certificate ↗',cpPhone:'Copy number',cpMail:'Copy email',cpDone:'Copied',ctaCase:'Liked this? Let’s make yours.',waBtn:'WhatsApp me',mailBtn:'Email me',reelErr:'The film couldn’t play here.',reel:'Play reel • Play reel • Play reel • ',reelL:'Play showreel',work:'Work',approach:'Approach',contact:'Contact',avail:'Available for new projects',seeWork:'See the work',workedWith:'Worked with',selected:'Selected work',all:'All',
+ en:{start:'Start a project',aboutL:'About Moataz',recCap:'Frames from the Efham and SKAWR films · all made with AI',labH:'Ideas for brands that caught my eye, made without anyone asking.',labP:'This is my lab: I take a brand, find an idea worth making, and produce it in full, the way I would deliver it to a client. Not commissioned by the brands, but made start to finish to the same standard as client work.',bH:'Start a project in 3 questions.',bSub:'Answer quickly and WhatsApp opens with a ready message holding the details.',bQ1:'What do you need?',bQ2:'What is the brand, and what does it do?',bQ2p:'e.g. a café in Riyadh launching a winter menu',bQ3:'When do you need it?',bO1:['Ad film','Emotional brand film','UGC videos','Social campaign','Product or app video','Website or UI/UX','Not sure yet'],bO3:['Within 2 weeks','Within a month','Just planning'],bNote:'The message opens on your side first, so you can edit it before sending.',bWa:'Send on WhatsApp',bMail:'Send by email',bHi:'Hi Moataz, I saw your portfolio.',bL1:'Need',bL2:'Brand',bL3:'Timing',conceptNote:'From the Concept Lab: a self-initiated idea for {b}, not commissioned by them. Names and trademarks belong to their owners.',footConcept:'Concept Lab projects are self-initiated and not commissioned by the brands.',concept:'Concept Lab',conceptFor:'Concept Lab for',market:'For brands in Egypt & the Gulf',flag:'Featured',how:'How it was made',tools:'Tools',certsH:'Certificates',verify:'Verify certificate ↗',cpPhone:'Copy number',cpMail:'Copy email',cpDone:'Copied',ctaCase:'Liked this? Let’s make yours.',waBtn:'WhatsApp me',mailBtn:'Email me',reelErr:'The film couldn’t play here.',reel:'Play reel • Play reel • Play reel • ',reelL:'Play showreel',work:'Work',approach:'Approach',contact:'Contact',avail:'Available for new projects',seeWork:'See the work',workedWith:'Worked with',selected:'Selected work',all:'All',
   approachH:'From one idea to a finished film, made with AI.',services:'Services',viewCase:'View project',video:'Film',client:'Client',year:'Year',type:'Discipline',deliv:'Deliverables',idea:'The idea',
   next:'Next project',back:'Back',copy:'Copy link',copied:'Link copied',copyFail:'Copy the link from the address bar',top:'Back to top ↑',empty:'No work in this category yet.',
   ctaH:"Let's make\nsomething <em>seen.</em>",noContact:'Contact details will show here once added from the dashboard.',wa:'WhatsApp',mail:'Email',ig:'Instagram',sep:', ',portfolio:'Portfolio',
@@ -501,10 +526,12 @@ function render(){
   $('#filters').innerHTML = !showF ? '' : cats.map(c=>{ const n = c==='الكل'?D.projects.length:D.projects.filter(p=>(p.cats||[]).includes(c)).length;
     return `<button aria-pressed="${c===filter}" data-c="${esc(c)}">${esc(c==='الكل'?t('all'):C(c))}<sup>${n}</sup></button>`; }).join('');
   const list = D.projects.filter(p => filter==='الكل' || (p.cats||[]).includes(filter));
-  $('#list').innerHTML = list.length ? list.map(p => {
+  const firstLab = list.findIndex(p=>p.concept);
+  $('#list').innerHTML = list.length ? list.map((p,ix) => {
+    const labHead = ix===firstLab ? `<div class="lab"><span class="lbl">Concept Lab</span><h3>${esc(t('labH'))}</h3><p>${esc(t('labP'))}</p></div>` : '';
     const v = p.media.some(m=>m.t==='video');
     const film = p.media.find(m=>m.t==='video' && m.poster);
-    return `<article class="proj"><a class="pimg${film?' wide':''}" href="#p-${esc(p.id)}" aria-label="${esc(L(p,'title'))}"><img ${film?'':'data-fit '}src="${esc(film?film.poster:coverOf(p))}" alt="" loading="lazy">${p.featured?`<span class="flag">${esc(t('flag'))}</span>`:''}${v?`<span class="play"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3v10l8.5-5z" fill="currentColor"/></svg> ${t('video')}</span>`:''}</a>
+    return labHead + `<article class="proj"><a class="pimg${film?' wide':''}" href="#p-${esc(p.id)}" aria-label="${esc(L(p,'title'))}"><img ${film?'':'data-fit '}src="${esc(film?film.poster:coverOf(p))}" alt="" loading="lazy">${p.featured?`<span class="flag">${esc(t('flag'))}</span>`:''}${v?`<span class="play"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3v10l8.5-5z" fill="currentColor"/></svg> ${t('video')}</span>`:''}</a>
       <div class="pmeta"><div class="yr"><span>${esc(L(p,'client'))}${p.concept?` · <span class="cc">${esc(t('concept'))}</span>`:''}</span><span>${esc(p.year||'')}</span></div>
       ${(p.cats||[]).length?`<span class="kind">${(p.cats||[]).map(c=>esc(C(c))).join(' · ')}</span>`:''}<h3><a href="#p-${esc(p.id)}">${esc(L(p,'title'))}</a></h3><p class="sum">${esc(L(p,'summary'))}</p>
       <a class="more" href="#p-${esc(p.id)}">${t('viewCase')} <span class="arr"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></article>`; }).join('') : `<p class="empty">${t('empty')}</p>`;
@@ -586,6 +613,14 @@ $('#copyLink').onclick = async () => { try{ await navigator.clipboard.writeText(
 $('#langBtn').onclick = () => { lang = lang==='ar'?'en':'ar'; try{ localStorage.setItem('pf-lang',lang); }catch{} render(); };
 addEventListener('keydown', e => { if (e.key==='Escape'){ if($('#rv').classList.contains('on')) { closeRv(); return; } if($('#lb').classList.contains('on')) $('#lb').classList.remove('on'); else if($('#sheet').classList.contains('on')) $('#closeSheet').click(); } });
 addEventListener('hashchange', route);
+(() => { const v = $('.hvid'); if (!v) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+  if (calm) return;
+  v.src = innerWidth < 760 ? 'films/hero-loop-m.mp4' : 'films/hero-loop.mp4';
+  v.addEventListener('playing', () => v.classList.add('on'), {once:true});
+  const go = () => v.play().catch(()=>{});
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? go() : v.pause())).observe(v); else go();
+})();
 $('#brief').addEventListener('submit', e => {
   e.preventDefault(); const P = D.profile;
   const v1 = ($('#brief input[name=b1]:checked')||{}).value, v2 = $('#bq2').value.trim(), v3 = ($('#brief input[name=b3]:checked')||{}).value;
