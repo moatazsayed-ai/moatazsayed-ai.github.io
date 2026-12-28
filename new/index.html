@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>معتز سيد | من جملة لفيلم</title>
+<meta name="description" content="معتز سيد، مخرج إبداعي بالذكاء الاصطناعي. أفلام إعلانية عربية بتتحس لبراندات مصر والخليج، من أول جملة لآخر فريم.">
+<meta property="og:title" content="معتز سيد | من جملة لفيلم">
+<meta property="og:description" content="أفلام إعلانية عربية بتتحس، معمولة بالذكاء الاصطناعي.">
+<meta property="og:image" content="https://moatazsayed-ai.github.io/new/media/man.jpg">
+<meta name="theme-color" content="#0A0910">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A0910'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23E0432B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0A0910;--ink2:#131119;--line:rgba(241,236,227,.12);--paper:#F1ECE3;--mute:rgba(241,236,227,.56);--sig:#E0432B;--vio:#B4A0F5;
+--disp:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;--body:"IBM Plex Sans Arabic",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--pad:clamp(18px,4.5vw,64px)}
+*{box-sizing:border-box}
+html{background:var(--ink);color:var(--paper);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.7 var(--body);overflow-x:hidden}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+::selection{background:var(--sig);color:#fff}
+.mono{font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
+.lbl{font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);direction:ltr;unicode-bidi:isolate}
+/* HUD */
+.hud{position:fixed;inset:0;pointer-events:none;z-index:50}
+.hud .tl,.hud .tr,.hud .bl,.hud .br{position:absolute;display:flex;align-items:center;gap:10px}
+.hud .tl{top:18px;right:var(--pad)} .hud .tr{top:18px;left:var(--pad)}
+.hud .bl{bottom:16px;right:var(--pad)} .hud .br{bottom:16px;left:var(--pad)}
+.brand{pointer-events:auto;text-decoration:none;display:flex;align-items:center;gap:10px;font:500 15px var(--disp)}
+.mark{width:42px;height:18px}
+.rec{width:8px;height:8px;border-radius:50%;background:var(--sig);animation:blink 1.6s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+.tc{font:500 12px var(--mono);letter-spacing:.08em;color:var(--paper);direction:ltr}
+.hud a.cta{pointer-events:auto;text-decoration:none;font:500 13px var(--body);border:1px solid var(--line);border-radius:99px;padding:8px 14px;background:rgba(10,9,16,.5);backdrop-filter:blur(8px)}
+.hud a.cta:hover{border-color:var(--paper)}
+.frame{position:fixed;inset:10px;border:1px solid var(--line);border-radius:4px;pointer-events:none;z-index:49}
+.frame::before,.frame::after{content:"";position:absolute;width:14px;height:14px;border-color:var(--paper);border-style:solid;opacity:.6}
+.frame::before{top:-1px;right:-1px;border-width:1px 1px 0 0}.frame::after{bottom:-1px;left:-1px;border-width:0 0 1px 1px}
+/* HERO */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#000}
+.hero .media{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.hero .media img,.hero .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .media video{opacity:0;transition:opacity 1s ease}
+.hero.frame-in .media{opacity:1}
+.hero.live .media video{opacity:1}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,16,.35),rgba(10,9,16,.1) 40%,rgba(10,9,16,.85) 92%),linear-gradient(270deg,rgba(10,9,16,.6),transparent 60%);opacity:0;transition:opacity 1.2s}
+.hero.live .shade{opacity:1}
+.console{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);max-width:1100px;transition:opacity .8s ease,transform .8s ease}
+.hero.frame-in .console{opacity:0;transform:translateY(-12px);pointer-events:none}
+.console .lbl{margin-bottom:22px;display:flex;gap:10px;align-items:center}
+.console .lbl i{width:7px;height:7px;border-radius:50%;background:var(--sig)}
+.typed{font:300 clamp(30px,5.2vw,72px)/1.35 var(--disp);min-height:2.7em;margin:0}
+.typed .caret{display:inline-block;width:.06em;height:.95em;background:var(--sig);vertical-align:-.1em;margin-inline-start:.08em;animation:blink 1s steps(2,start) infinite}
+.stream{margin-top:28px;max-width:760px;height:7.5em;overflow:hidden;font:400 12.5px/1.6 var(--mono);color:rgba(241,236,227,.42);direction:ltr;text-align:left;-webkit-mask:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+.gen{margin-top:22px;display:flex;align-items:center;gap:14px;direction:ltr;opacity:0;transition:opacity .3s}
+.gen.on{opacity:1}
+.gen .bar{width:min(320px,60vw);height:2px;background:var(--line);position:relative;overflow:hidden}
+.gen .bar b{position:absolute;inset:0;background:var(--vio);transform-origin:left;transform:scaleX(0)}
+.title{position:absolute;inset-inline:var(--pad);bottom:clamp(70px,12vh,130px);opacity:0;transform:translateY(16px);transition:opacity 1s ease .2s,transform 1s ease .2s;max-width:1000px}
+.hero.live .title{opacity:1;transform:none}
+.title h1{margin:0;font:800 clamp(46px,9vw,140px)/1.02 var(--disp);letter-spacing:-.01em}
+.title h1 span{display:block;color:var(--sig)}
+.title p{margin:18px 0 0;font:400 clamp(16px,1.6vw,20px)/1.6 var(--body);color:rgba(241,236,227,.82);max-width:34em}
+.title .src{margin-top:14px;font:400 13px var(--body);color:var(--mute)}
+.title .src b{color:var(--paper);font-weight:500}
+.skip{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:3;background:none;border:1px solid var(--line);color:var(--mute);font:500 12px var(--body);padding:7px 14px;border-radius:99px;cursor:pointer}
+.hero.live .skip{display:none}
+.down{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font:500 12px var(--body);color:var(--mute);text-decoration:none;opacity:0;transition:opacity 1s 1s}
+.hero.live .down{opacity:1}
+/* sections */
+section{position:relative}
+.wrap{padding:0 var(--pad);max-width:1440px;margin:0 auto}
+.head{padding:clamp(90px,14vh,160px) 0 clamp(36px,6vh,64px);max-width:900px}
+.head h2{margin:14px 0 0;font:800 clamp(36px,5.6vw,84px)/1.08 var(--disp)}
+.head p{margin:18px 0 0;color:var(--mute);font-size:clamp(16px,1.4vw,19px);max-width:36em}
+/* scenes */
+.scene{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(40px,8vh,90px) 0;border-top:1px solid var(--line)}
+.scene .no{font:500 12px var(--mono);color:var(--sig);direction:ltr;display:block;margin-bottom:14px}
+.scene blockquote{margin:0;font:500 clamp(28px,3.4vw,52px)/1.3 var(--disp)}
+.scene .vo{margin-top:10px;font-size:13px;color:var(--mute)}
+.steps{margin-top:26px;display:grid;gap:10px}
+.step{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--ink2)}
+.step summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.step summary::-webkit-details-marker{display:none}
+.step summary .lbl{color:var(--paper)}
+.step summary em{font-style:normal;font:500 11px var(--mono);color:var(--mute);direction:ltr}
+.step summary::after{content:"+";font:400 18px var(--mono);color:var(--mute)}
+.step[open] summary::after{content:"−"}
+.step .p{margin:10px 0 0;font:400 12.5px/1.65 var(--mono);color:rgba(241,236,227,.72);direction:ltr;text-align:left;white-space:pre-wrap}
+.screen{position:relative;border-radius:6px;overflow:hidden;background:#000;aspect-ratio:16/9;border:1px solid var(--line)}
+.screen img,.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.screen video{opacity:0;transition:opacity 1.2s ease}
+.screen.live video{opacity:1}
+.screen .state{position:absolute;top:12px;left:12px;display:flex;gap:6px;direction:ltr}
+.screen .state span{font:500 10.5px var(--mono);letter-spacing:.12em;padding:5px 8px;border-radius:3px;background:rgba(10,9,16,.7);color:var(--mute);transition:all .4s}
+.screen .state span.on{background:var(--paper);color:var(--ink)}
+.screen.duo{display:grid;grid-template-columns:1fr 1fr;aspect-ratio:16/9}
+.screen.duo>div{position:relative;overflow:hidden}
+/* cutting room */
+.cut{background:var(--paper);color:var(--ink)}
+.cut .lbl{color:rgba(10,9,16,.55)}
+.cut .head p{color:rgba(10,9,16,.62)}
+.pairs{display:grid;gap:clamp(28px,4vw,48px);padding-bottom:clamp(80px,12vh,140px)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr);gap:16px;align-items:start;padding-top:28px;border-top:1px solid rgba(10,9,16,.14)}
+.clip{position:relative;border-radius:5px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.clip video{width:100%;height:100%;object-fit:cover}
+.clip .tag{position:absolute;top:10px;right:10px;font:600 12px var(--body);padding:4px 10px;border-radius:99px}
+.clip.no .tag{background:#fff;color:var(--ink)}
+.clip.no::after{content:"";position:absolute;inset:0;background:rgba(10,9,16,.18);pointer-events:none}
+.clip.no video{filter:grayscale(.5)}
+.clip.yes .tag{background:var(--sig);color:#fff}
+.clip.yes{outline:2px solid var(--sig);outline-offset:3px}
+.pair h3{margin:0 0 8px;font:800 22px/1.3 var(--disp)}
+.pair p{margin:0;font-size:15px;color:rgba(10,9,16,.75)}
+.pair .q{margin-top:12px;font:400 12px/1.6 var(--mono);direction:ltr;text-align:left;background:rgba(10,9,16,.06);border-inline-start:3px solid var(--sig);padding:10px 12px;border-radius:3px}
+.reject-stack{display:grid;gap:10px}
+/* film */
+.film{padding-bottom:clamp(60px,10vh,120px)}
+.player{position:relative;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:#000}
+.player video{width:100%;aspect-ratio:21/9;object-fit:cover;background:#000}
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);margin-top:clamp(28px,4vw,48px)}
+.fact{padding:22px 16px 6px 0;border-inline-start:1px solid var(--line);padding-inline-start:16px}
+.fact:first-child{border:0;padding-inline-start:0}
+.fact b{display:block;text-align:right;font:800 clamp(30px,3.6vw,52px)/1 var(--disp)}
+.fact span{display:block;margin-top:10px;font-size:14px;color:var(--mute)}
+.tools{margin-top:22px;font-size:13px;color:var(--mute)}
+.tools .mono{color:var(--paper)}
+.client{display:inline-flex;gap:8px;align-items:center;font:600 13px var(--body);border:1px solid var(--sig);color:var(--paper);border-radius:99px;padding:5px 12px;margin-top:16px}
+.client i{width:7px;height:7px;border-radius:50%;background:var(--sig)}
+/* timeline */
+.lab{padding-bottom:clamp(70px,12vh,130px)}
+.track{position:relative;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 0 18px;scrollbar-width:thin;direction:ltr}
+.track::before{content:"";position:absolute;top:14px;left:0;right:0;height:1px;background:var(--line)}
+.ruler{position:absolute;top:0;left:0;display:flex;font:500 10px var(--mono);color:var(--mute)}
+.clipcard{flex:none;scroll-snap-align:start;border:0;padding:0;background:none;color:inherit;text-align:right;cursor:pointer;direction:rtl}
+.clipcard .thumb{position:relative;height:clamp(150px,22vw,250px);border-radius:4px;overflow:hidden;background:#111;border-top:3px solid var(--vio)}
+.clipcard.client-made .thumb{border-top-color:var(--sig)}
+.clipcard .thumb img{height:100%;width:100%;object-fit:cover;transition:transform .6s ease}
+.clipcard:hover .thumb img{transform:scale(1.04)}
+.clipcard .thumb .dur{position:absolute;bottom:8px;left:8px;font:500 11px var(--mono);background:rgba(10,9,16,.75);padding:3px 7px;border-radius:3px;direction:ltr}
+.clipcard .thumb .play{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .3s;background:rgba(10,9,16,.35)}
+.clipcard:hover .play,.clipcard:focus-visible .play{opacity:1}
+.clipcard .play i{width:54px;height:54px;border-radius:50%;background:var(--sig);display:grid;place-items:center}
+.clipcard h3{margin:12px 0 2px;font:500 18px var(--disp)}
+.clipcard small{color:var(--mute);font-size:13px}
+.legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:6px;font-size:13px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:16px;height:3px;background:var(--vio)}
+.legend span:first-child i{background:var(--sig)}
+/* brief */
+.brief{background:linear-gradient(180deg,var(--ink),#140f22);padding:clamp(90px,16vh,170px) 0}
+.brief h2{margin:0;font:800 clamp(40px,7vw,110px)/1.05 var(--disp)}
+.brief h2 span{color:var(--sig)}
+.prompt{margin-top:clamp(28px,5vh,48px);max-width:900px;border:1px solid var(--line);border-radius:8px;background:rgba(241,236,227,.04);padding:18px 20px}
+.prompt .lbl{display:flex;gap:10px;align-items:center}
+.prompt .lbl i{width:7px;height:7px;border-radius:50%;background:var(--sig);animation:blink 1.6s steps(2,start) infinite}
+.prompt textarea{width:100%;min-height:110px;margin-top:12px;background:none;border:0;resize:vertical;color:var(--paper);font:300 clamp(20px,2.2vw,30px)/1.5 var(--disp);outline:none}
+.prompt textarea::placeholder{color:rgba(241,236,227,.32)}
+.prompt .row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px;padding-top:14px;border-top:1px solid var(--line)}
+.prompt small{color:var(--mute);font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:99px;background:var(--sig);color:#fff;font:600 16px var(--body);padding:14px 24px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--paper);color:var(--ink)}
+.alt{margin-top:22px;font-size:14px;color:var(--mute)}
+.alt a{color:var(--paper)}
+footer{padding:28px 0 60px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(5,4,8,.94);display:none;align-items:center;justify-content:center;padding:var(--pad)}
+.modal.on{display:flex}
+.modal video{width:min(1400px,100%);max-height:84vh;border-radius:6px;background:#000}
+.modal button{position:absolute;top:18px;left:18px;background:none;border:1px solid var(--line);color:var(--paper);border-radius:99px;padding:8px 14px;font:500 13px var(--body);cursor:pointer}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:860px){
+ .scene{grid-template-columns:1fr}
+ .scene .screen{order:-1}
+ .pair{grid-template-columns:1fr 1fr}
+ .pair .note{grid-column:1/-1}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fact{border:0;padding-inline-start:0}
+ .hud .tr .cta{display:none}
+ .frame{inset:6px}
+ .stream{height:6em;font-size:11px}
+ .player video{aspect-ratio:16/9}
+}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.rec,.caret{animation:none}}
+</style>
+</head>
+<body>
+<div class="frame" aria-hidden="true"></div>
+<div class="hud">
+  <div class="tl"><a class="brand" href="#top"><svg class="mark" viewBox="0 0 58 24" aria-hidden="true"><mask id="mk"><rect width="58" height="24" fill="#fff"/><circle cx="7.6" cy="12" r="7.6" fill="#000"/></mask><rect x="7.6" y="2" width="49" height="20" rx="1.2" fill="#F1ECE3" mask="url(#mk)"/><circle cx="7.6" cy="12" r="5.2" fill="#E0432B"/></svg>معتز سيد</a></div>
+  <div class="tr"><a class="cta" href="#brief">اكتب فكرتك</a></div>
+  <div class="bl"><span class="rec" aria-hidden="true"></span><span class="tc" id="tc">00:00:00:00</span></div>
+  <div class="br lbl" id="chap">SC 00 · THE PROMPT</div>
+</div>
+
+<main id="top">
+<section class="hero" id="hero" data-chap="SC 00 · THE PROMPT">
+  <div class="media"><img src="media/man.jpg" alt=""><video id="heroVid" src="media/man.mp4" muted loop playsinline preload="auto"></video></div>
+  <div class="shade"></div>
+  <div class="console">
+    <div class="lbl"><i></i>SCRIPT LINE · فيلم إفهم</div>
+    <p class="typed" id="typed"><span class="caret"></span></p>
+    <div class="stream" id="stream"></div>
+    <div class="gen" id="gen"><span class="lbl">NANO BANANA 2.1 → KLING</span><span class="bar"><b id="genbar"></b></span><span class="lbl" id="genpct">0%</span></div>
+  </div>
+  <div class="title">
+    <h1>من جملة…<span>لفيلم بيتحس.</span></h1>
+    <p>أنا معتز سيد. بكتب الإعلان جملة جملة، وبحوّله بالذكاء الاصطناعي لفيلم عربي بيلمس الناس. لبراندات مصر والخليج.</p>
+    <div class="src">اللي شفته حالًا حقيقي: <b>سطر من سكريبت فيلم إفهم</b>، و<b>البرومبت اللي طلّع اللقطة</b>، و<b>اللقطة نفسها</b>.</div>
+  </div>
+  <button class="skip" id="skip" type="button">تخطّي</button>
+  <a class="down" href="#scenes">انزل وشوف الفيلم بيتبني ↓</a>
+</section>
+
+<section id="scenes" data-chap="SC 01 · THE BUILD">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="lbl">The build · فيلم إفهم · 59 ثانية</span>
+      <h2>كل مشهد بدأ جملة.</h2>
+      <p>الجملة بتاعة السكريبت، والبرومبت اللي كتبته، والفريم اللي طلع، وبعدين الحركة. افتح أي خطوة وشوف البرومبت الحقيقي زي ما اتكتب.</p>
+    </div>
+    <div id="sceneList"></div>
+  </div>
+</section>
+
+<section class="cut" id="cut" data-chap="SC 02 · CUTTING ROOM">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="lbl">The cutting room floor</span>
+      <h2>مش كل لقطة بتدخل الفيلم.</h2>
+      <p>الذكاء الاصطناعي بيطلّع لقطات كتير. الشغل الحقيقي إنك تعرف ترفض إيه، وتعدّل البرومبت ليه. دي لقطات اتولدت لفيلم إفهم واترفضت، جنب اللي دخلت الفيلم.</p>
+    </div>
+    <div class="pairs" id="pairs"></div>
+  </div>
+</section>
+
+<section class="film" id="film" data-chap="SC 03 · THE FILM">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="lbl">The film</span>
+      <h2>حبًا في إفهم.</h2>
+      <p>فيلم براند لمنصة إفهم، عن الذكاء الاصطناعي اللي بقى بيتكلم لغتنا. شغّله بالصوت.</p>
+      <span class="client"><i></i>شغل لعميل حقيقي · Efham AI</span>
+    </div>
+    <div class="player reveal"><video src="../films/cin-efham-wm.mp4" poster="../films/cin-efham.jpg" controls playsinline preload="none"></video></div>
+    <div class="facts reveal">
+      <div class="fact"><b class="mono">59s</b><span>مدة الفيلم</span></div>
+      <div class="fact"><b>12</b><span>مشهد</span></div>
+      <div class="fact"><b>0</b><span>كاميرا ولا لوكيشن ولا ممثلين</span></div>
+      <div class="fact"><b class="mono">&lt;1</b><span>يوم لتوليد كل لقطات الفيلم</span></div>
+      <div class="fact"><b class="mono">$0.35</b><span>تكلفة المزيكا والأصوات كلها</span></div>
+    </div>
+    <p class="tools reveal">الأدوات: <span class="mono">Nano Banana 2.1</span> للفريمات · <span class="mono">Kling</span> للحركة · <span class="mono">Eleven Music</span> للمزيكا · أصوات مصري وسعودي بالذكاء الاصطناعي · المونتاج والموشن بالكود.</p>
+  </div>
+</section>
+
+<section class="lab" id="lab" data-chap="SC 04 · THE REEL">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="lbl">The reel · Concept Lab</span>
+      <h2>أفكار لبراندات شدّتني.</h2>
+      <p>غير إفهم، ده المعمل بتاعي: باخد براند، وأدور على فكرة تستاهل، وأعملها كاملة. مش بتكليف من البراندات، لكنها معمولة بنفس مستوى شغل العملاء. دوس على أي كليب يشتغل.</p>
+    </div>
+    <div class="track reveal" id="track"></div>
+    <div class="legend"><span><i></i>شغل لعميل</span><span><i></i>Concept Lab</span></div>
+  </div>
+</section>
+
+<section class="brief" id="brief" data-chap="SC 05 · YOUR LINE">
+  <div class="wrap">
+    <h2 class="reveal">دورك.<br><span>اكتب الجملة الأولى.</span></h2>
+    <div class="prompt reveal">
+      <div class="lbl"><i></i>YOUR PROMPT · فكرة إعلانك في سطر</div>
+      <textarea id="idea" rows="3" placeholder="مثلًا: أم بتستنى ابنها المسافر يرجع، والقهوة اللي بيحبها جاهزة على الترابيزة…"></textarea>
+      <div class="row">
+        <small>هتتبعت لي على واتساب كأول سطر في السكريبت، وأرد عليك بفكرة.</small>
+        <button class="btn" id="send" type="button">ابعتها لمعتز ←</button>
+      </div>
+    </div>
+    <p class="alt reveal">أو كلمني مباشرة: <a href="https://wa.me/201005134040" dir="ltr">+20 100 513 4040</a> · <a href="mailto:moataz.sayed1@gmail.com">moataz.sayed1@gmail.com</a></p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 معتز سيد · مشاريع Concept Lab مبادرات شخصية ومش بتكليف من البراندات. الأسماء والعلامات التجارية ملك أصحابها.</span><a href="../">البورتفوليو الكامل ←</a></div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><button type="button" id="close">إغلاق ✕</button><video id="mvid" controls playsinline></video></div>
+
+<script>
+const P = {"9ZqnEXrNYZ": "Cinematic 16:9 film still, medium close-up, shot on ARRI Alexa 35 with a 50mm anamorphic lens at T2, oval bokeh, subtle horizontal violet lens flare. A young Egyptian woman in her mid-20s sits at a wooden desk in an upscale modern apartment in New Cairo at night. She wears a soft lavender-grey hijab neatly wrapped, fully covering her hair and neck, and a loose cream long-sleeve knit sweater. She is positioned slightly right of center, her face turned three-quarters toward frame-left, looking at an open laptop. The laptop sits in the lower-left foreground and is seen from the back, so its screen is NOT visible. Cool white screen light falls on her face; a violet rim light from behind outlines her hijab and shoulder. Her expression is quietly puzzled and a little frustrated, one hand resting near her chin, natural and subtle. Behind her, a large window shows soft out-of-focus Cairo city lights at night. Deep ink shadows (#1F1740), violet and lavender highlights, shallow depth of field, photorealistic, believable skin texture, calm upper-right area kept dark and empty for later text.\n\nDo NOT show: any readable text, letters, logos, signs or watermarks; the laptop screen; uncovered hair or neck; short sleeves or tight clothing; extra fingers or distorted hands; exaggerated facial expressions; floating objects; neon overload or blown-out glow; other people.", "4RHzyil9Aa": "Slow, smooth dolly push-in toward the woman, 50mm anamorphic, from medium close-up to a slightly tighter shot. Throughout the ENTIRE shot her expression stays serious, puzzled and a little overwhelmed: eyebrows slightly drawn together, lips closed, no smile at any moment. She slowly lowers her hand from her chin to the desk, gives a very small, slow shake of her head, and keeps looking at the laptop. The city lights behind her stay softly out of focus; the violet rim light and horizontal lens flare remain steady. Calm, cinematic, natural motion only.", "8a3Q4slIrU": "Cinematic 16:9 film still, medium close-up, shot on ARRI Alexa 35 with a 50mm anamorphic lens at T2, oval bokeh, subtle horizontal violet lens flare. A Saudi man around 28 years old sits at a sleek dark desk in a modern high-rise apartment in Riyadh at night. He wears a crisp white thobe and a white ghutra headdress with a black agal, neatly and correctly worn, short groomed beard. He is positioned slightly left of center, his face turned three-quarters toward frame-right, looking at an open laptop. The laptop sits in the lower-right foreground and is seen from the back, so its screen is NOT visible. He leans back slightly in his chair, one hand rubbing his forehead, tired and frustrated, natural and subtle. Cool white screen light on his face; a violet rim light from behind outlines his ghutra and shoulder. Behind him, a floor-to-ceiling window shows soft out-of-focus Riyadh city lights at night. Deep ink shadows (#1F1740), violet and lavender highlights, shallow depth of field, photorealistic, believable skin texture, calm upper-left area kept dark and empty for later text.\n\nDo NOT show: any readable text, letters, logos, signs or watermarks; the laptop screen; a recognizable landmark tower in sharp focus; incorrectly worn ghutra or agal; extra fingers or distorted hands; exaggerated facial expressions; floating objects; neon overload or blown-out glow; other people.", "UPa3ybowny": "Slow, smooth dolly push-in toward the man, 50mm anamorphic, from medium close-up to slightly tighter. He slowly lowers his hand from his forehead, leans back into his chair, and turns his head slowly toward the window behind him, gazing at the out-of-focus Riyadh city lights, lost in thought, quietly frustrated. His hands rest on the armrests. The laptop in the lower-right foreground stays completely still and untouched for the whole shot, seen only from the back, its lid plain matte black. The violet rim light and horizontal lens flare stay steady. Calm, cinematic, natural motion only.", "u5cj6vWQLD": "Cinematic 16:9 film still, ARRI Alexa 35, 32mm anamorphic lens at T2.8, oval bokeh, subtle horizontal violet lens flare. Same woman and same clothing as the reference image (soft lavender-grey hijab fully covering her hair and neck, loose cream long-sleeve knit sweater, loose dark wide-leg trousers), same dark quiet hallway, camera BEHIND her at shoulder height, centered. She stands in the CENTER of the frame with her back to the camera, facing a massive, tall pair of double doors of deep ink-violet matte color (#1F1740) that fill the middle of the frame. The LEFT door is hinged on its far-left edge; the RIGHT door is hinged on its far-right edge; the two doors meet at a vertical seam exactly in the center. Both doors are fully closed. Through the center seam ONLY, a thin, sharp vertical line of lavender-violet light (#B4A0F5) glows. Her two arms are raised forward and slightly apart, her LEFT palm flat on the left door and her RIGHT palm flat on the right door, each hand close to the center seam, about to push. The top edge and the hinge edges of the doors are completely dark with no light. Deep ink shadows, faint violet rim light on her hijab and shoulders, fine dust in the air. Photorealistic, natural anatomy, symmetrical composition.\n\nDo NOT show: her face; light at the top edge or hinge edges of the doors; any text, letters, symbols, logos, signs, door numbers or handles with branding; uncovered hair or neck; short sleeves or tight clothing; extra arms, hands or fingers; distorted anatomy; neon tubes; blown-out glow; other people.", "UPa3eTFwny": "Same woman, same clothing (lavender-grey hijab fully covering hair and neck, cream long-sleeve knit sweater, loose dark wide-leg trousers), same hallway, same pair of double doors, same camera position behind her, same lens and centered framing as the reference image. The only change: she has pushed both doors open. Both doors have swung AWAY from the camera: the left door rotated on its far-left hinges about 45 degrees into the space beyond, and the right door rotated on its far-right hinges about 45 degrees into the space beyond, symmetrically, leaving a wide opening in the center. She has taken one step forward into the opening; both of her arms are extended forward and outward, her LEFT palm still resting flat on the inner surface of the left door near its free edge, and her RIGHT palm still resting flat on the inner surface of the right door near its free edge. Through the center opening pours a soft, luminous lavender-violet light (#B4A0F5 into #7054D1) from a bright, misty, glowing space; long soft light rays and glowing dust stream toward the camera, rim-lighting her silhouette and the edges of her hijab and sweater. The hallway walls and the doors' inner faces are softly lit in violet. Photorealistic, natural anatomy, symmetrical, cinematic, controlled glow.\n\nDo NOT show: her face; hands on the door frame or walls; any text, letters, symbols, logos, signs or door numbers; doors opening toward the camera; broken or bent doors; uncovered hair or neck; short sleeves or tight clothing; extra arms, hands or fingers; distorted anatomy; neon tubes; fully white blown-out frame; other people.", "5jpUY6SKxe": "Locked-off camera behind the woman, 32mm anamorphic. She presses both palms on the two closed doors near the glowing center seam and pushes slowly and steadily; both doors swing AWAY from the camera symmetrically, the left door on its far-left hinges and the right door on its far-right hinges, her arms extending forward and outward as her palms stay on the doors. As the gap widens, luminous lavender-violet light floods through the center toward the camera, rim-lighting her silhouette and hijab, glowing dust drifting. Before the push, light shows ONLY through the center seam. Calm, cinematic, natural motion, controlled glow.", "79CZC5FJAL": "Cinematic 16:9 film still, close-up, ARRI Alexa 35, 75mm anamorphic lens at T2, creamy oval bokeh, subtle horizontal violet lens flare. The same young Egyptian woman from the reference image, same soft lavender-grey hijab fully covering her hair and neck, same cream knit sweater, same New Cairo apartment at night with soft out-of-focus city lights behind. She is framed slightly right of center, face turned three-quarters toward frame-left, looking at a laptop that is OUT OF FRAME. Warm lavender-violet light from the unseen screen now glows softly on her face. Her expression has changed: a genuine, gentle, closed-mouth smile of understanding, eyes bright and engaged, eyebrows relaxed, natural and subtle. Calm, empty dark area in the upper-left for later text. Photorealistic, believable skin texture.\n\nDo NOT show: the laptop or any screen; any text, letters, logos or watermarks; uncovered hair or neck; a wide open-mouth grin or laughing; teeth; exaggerated expressions; extra fingers or distorted hands; floating objects; blown-out glow; other people.", "UPa3Q79wny": "Slow arc move around her from right to left, 75mm anamorphic; her gentle closed-mouth smile slowly grows a little as understanding settles in, a soft nod, eyes bright; warm lavender light on her face; the city lights behind stay softly out of focus; calm, cinematic, natural motion.", "LwI4Iu0swO": "Cinematic 16:9 film still, close-up, ARRI Alexa 35, 75mm anamorphic lens at T2, creamy oval bokeh, subtle horizontal violet lens flare. The same Saudi man from the reference image, same crisp white thobe, white ghutra and black agal correctly worn, same short groomed beard, same high-rise Riyadh apartment at night with soft out-of-focus city lights behind. He is framed slightly left of center, face turned three-quarters toward frame-right, leaning forward with focus toward a laptop that is OUT OF FRAME. Warm lavender-violet light from the unseen screen glows on his face. His expression: engaged and energized, a small confident closed-mouth smile, eyes sharp and focused, as if something just clicked. Calm, empty dark area in the upper-right for later text. Photorealistic, believable skin texture.\n\nDo NOT show: the laptop or any screen; any text, letters, logos or watermarks; incorrectly worn ghutra or agal; a wide grin or laughing; exaggerated expressions; extra fingers or distorted hands; floating objects; blown-out glow; other people.", "Syviu7MUb8": "Slow arc move around him from left to right, 75mm anamorphic; he gives a small confident nod with a closed-mouth smile, eyes focused, hands out of frame; the laptop at the frame edge stays completely still and untouched; the Riyadh city lights behind stay softly out of focus; calm, cinematic, natural motion.", "8a3sbGKIrU": "Cinematic 16:9 film still, medium close-up two-shot framed from mid-chest up, ARRI Alexa 35, 50mm anamorphic lens at T2, creamy oval bokeh, horizontal violet lens flare. The young Egyptian woman from the FIRST reference image (exactly her face, same soft lavender-grey hijab fully covering hair and neck, same cream long-sleeve knit sweater) and the Saudi man from the SECOND reference image (exactly his face, same white thobe, white ghutra with black agal correctly worn, same short groomed beard) stand close side by side with a small respectful gap, bodies angled slightly toward each other, shoulders relaxed, as if they have just stepped through a doorway. She is on the RIGHT side of the frame, he is on the LEFT. Behind them, softly out of focus, the open double doors from the THIRD reference image glow with luminous lavender-violet light (#B4A0F5 into #7054D1), gentle haze and glowing dust, rim-lighting their hijab and ghutra. Warm, soft side key light on their faces, matching the first two reference images. Both look straight into the lens with calm, confident, closed-mouth smiles, natural and subtle. Hopeful, cinematic, photorealistic, natural skin texture.\n\nDo NOT show: physical contact between them; different faces than the references; any text, letters, logos or watermarks; uncovered hair or neck; tight or short clothing; incorrectly worn ghutra or agal; wide grins, laughing or teeth; stiff passport-style pose; exaggerated expressions; extra fingers or distorted hands; blown-out white glow; other people.", "bxDiODd5Y2": "Very slow, smooth dolly push-in toward the two of them, 50mm anamorphic. They stand still, holding their calm, confident closed-mouth smiles; she gives a small, slow nod, he gives a small, slow nod. Light and haze drift gently behind them through the open doors. Their faces stay exactly the same. Calm, hopeful, cinematic, natural motion."};
+const $ = s => document.querySelector(s);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- scenes ---------- */
+const SCENES = [
+  {no:'SC 01', line:'الذكاء الاصطناعي بيغيّر العالم…', vo:'صوت الراوي · مصري', still:'9ZqnEXrNYZ', motion:'4RHzyil9Aa', media:'woman'},
+  {no:'SC 02', line:'بس كان بيتكلم بلغة مش لغتنا.', vo:'صوت الراوي · مصري', still:'8a3Q4slIrU', motion:'UPa3ybowny', media:'man'},
+  {no:'SC 03', line:'لحد ما… إفهم فتحت الباب.', vo:'صوت الراوي · مصري', still:'u5cj6vWQLD', motion:'5jpUY6SKxe', media:'door'},
+  {no:'SC 05–06', line:'وبقى بيتكلم لغتنا… وبلهجتنا.', vo:'مصري، وبعدين سعودي', still:'79CZC5FJAL', still2:'LwI4Iu0swO', motion:'UPa3Q79wny', motion2:'Syviu7MUb8', media:'woman_smile', media2:'man_smile'},
+  {no:'SC 11', line:'الدور عليك.', vo:'صوت الراوي · مصري', still:'8a3sbGKIrU', motion:'bxDiODd5Y2', media:'closing'}
+];
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const step = (lbl, tool, txt, open) => `<details class="step"${open?' open':''}><summary><span class="lbl">${lbl}</span><em>${tool}</em></summary><p class="p">${esc(txt)}</p></details>`;
+const vid = m => `<img src="media/${m}.jpg" alt="" loading="lazy"><video data-src="media/${m}.mp4" muted loop playsinline preload="none"></video>`;
+$('#sceneList').innerHTML = SCENES.map((s,i) => `
+  <article class="scene reveal" data-scene="${i}">
+    <div>
+      <span class="no">${s.no}</span>
+      <blockquote>«${s.line}»</blockquote>
+      <div class="vo">${s.vo}</div>
+      <div class="steps">
+        ${step('01 · PROMPT → FRAME', 'Nano Banana 2.1', P[s.still] + (s.still2 ? '\n\n— — —\n\n' + P[s.still2] : ''), i===0 && innerWidth>860)}
+        ${step('02 · FRAME → MOTION', 'Kling · 5s', P[s.motion] + (s.motion2 ? '\n\n— — —\n\n' + P[s.motion2] : ''))}
+      </div>
+    </div>
+    <div class="screen${s.media2?' duo':''}">
+      ${s.media2 ? `<div>${vid(s.media)}</div><div>${vid(s.media2)}</div>` : vid(s.media)}
+      <div class="state"><span class="on">FRAME</span><span>MOTION</span></div>
+    </div>
+  </article>`).join('');
+
+/* ---------- cutting room ---------- */
+const PAIRS = [
+  {title:'البنت قدام اللابتوب', rej:['rej_woman'], used:'used_woman',
+   note:'النسخة الأولى طلعت 2.5 ثانية بس، والحركة خلصت قبل ما الجملة تخلص. اتولدت تاني بطول 5 ثواني.'},
+  {title:'الراجل في الرياض', rej:['rej_man'], used:'used_man',
+   note:'في النسخة المرفوضة إيده راحت ناحية اللابتوب. في البرومبت الجديد اتكتب صراحة:',
+   q:'The laptop in the lower-right foreground stays completely still and untouched for the whole shot.'},
+  {title:'الباب', rej:['rej_door1','rej_door2'], used:'used_door',
+   note:'نسختين اترفضوا: لقطة قريبة على إيد وباب واحد، وبعدين باب واحد بيفتح لجنب. البرومبت الأخير بقى يحدد بابين، ومفصلة كل باب، واتجاه الفتح:',
+   q:'Both doors swing AWAY from the camera symmetrically, the left door on its far-left hinges and the right door on its far-right hinges.'}
+];
+const clip = (m, yes) => `<div class="clip ${yes?'yes':'no'}"><video data-src="media/${m}.mp4" poster="media/${m}.jpg" muted loop playsinline preload="none"></video><span class="tag">${yes?'دخلت الفيلم':'اترفضت'}</span></div>`;
+$('#pairs').innerHTML = PAIRS.map(p => `
+  <div class="pair reveal">
+    <div class="reject-stack">${p.rej.map(r => clip(r,false)).join('')}</div>
+    ${clip(p.used,true)}
+    <div class="note"><h3>${p.title}</h3><p>${p.note}</p>${p.q?`<div class="q">${esc(p.q)}</div>`:''}</div>
+  </div>`).join('');
+
+/* ---------- reel ---------- */
+const REEL = [
+  {t:'حبًا في إفهم', s:'Efham AI · فيلم براند', img:'../films/cin-efham.jpg', v:'../films/cin-efham-wm.mp4', d:59, client:1},
+  {t:'Your Coffee Mood', s:'Dancing Goat · حملة سوشيال', img:'../films/cin-coffee-mood.jpg', v:'../films/cin-coffee-mood.mp4', d:35},
+  {t:'Your Dancing Year', s:'Dancing Goat · حملة آخر السنة', img:'../films/cin-dancing-year.jpg', v:'../films/cin-dancing-year.mp4', d:30},
+  {t:'SKAWR', s:'فيلم إطلاق منتج', img:'../films/cin-skawr.jpg', v:'../films/cin-skawr.mp4', d:23},
+  {t:'عقار إكزت', s:'موشن جرافيك بالأرقام', img:'../films/cin-aqar.jpg', v:'../films/cin-aqar.mp4', d:53},
+  {t:'بادلها', s:'تطبيق حجز ملاعب بادل', img:'../films/cin-badelha.jpg', v:'../films/cin-badelha.mp4', d:86}
+];
+const pxs = 7;
+const fmt = d => '00:' + String(Math.floor(d/60)).padStart(2,'0') + ':' + String(Math.round(d%60)).padStart(2,'0');
+$('#track').innerHTML = REEL.map(r => `
+  <button class="clipcard${r.client?' client-made':''}" type="button" data-v="${r.v}" style="width:${Math.max(220, r.d*pxs)}px">
+    <div class="thumb"><img src="${r.img}" alt="" loading="lazy"><span class="dur">${fmt(r.d)}</span><span class="play"><i><svg width="18" height="18" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="#fff"/></svg></i></span></div>
+    <h3>${r.t}</h3><small>${r.s}</small>
+  </button>`).join('');
+document.querySelectorAll('.clipcard').forEach(b => b.addEventListener('click', () => { const v=$('#mvid'); v.src=b.dataset.v; $('#modal').classList.add('on'); v.play().catch(()=>{}); }));
+const closeM = () => { const v=$('#mvid'); v.pause(); v.removeAttribute('src'); v.load(); $('#modal').classList.remove('on'); };
+$('#close').addEventListener('click', closeM);
+$('#modal').addEventListener('click', e => { if (e.target.id==='modal') closeM(); });
+addEventListener('keydown', e => { if (e.key==='Escape') closeM(); });
+
+/* ---------- brief ---------- */
+$('#send').addEventListener('click', () => {
+  const idea = $('#idea').value.trim();
+  const msg = 'أهلاً معتز، شفت موقعك. دي أول جملة في إعلاني:\n' + (idea || '…');
+  window.open('https://wa.me/201005134040?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+});
+
+/* ---------- lazy video play ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if (e.isIntersecting) {
+    if (!v.src && v.dataset.src) v.src = v.dataset.src;
+    v.play().then(() => {
+      const scr = v.closest('.screen');
+      if (scr) setTimeout(() => { scr.classList.add('live'); const st=scr.querySelectorAll('.state span'); st[0].classList.remove('on'); st[1].classList.add('on'); }, 900);
+    }).catch(()=>{});
+  } else v.pause();
+}), {threshold:.35});
+document.querySelectorAll('video[data-src]').forEach(v => io.observe(v));
+
+/* ---------- reveal ---------- */
+const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+/* ---------- HUD timecode + chapter ---------- */
+const RUN = 120, FPS = 25;
+const tc = $('#tc'), chap = $('#chap'), secs = [...document.querySelectorAll('[data-chap]')];
+const onScroll = () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const f = Math.round(Math.min(1, scrollY / Math.max(1,max)) * RUN * FPS);
+  const p = n => String(n).padStart(2,'0');
+  tc.textContent = `00:${p(Math.floor(f/FPS/60))}:${p(Math.floor(f/FPS)%60)}:${p(f%FPS)}`;
+  let cur = secs[0];
+  for (const s of secs) if (s.getBoundingClientRect().top < innerHeight*.5) cur = s;
+  chap.textContent = cur.dataset.chap;
+};
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* ---------- hero: line → prompt → frame → motion ---------- */
+const hero = $('#hero'), typed = $('#typed'), stream = $('#stream'), hv = $('#heroVid');
+const LINE = 'بس كان بيتكلم بلغة مش لغتنا.';
+const PROMPT = P['8a3Q4slIrU'];
+let done = false, timers = [];
+const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+const finish = () => {
+  if (done) return; done = true; timers.forEach(clearTimeout);
+  typed.innerHTML = esc(LINE) + '<span class="caret"></span>';
+  hero.classList.add('frame-in');
+  hv.play().catch(()=>{});
+  setTimeout(() => hero.classList.add('live'), calm ? 0 : 500);
+};
+$('#skip').addEventListener('click', finish);
+addEventListener('wheel', finish, {once:true, passive:true});
+addEventListener('touchmove', finish, {once:true, passive:true});
+if (calm) finish(); else {
+  let i = 0;
+  const typeNext = () => {
+    if (done) return;
+    typed.innerHTML = esc(LINE.slice(0, i)) + '<span class="caret"></span>';
+    if (i++ < LINE.length) later(typeNext, 70); else later(streamPrompt, 500);
+  };
+  const streamPrompt = () => {
+    let j = 0;
+    const tick = () => { if (done) return; j += 9; stream.textContent = PROMPT.slice(0, j); stream.scrollTop = stream.scrollHeight; if (j < PROMPT.length) later(tick, 16); else later(generate, 200); };
+    tick();
+  };
+  const generate = () => {
+    $('#gen').classList.add('on');
+    let k = 0;
+    const g = () => { if (done) return; k += 4; $('#genbar').style.transform = `scaleX(${k/100})`; $('#genpct').textContent = k + '%'; if (k < 100) later(g, 28); else later(() => { hero.classList.add('frame-in'); later(() => { hv.play().catch(()=>{}); hero.classList.add('live'); done = true; }, 1500); }, 250); };
+    g();
+  };
+  later(typeNext, 700);
+}
+</script>
+</body>
+</html>
