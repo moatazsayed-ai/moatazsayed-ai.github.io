@@ -127,6 +127,21 @@ body.trailer .strip{opacity:0;pointer-events:none}
 @keyframes scn{to{background-position:0 120px}}
 .red{display:inline-block;height:.95em;vertical-align:-.12em;border-radius:3px;background:linear-gradient(90deg,#2a2540,#3a3358,#2a2540);background-size:200% 100%;animation:shim 2.4s linear infinite}
 @keyframes shim{to{background-position:-200% 0}}
+.settings{position:fixed;inset:0;z-index:30;background:rgba(3,3,6,.7);display:none;align-items:center;justify-content:center;padding:16px}
+.settings.on{display:flex}
+.settings .box{width:min(460px,100%);max-height:90vh;overflow:auto;background:var(--cream);color:#16131F;border-radius:20px;padding:20px}
+.settings h3{margin:0;font:800 22px/1.4 "Alexandria"}
+.settings p{margin:4px 0 12px;color:#5b5566;font-size:13.5px}
+.settings ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.settings li{display:flex;align-items:center;gap:8px;border:1px solid rgba(22,19,31,.14);border-radius:12px;padding:8px 10px;background:#fff}
+.settings li.on{border-color:#8A6A2E;background:#fbf4e4}
+.settings li span{flex:1;font-weight:600}
+.settings li small{font:500 10px "JetBrains Mono";color:#8A6A2E;direction:ltr}
+.settings li button{border:1px solid rgba(22,19,31,.18);background:transparent;border-radius:8px;width:30px;height:30px;cursor:pointer}
+.settings .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.settings .row .pill{flex:1;justify-content:center;color:#16131F;background:transparent;border-color:rgba(22,19,31,.2);backdrop-filter:none}
+.settings .row .pill.gold{color:var(--ink)}
+.settings pre{direction:ltr;text-align:left;background:#16131F;color:#F3D99B;border-radius:10px;padding:10px;font:500 12px "JetBrains Mono";white-space:pre-wrap;margin:10px 0 0}
 .build{position:absolute;bottom:84px;left:22px;font:500 10.5px "JetBrains Mono";letter-spacing:.08em;color:rgba(241,236,227,.45);direction:ltr;opacity:0;transition:opacity 1s 1s}
 body.ready .build{opacity:1}
 body.trailer .build,body.trailer .top{opacity:0}
@@ -181,9 +196,10 @@ body.trailer .tcap{opacity:1}
   <svg class="beam" id="bm" aria-hidden="true"><defs><linearGradient id="bg1" gradientUnits="userSpaceOnUse" id2=""><stop offset="0" stop-color="#D6F1FF" stop-opacity=".55"/><stop offset="1" stop-color="#BFE6FF" stop-opacity=".05"/></linearGradient></defs><polygon id="bmP" fill="url(#bg1)"/><path id="bmE1" class="edge"/><path id="bmE2" class="edge"/><polygon id="bmS" class="src"/><g id="bmDots"></g><text id="bmT"></text></svg>
   <aside class="drawer hit" id="dr"></aside>
   <nav class="strip hit" id="strip" aria-label="مباني المدينة"></nav>
-  <div class="build">BUILD v2.5 · 30.12.2026 · FILE 07 CLASSIFIED</div>
+  <div class="build">BUILD v2.6 · 30.12.2026 · TOP 5 + SETTINGS</div>
 </div>
 
+<div class="settings" id="set" role="dialog" aria-modal="true"><div class="box"><h3>الإعدادات · أهم المشاريع</h3><p>علّم لحد ٥ مشاريع، ورتّبهم بالأسهم. «جرّب» بيوريك الشكل عندك بس. «انسخ» بيجهّز الإعدادات عشان تحطها في config.json فتظهر لكل الناس.</p><ol id="setL"></ol><div class="row"><button class="pill gold" id="setTry" type="button">جرّب عندي</button><button class="pill" id="setCopy" type="button">انسخ الإعدادات</button><a class="pill" id="setGH" target="_blank" rel="noopener" href="https://github.com/moatazsayed-ai/moatazsayed-ai.github.io/edit/main/new/city/config.json">افتح config.json ↗</a><button class="pill" id="setX" type="button">إغلاق</button></div><pre id="setOut" hidden></pre></div></div>
 <div class="film" id="film" role="dialog" aria-modal="true"><button class="pill close" id="fx" type="button">رجوع للمدينة ✕</button><video id="fV" controls playsinline></video><div class="bar"><div><h3 id="fT"></h3><small id="fK"></small></div><a class="pill gold" href="../#order">عايز حاجة زي دي ←</a></div></div>
 
 <script type="module">
@@ -204,12 +220,12 @@ const GOLD=0xD8B46A;
 const stage=$('#stage');
 
 const DATA={
- efham:{cat:'FILM',n:'01',type:'film',st:'client',t:'حبًا في إفهم',k:'Efham AI · فيلم براند',d:'00:59',top:1,pv:'../pv/efham.mp4',img:'../pv/efham.jpg',film:'../../films/cin-efham-wm.mp4',
+ efham:{cat:'FILM',n:'01',type:'film',st:'client',t:'حبًا في إفهم',k:'Efham AI · فيلم براند',d:'00:59',pv:'../pv/efham.mp4',img:'../pv/efham.jpg',film:'../../films/cin-efham-wm.mp4',
   role:'فكرة · سكريبت · إخراج · إنتاج بالذكاء الاصطناعي · مونتاج',tools:['Nano Banana 2.1','Kling','Eleven Music','AI VO · EG + SA'],
   need:'فيلم يوصل لجمهور مصر والخليج',got:'فيلم ٥٩ ثانية · فويس مصري وسعودي · مزيكا معمولة للفيلم'},
- coffee:{cat:'SOCIAL',n:'02',type:'film',st:'spec',t:'Your Coffee Mood',k:'Dancing Goat · حملة سوشيال',d:'00:35',top:1,pv:'../pv/coffee.mp4',img:'../pv/coffee.jpg',film:'../../films/cin-coffee-mood.mp4',
+ coffee:{cat:'SOCIAL',n:'02',type:'film',st:'spec',t:'Your Coffee Mood',k:'Dancing Goat · حملة سوشيال',d:'00:35',pv:'../pv/coffee.mp4',img:'../pv/coffee.jpg',film:'../../films/cin-coffee-mood.mp4',
   role:'فكرة الحملة · إخراج · إنتاج',need:'حملة بتخلّي العميل يشارك طلباته',got:'فيلم رأسي · كروت مودز · لقطات لايف ستايل'},
- skawr:{cat:'FILM',n:'03',type:'film',st:'spec',t:'SKAWR',k:'فيلم إطلاق منتج · عربي وإنجليزي',d:'00:23',top:1,pv:'../pv/skawr.mp4',img:'../pv/skawr.jpg',film:'../../films/cin-skawr.mp4',
+ skawr:{cat:'FILM',n:'03',type:'film',st:'spec',t:'SKAWR',k:'فيلم إطلاق منتج · عربي وإنجليزي',d:'00:23',pv:'../pv/skawr.mp4',img:'../pv/skawr.jpg',film:'../../films/cin-skawr.mp4',
   role:'فكرة · سكريبت · إخراج · موشن',need:'إطلاق أداة بحث ذكي للمتاجر',got:'فيلم إطلاق بنسختين عربي وإنجليزي'},
  aqar:{cat:'MOTION',n:'04',type:'film',st:'spec',t:'عقار إكزت',k:'شرح بالأرقام · موشن جرافيك',d:'00:53',pv:'../pv/aqar.mp4',img:'../pv/aqar.jpg',film:'../../films/cin-aqar.mp4',
   role:'سكريبت · موشن جرافيك',need:'إقناع بالأرقام لمنصة عقارات',got:'فيديو موشن جرافيك · فويس مصري'},
@@ -231,7 +247,14 @@ const DATA={
  order:{n:'10',type:'order',t:'شباك التذاكر',k:'ابدأ مشروعك',img:'../pv/year.jpg',pv:'../pv/year.mp4',
   what:'ابعتلي فكرتك في جملة، والبراند، والمنصة. وهرجعلك بفكرة وخطة وعرض سعر.'}
 };
-const ORDER=['efham','coffee','skawr','aqar','badelha','rasmeti','nano','dukhoon','about','order'];
+const ALL=['efham','coffee','skawr','aqar','badelha','rasmeti','nano','dukhoon','about','order'];
+const PICKABLE=ALL.filter(x=>x!=='about'&&x!=='order');
+let CFG={top:['efham','rasmeti','nano','coffee','skawr']};
+try{const r=await fetch('config.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(Array.isArray(j.top))CFG.top=j.top;}}catch(e){}
+try{const loc=localStorage.getItem('city.top');if(loc&&new URLSearchParams(location.search).has('preview'))CFG.top=JSON.parse(loc);}catch(e){}
+CFG.top=CFG.top.filter(x=>PICKABLE.includes(x)).slice(0,5);
+CFG.top.forEach(id=>DATA[id].top=1);
+const ORDER=[...CFG.top,...ALL.filter(x=>!CFG.top.includes(x))];
 
 let renderer=null;
 try{renderer=new THREE.WebGLRenderer({antialias:!MOBILE,powerPreference:'high-performance'});if(!renderer.getContext())throw 0;}
@@ -474,7 +497,7 @@ function onLoop(t,off){t=((t%1)+1)%1;const s=t*56,seg=Math.floor(s/14),u=(s%14)/
 
 /* camera rig */
 const rig={pos:new THREE.Vector3(),tgt:new THREE.Vector3(),wantPos:new THREE.Vector3(),wantTgt:new THREE.Vector3()};
-let orbit={th:Math.PI/4,ph:.62,r:0},drag=null,focusIdx=-1,introOn=GL&&!CALM&&!MOBILE&&!location.hash;
+let orbit={th:Math.PI/4,ph:.62,r:0},drag=null,focusIdx=-1,introOn=GL&&!CALM&&!MOBILE&&!location.hash&&!location.search.includes('preview');
 const baseR=()=>{const a=innerWidth/innerHeight;return a>1?110:90*Math.min(2.15,1.02/a);};
 orbit.r=baseR();
 function overview(){if(!GL)return;scene.fog.density=.62/orbit.r;const D=innerWidth>900,sh=D?11.3:0;const c=new THREE.Vector3(Math.sin(orbit.th)*sh,0,-Math.cos(orbit.th)*sh);
@@ -508,8 +531,8 @@ function drawVF(){const i=focusIdx>=0||trailer?-1:hover;if(i<0||!document.body.c
 /* strip: Top 3 + rest */
 const strip=$('#strip');
 const STL={client:'CLIENT',spec:'SPEC',live:'LIVE',mvp:'MVP',soon:'SOON'};
-function stripBtn(b,i){const bt=document.createElement('button');bt.type='button';bt.innerHTML=`<b>${b.st?`<i class="dot st-${b.st}"></i>`:''}${b.cat||'SC '+b.n}${b.st?' · '+STL[b.st]:''}</b><span>${b.t}</span>`;bt.onclick=()=>go(i);b.btn=bt;return bt;}
-{const g1=document.createElement('div');g1.className='grp';g1.textContent='★ TOP 3';strip.appendChild(g1);
+function stripBtn(b,i){const bt=document.createElement('button');bt.type='button';bt.innerHTML=`<b>${b.st?`<i class="dot st-${b.st}"></i>`:''}${b.cat||'SC '+b.n}${b.st&&b.st!=='soon'?' · '+STL[b.st]:''}</b><span>${b.t}</span>`;bt.onclick=()=>go(i);b.btn=bt;return bt;}
+{const g1=document.createElement('div');g1.className='grp';g1.textContent='★ TOP '+CFG.top.length;strip.appendChild(g1);
  B.forEach((b,i)=>{if(b.top)strip.appendChild(stripBtn(b,i));});
  const sep=document.createElement('div');sep.className='sep';strip.appendChild(sep);
  B.forEach((b,i)=>{if(!b.top)strip.appendChild(stripBtn(b,i));});}
@@ -612,6 +635,18 @@ function startTrailer(){if(!GL)return;finishIntro();trailer=true;document.body.c
 function stopTrailer(){trailer=false;clearInterval(tTimer);document.body.classList.remove('trailer');back();}
 
 document.querySelectorAll('#cats button').forEach(c=>c.onclick=()=>go(B.findIndex(b=>b.id===c.dataset.go)));
+
+/* settings (#settings): choose and order Top 5 */
+{const set=$('#set'),L=$('#setL');let pick=[...CFG.top];
+ const draw=()=>{const rest=PICKABLE.filter(x=>!pick.includes(x));L.innerHTML=[...pick,...rest].map(id=>{const on=pick.includes(id),k=pick.indexOf(id);return `<li class="${on?'on':''}" data-id="${id}"><input type="checkbox" ${on?'checked':''} aria-label="${DATA[id].t}"><span>${DATA[id].t}</span><small>${on?'#'+(k+1):''}</small><button type="button" data-m="-1" aria-label="لفوق">↑</button><button type="button" data-m="1" aria-label="لتحت">↓</button></li>`;}).join('');
+  L.querySelectorAll('li').forEach(li=>{const id=li.dataset.id;li.querySelector('input').onchange=e=>{if(e.target.checked){if(pick.length>=5){e.target.checked=false;return;}pick.push(id);}else pick=pick.filter(x=>x!==id);draw();};
+   li.querySelectorAll('button').forEach(bt=>bt.onclick=()=>{const k=pick.indexOf(id);if(k<0)return;const j=k+(+bt.dataset.m);if(j<0||j>=pick.length)return;[pick[k],pick[j]]=[pick[j],pick[k]];draw();});});};
+ const json=()=>JSON.stringify({_help:'رتّب أهم المشاريع هنا. الأسماء المسموحة: '+PICKABLE.join(', '),top:pick},null,2);
+ const open=()=>{pick=[...CFG.top];draw();set.classList.add('on');};
+ $('#setX').onclick=()=>{set.classList.remove('on');if(location.hash==='#settings')history.replaceState(null,'',location.pathname+location.search);};
+ $('#setTry').onclick=()=>{try{localStorage.setItem('city.top',JSON.stringify(pick));}catch(e){}location.href=location.pathname+'?preview=1';};
+ $('#setCopy').onclick=()=>{const t=json();const o=$('#setOut');o.hidden=false;o.textContent=t;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$('#setCopy').textContent='اتنسخ ✓').catch(()=>{});};
+ if(location.hash==='#settings')open();addEventListener('hashchange',()=>{if(location.hash==='#settings')open();});}
 function finishIntro(){if(!introOn)return;introOn=false;document.body.classList.add('ready');}
 $('#skip').onclick=finishIntro;
 if(!MOBILE)vids.forEach(v=>v.play().catch(()=>{}));
