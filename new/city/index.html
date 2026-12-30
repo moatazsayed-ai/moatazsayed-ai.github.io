@@ -149,6 +149,17 @@ body.trailer .strip{opacity:0;pointer-events:none}
 .shot small{position:absolute;z-index:2;left:12px;top:10px;font:500 10px "JetBrains Mono";letter-spacing:.14em;color:rgba(241,236,227,.8);background:rgba(6,7,13,.5);border-radius:99px;padding:2px 8px;direction:ltr}
 @keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
 @media (max-width:760px){.shot{margin:-12px -12px 10px;height:120px;border-radius:19px 19px 0 0}}
+.estab{position:fixed;inset:0;z-index:15;pointer-events:none;opacity:0;background:#000}
+.estab.on{animation:est 2.2s ease forwards}
+.estab img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.estab.on img{animation:kb2 2.2s ease-out forwards}
+.estab::before,.estab::after{content:"";position:absolute;left:0;right:0;height:9vh;background:#000;z-index:2}
+.estab::before{top:0}.estab::after{bottom:0}
+.estab div{position:absolute;z-index:3;right:6vw;bottom:13vh;text-align:right}
+.estab small{display:block;font:500 11px "JetBrains Mono";letter-spacing:.24em;color:var(--gold);direction:ltr;text-align:right}
+.estab b{display:block;font:800 clamp(30px,5vw,64px)/1.4 "Alexandria";text-shadow:0 4px 30px rgba(0,0,0,.8)}
+@keyframes est{0%{opacity:0}12%{opacity:1}72%{opacity:1}100%{opacity:0}}
+@keyframes kb2{from{transform:scale(1.08)}to{transform:scale(1)}}
 .build{position:absolute;bottom:84px;left:22px;font:500 10.5px "JetBrains Mono";letter-spacing:.08em;color:rgba(241,236,227,.45);direction:ltr;opacity:0;transition:opacity 1s 1s}
 body.ready .build{opacity:1}
 body.trailer .build,body.trailer .top{opacity:0}
@@ -203,10 +214,11 @@ body.trailer .tcap{opacity:1}
   <svg class="beam" id="bm" aria-hidden="true"><defs><linearGradient id="bg1" gradientUnits="userSpaceOnUse" id2=""><stop offset="0" stop-color="#D6F1FF" stop-opacity=".55"/><stop offset="1" stop-color="#BFE6FF" stop-opacity=".05"/></linearGradient></defs><polygon id="bmP" fill="url(#bg1)"/><path id="bmE1" class="edge"/><path id="bmE2" class="edge"/><polygon id="bmS" class="src"/><g id="bmDots"></g><text id="bmT"></text></svg>
   <aside class="drawer hit" id="dr"></aside>
   <nav class="strip hit" id="strip" aria-label="مباني المدينة"></nav>
-  <div class="build">BUILD v2.7 · 30.12.2026 · AI ESTABLISHING SHOTS + RANK PLATES</div>
+  <div class="build">BUILD v2.8 · 30.12.2026 · ESTABLISHING CUT</div>
 </div>
 
 <div class="settings" id="set" role="dialog" aria-modal="true"><div class="box"><h3>الإعدادات · أهم المشاريع</h3><p>علّم لحد ٥ مشاريع، ورتّبهم بالأسهم. «جرّب» بيوريك الشكل عندك بس. «انسخ» بيجهّز الإعدادات عشان تحطها في config.json فتظهر لكل الناس.</p><ol id="setL"></ol><div class="row"><button class="pill gold" id="setTry" type="button">جرّب عندي</button><button class="pill" id="setCopy" type="button">انسخ الإعدادات</button><a class="pill" id="setGH" target="_blank" rel="noopener" href="https://github.com/moatazsayed-ai/moatazsayed-ai.github.io/edit/main/new/city/config.json">افتح config.json ↗</a><button class="pill" id="setX" type="button">إغلاق</button></div><pre id="setOut" hidden></pre></div></div>
+<div class="estab" id="est" aria-hidden="true"><img id="estI" alt=""><div><small id="estS"></small><b id="estT"></b></div></div>
 <div class="film" id="film" role="dialog" aria-modal="true"><button class="pill close" id="fx" type="button">رجوع للمدينة ✕</button><video id="fV" controls playsinline></video><div class="bar"><div><h3 id="fT"></h3><small id="fK"></small></div><a class="pill gold" href="../#order">عايز حاجة زي دي ←</a></div></div>
 
 <script type="module">
@@ -626,11 +638,17 @@ if(GL){CFG.top.forEach((id,k)=>{const b=B.find(x=>x.id===id);if(!b)return;const 
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;draw();document.fonts.ready.then(draw);
  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,fog:false}));sp.renderOrder=10;const sc=k===0?3.4:2.7;sp.scale.set(sc,sc*96/256,1);
  const top=b.bb.max.y,cx=(b.bb.min.x+b.bb.max.x)/2,cz=(b.bb.min.z+b.bb.max.z)/2;sp.position.set(cx,top+2.2,cz);sp.userData.y0=top+2.2;sp.userData.k=k;scene.add(sp);plates.push(sp);});}
+
+/* establishing shot: a 2-second cinematic cut to the AI image before the camera lands */
+const est=$('#est'),estI=$('#estI');let estLast=0;
+function establish(b){if(CALM||trailer)return;const now=performance.now();if(now-estLast<2600){estLast=now;return;}estLast=now;
+ estI.src='p/shots/'+b.id+'.jpg';$('#estS').textContent=`SC ${b.n} · ${b.cat||''} · ESTABLISHING SHOT`;$('#estT').textContent=b.t;
+ est.classList.remove('on');void est.offsetWidth;est.classList.add('on');}
 function playOnly(b){if(MOBILE)vids.forEach(v=>{if(!(b&&b.vs.includes(v)))v.pause();});if(b)b.vs.forEach(v=>v.play().catch(()=>{}));}
 function go(i){i=(i+B.length)%B.length;finishIntro();focusIdx=i;const b=B[i];focusOn(b);document.body.classList.add('focused');
  B.forEach(x=>x.btn&&x.btn.classList.toggle('on',x===b));strip.scrollTo({left:b.btn.offsetLeft-strip.clientWidth/2+b.btn.clientWidth/2,behavior:'smooth'});
- if(location.hash!=='#'+b.id)history.replaceState(null,'','#'+b.id);playOnly(b);scanStart(b);
- dr.classList.remove('on');clearTimeout(go.t);go.t=setTimeout(()=>{render(b);dr.scrollTop=0;dr.classList.add('on');},GL?(MOBILE?420:600):0);}
+ if(location.hash!=='#'+b.id)history.replaceState(null,'','#'+b.id);playOnly(b);scanStart(b);establish(b);
+ dr.classList.remove('on');clearTimeout(go.t);go.t=setTimeout(()=>{render(b);dr.scrollTop=0;dr.classList.add('on');},GL?(performance.now()-estLast<300?1700:(MOBILE?420:600)):0);}
 function back(){focusIdx=-1;overview();dr.classList.remove('on');document.body.classList.remove('focused');B.forEach(x=>x.btn&&x.btn.classList.remove('on'));history.replaceState(null,'',location.pathname);if(MOBILE)playOnly(null);}
 addEventListener('keydown',e=>{if(film.classList.contains('on')){if(e.key==='Escape')closeFilm();return;}if(trailer){stopTrailer();return;}
  if(e.target.closest&&e.target.closest('.drawer'))return;
