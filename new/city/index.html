@@ -276,9 +276,9 @@ const DATA={
   role:'سكريبت · موشن جرافيك',need:'إقناع بالأرقام لمنصة عقارات',got:'فيديو موشن جرافيك · فويس مصري'},
  badelha:{cat:'APP DEMO',n:'05',type:'film',st:'spec',t:'بادلها',k:'ديمو تطبيق · فويس أوفر مصري',d:'01:26',pv:'../pv/badelha.mp4',img:'../pv/badelha.jpg',film:'../../films/cin-badelha.mp4',
   role:'سكريبت · ديمو · فويس أوفر',need:'شرح تطبيق حجز ملاعب بادل',got:'فيديو ديمو خطوة بخطوة'},
- rasmeti:{cat:'WEB · PRODUCT',n:'06',type:'app',st:'live',t:'رسمتي',k:'منتج من بنائي · كتب تلوين مخصّصة للأطفال',
+ rasmeti:{cat:'WEB · PRODUCT',n:'06',type:'app',st:'live',t:'رسمتي',k:'منتج من بنائي · كتب تعليم وتلوين مخصّصة للأطفال',
   gallery:[['الكتب','p/rasmeti-3-books-pricing.jpg'],['نماذج الصفحات','p/rasmeti-2-samples.jpg']],url:'https://rasmetikids.com',urlLabel:'rasmetikids.com',
-  role:'فكرة المنتج · تصميم · بناء الموقع',what:'كتاب تلوين بطله الطفل نفسه: اسمه وشكله والعالم اللي بيحبه.',flow:'الأم بتطلب من الموقع ← تدفع InstaPay أو محفظة ← الصفحات تترسم ← تسليم',lang:'عربي وإنجليزي'},
+  role:'فكرة المنتج · تصميم · بناء الموقع',what:'كتب تلوين وتعليم ومتاهات، بطلها الطفل نفسه: اسمه وشكله والعالم اللي بيحبه.',feat:'بنولّد صورة الطفل من صورته الحقيقية بشبه يتعدّى ٩٠٪، وبجودة عالية. وده اللي بيفرّقنا عن غيرنا.',featLabel:'قوتنا',flow:'الأم بتطلب من الموقع ← تدفع InstaPay أو محفظة ← الصفحات تترسم ← تسليم',lang:'عربي وإنجليزي'},
  nano:{cat:'COMING SOON',n:'07',type:'soon',st:'soon',t:'نانو',k:'منتج جديد · تحت الإنشاء',
   role:'تصميم وتنفيذ'},
  dukhoon:{cat:'BRAND',n:'08',type:'brand',st:'spec',t:'بيت دخون',k:'براند كامل · بخور يومي للبيت السعودي',
@@ -592,7 +592,7 @@ function render(b){
   spec=`<dt>المطلوب</dt><dd>${b.need}</dd><dt>اتعمل</dt><dd>${b.got}</dd><dt>دوري</dt><dd>${b.role}</dd>${b.tools?`<dt>الأدوات</dt><dd class="tags">${b.tools.map(x=>`<span>${x}</span>`).join('')}</dd>`:''}`;
   acts=`<a class="pill gold" href="../#order">عايز حاجة زي دي</a>`;}
  else if(paper){media=`<div class="media contain" id="mG"><img src="${b.gallery[0][1]}" alt="">${b.demo?'<span class="demo">بيانات تجريبية</span>':''}</div><div class="tabs">${b.gallery.map((g,i)=>`<button type="button" data-i="${i}" class="${i?'':'on'}">${g[0]}</button>`).join('')}</div>`;
-  spec=`<dt>الفكرة</dt><dd>${b.what}</dd>${b.flow?`<dt>بيشتغل إزاي</dt><dd>${b.flow}</dd>`:''}${b.got?`<dt>اتسلّم</dt><dd>${b.got}</dd>`:''}${b.feat?`<dt>الميزة</dt><dd>${b.feat}</dd>`:''}${b.decision?`<dt>أصعب قرار</dt><dd>${b.decision}</dd>`:''}${b.lang?`<dt>اللغات</dt><dd>${b.lang}</dd>`:''}<dt>دوري</dt><dd>${b.role}</dd>${b.tools?`<dt>Stack</dt><dd class="tags">${b.tools.map(x=>`<span>${x}</span>`).join('')}</dd>`:''}`;
+  spec=`<dt>الفكرة</dt><dd>${b.what}</dd>${b.flow?`<dt>بيشتغل إزاي</dt><dd>${b.flow}</dd>`:''}${b.got?`<dt>اتسلّم</dt><dd>${b.got}</dd>`:''}${b.feat?`<dt>${b.featLabel||'الميزة'}</dt><dd>${b.feat}</dd>`:''}${b.decision?`<dt>أصعب قرار</dt><dd>${b.decision}</dd>`:''}${b.lang?`<dt>اللغات</dt><dd>${b.lang}</dd>`:''}<dt>دوري</dt><dd>${b.role}</dd>${b.tools?`<dt>Stack</dt><dd class="tags">${b.tools.map(x=>`<span>${x}</span>`).join('')}</dd>`:''}`;
   acts=b.url?`<a class="pill gold" href="${b.url}" target="_blank" rel="noopener">افتح ${b.urlLabel} ↗</a>`:b.type==='brand'?`<a class="pill gold" href="../#order">عايز براند زي ده</a>`:`<a class="pill gold" href="https://wa.me/201005134040?text=${encodeURIComponent('أهلاً معتز، عايز أشوف ديمو نانو')}" target="_blank" rel="noopener">اطلب ديمو</a>`;}
  else if(b.type==='soon'){media=`<div class="classified"><small>FILE 07 · CLASSIFIED</small><b>قريبًا</b><i>UNLOCKS AT LAUNCH</i></div>`;
   spec=`<dt>الفكرة</dt><dd><span class="red" style="width:88%"></span></dd><dt>المجال</dt><dd><span class="red" style="width:46%"></span></dd><dt>الجمهور</dt><dd><span class="red" style="width:64%"></span></dd><dt>دوري</dt><dd>${b.role}</dd><dt>الإطلاق</dt><dd>قريبًا</dd>`;
