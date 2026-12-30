@@ -603,7 +603,7 @@ function render(b){
   acts=`<a class="pill gold" href="https://wa.me/201005134040?text=${encodeURIComponent('أهلاً معتز، بلّغني أول ما نانو يطلع')}" target="_blank" rel="noopener">بلّغني أول ما يطلع</a>`;}
  else if(b.type==='about'){media=`<div class="media"><img src="${b.img}" alt="معتز سيد" style="object-position:50% 25%"></div>`;spec=`<dt>مين</dt><dd>${b.role}</dd><dt>إزاي</dt><dd>${b.what}</dd>`;acts=`<a class="pill gold" href="../#order">ابدأ مشروع معايا</a>`;}
  else{media=`<div class="media"><video src="${b.pv}" poster="${b.img}" muted loop playsinline autoplay></video></div>`;spec=`<dt>الخطوة الجاية</dt><dd>${b.what}</dd>`;acts=`<a class="pill gold" href="../#order">اكتب البريف</a><a class="pill" href="https://wa.me/201005134040" target="_blank" rel="noopener">واتساب</a>`;}
- dr.innerHTML=`<div class="shot"><img src="p/shots/${b.id}.jpg" alt=""><small>AI ESTABLISHING SHOT</small></div><div class="hd"><span class="sc">SC ${b.n}${b.d?' · '+b.d:''}</span><span style="display:flex;gap:8px;align-items:center">${chip(b.st)}<button class="x" id="dx" type="button" aria-label="رجوع للمدينة">✕</button></span></div>
+ dr.innerHTML=`<div class="shot"><img src="p/shots/${b.id}.jpg?v=logo1" alt="" style="object-position:50% ${({coffee:"0%",aqar:"8%"})[b.id]||"50%"}"><small>AI ESTABLISHING SHOT</small></div><div class="hd"><span class="sc">SC ${b.n}${b.d?' · '+b.d:''}</span><span style="display:flex;gap:8px;align-items:center">${chip(b.st)}<button class="x" id="dx" type="button" aria-label="رجوع للمدينة">✕</button></span></div>
   <h2>${b.t}</h2><p class="k">${b.k}</p>${b.hook?`<p class="hook">${b.hook}</p>`:''}${media}<dl class="spec">${spec}</dl>${b.note?`<p class="note">${b.note}</p>`:''}${b.type==='soon'?'<p class="note">مشروع تحت الإنشاء. التفاصيل مقفولة لحد يوم الإطلاق.</p>':''}${b.st==='spec'&&b.type==='film'?'<p class="note">Concept Lab: فكرة عملتها كاملة لبراند شدّني، مش بتكليف منه.</p>':''}
   <div class="act">${acts}<button class="pill" id="dn" type="button">المبنى الجاي ←</button></div>
   <div class="act" style="margin-top:8px"><button class="pill" id="dl" type="button">انسخ لينك المبنى ده</button></div><div class="copied" id="dc"></div>`;
@@ -674,7 +674,7 @@ if(GL){CFG.top.forEach((id,k)=>{const b=B.find(x=>x.id===id);if(!b)return;const 
 /* establishing shot: a 2-second cinematic cut to the AI image before the camera lands */
 const est=$('#est'),estI=$('#estI');let estLast=0;
 function establish(b){if(CALM||trailer)return;const now=performance.now();if(now-estLast<2600){estLast=now;return;}estLast=now;
- estI.src='p/shots/'+b.id+'.jpg';$('#estS').textContent=`SC ${b.n} · ${b.cat||''} · ESTABLISHING SHOT`;$('#estT').textContent=b.t;
+ estI.src='p/shots/'+b.id+'.jpg?v=logo1';estI.style.objectPosition=({efham:'70% 50%',coffee:'50% 25%',skawr:'63% 50%',aqar:'67% 30%',badelha:'53% 40%',rasmeti:'56% 50%',dukhoon:'40% 50%'})[b.id]||'50% 50%';$('#estS').textContent=`SC ${b.n} · ${b.cat||''} · ESTABLISHING SHOT`;$('#estT').textContent=b.t;
  est.classList.remove('on');void est.offsetWidth;est.classList.add('on');}
 
 /* ===== PHOTO MODE: photoreal AI city with hotspots ===== */
