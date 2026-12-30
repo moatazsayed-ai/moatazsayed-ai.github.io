@@ -181,9 +181,23 @@ body.photomode #stage{visibility:hidden}
 .hs span{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,6px);white-space:nowrap;font:500 12.5px "IBM Plex Sans Arabic";background:rgba(6,7,13,.82);border:1px solid rgba(216,180,106,.55);border-radius:8px;padding:3px 9px;color:var(--paper);opacity:0;transition:all .25s;pointer-events:none}
 .hs:hover span,.hs:focus-visible span{opacity:1;transform:translate(-50%,0)}
 .hs b{position:absolute;left:50%;top:-30px;transform:translateX(-50%);font:800 11px "Alexandria";color:var(--ink);background:linear-gradient(180deg,var(--gold2),var(--gold));border-radius:99px;padding:2px 8px;white-space:nowrap;box-shadow:0 0 14px rgba(216,180,106,.5)}
+.lg{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-radius:11px;background:rgba(8,8,14,.78);border:1px solid rgba(216,180,106,.65);box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 20px rgba(216,180,106,.2);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap;pointer-events:none;font-style:normal;transition:opacity .3s}
+.hs .lg{transform-origin:50% 100%;transform:translateX(-50%) scale(calc(1/var(--ps,1)))}
+.lg img{height:23px;width:auto;display:block}
+.lg.ef img{height:26px}.lg.sk img{height:14px}
+.lg em{font:800 15px/1 "Alexandria";color:#fff;font-style:normal}
+.lg.en em{font:600 12px/1 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.lg u{text-decoration:none;font:700 9px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;color:var(--gold2);border:1px solid rgba(216,180,106,.6);border-radius:4px;padding:3px 5px}
+.lg.lt{background:rgba(251,242,220,.96);border-color:#D8B46A}.lg.lt em{color:#22305B}
+.lg b{position:absolute;top:-11px;inset-inline-end:-12px;left:auto;transform:none}
+.hs.haslg span{bottom:auto;top:calc(100% + 8px)}
+.shot .lg{left:auto;right:14px;bottom:14px;transform:none;z-index:2}
+@media (max-width:760px){.lg{height:26px;padding:0 7px;border-radius:8px;gap:5px}.lg img{height:16px}.lg.ef img{height:18px}.lg.sk img{height:9.5px}.lg em{font-size:12px}.hs .lg.en em{display:none}.lg u{font-size:7.5px;padding:2px 3px}.lg b{top:-11px;inset-inline-end:-9px;font-size:9px;padding:1px 5px}
+ .shot .lg{height:32px;right:10px;bottom:10px}.shot .lg img{height:19px}.shot .lg.ef img{height:22px}.shot .lg.sk img{height:12px}.shot .lg em{font-size:14px}.shot .lg.en em{font-size:11px}}
 .hs .pulse{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--gold2);box-shadow:0 0 12px var(--gold);animation:pl 2.4s ease-out infinite}
 @keyframes pl{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3.2);opacity:0}}
 body.focused .hs b,body.focused .hs .pulse,body.focused .hs span{opacity:0!important}
+body.focused .hs:not(.on) .lg{opacity:0}
 .mode{font:600 12px "JetBrains Mono";letter-spacing:.06em}
 .drawer h2{margin:10px 0 0;font:800 26px/1.35 "Alexandria"}
 .drawer .k{margin:8px 0 0!important;line-height:1.6}
@@ -296,6 +310,9 @@ const DATA={
  order:{n:'10',type:'order',t:'شباك التذاكر',k:'ابدأ مشروعك',img:'../pv/year.jpg',pv:'../pv/year.mp4',
   what:'ابعتلي فكرتك في جملة، والبراند، والمنصة. وهرجعلك بفكرة وخطة وعرض سعر.'}
 };
+const LOGO={efham:{img:'p/logos/efham.png',k:'ef'},coffee:{img:'p/logos/coffee.png',txt:'Dancing Goat',en:1},skawr:{img:'p/logos/skawr.png',k:'sk'},dukhoon:{img:'p/logos/dukhoon.png'},
+ rasmeti:{img:'p/logos/rasmeti.png',txt:'رسمتي',lt:1},aqar:{txt:'عقار إكزت'},badelha:{txt:'بادلها'},nano:{txt:'نانو',sub:'SOON'}};
+const logoHTML=id=>{const L=LOGO[id];if(!L)return'';return `<i class="lg${L.lt?' lt':''}${L.en?' en':''}${L.k?' '+L.k:''}">${L.img?`<img src="${L.img}" alt="">`:''}${L.txt?`<em>${L.txt}</em>`:''}${L.sub?`<u>${L.sub}</u>`:''}</i>`;};
 const ALL=['efham','coffee','skawr','aqar','badelha','rasmeti','nano','dukhoon','about','order'];
 const PICKABLE=ALL.filter(x=>x!=='about'&&x!=='order');
 let CFG={top:['efham','rasmeti','nano','coffee','skawr']};
@@ -603,7 +620,7 @@ function render(b){
   acts=`<a class="pill gold" href="https://wa.me/201005134040?text=${encodeURIComponent('أهلاً معتز، بلّغني أول ما نانو يطلع')}" target="_blank" rel="noopener">بلّغني أول ما يطلع</a>`;}
  else if(b.type==='about'){media=`<div class="media"><img src="${b.img}" alt="معتز سيد" style="object-position:50% 25%"></div>`;spec=`<dt>مين</dt><dd>${b.role}</dd><dt>إزاي</dt><dd>${b.what}</dd>`;acts=`<a class="pill gold" href="../#order">ابدأ مشروع معايا</a>`;}
  else{media=`<div class="media"><video src="${b.pv}" poster="${b.img}" muted loop playsinline autoplay></video></div>`;spec=`<dt>الخطوة الجاية</dt><dd>${b.what}</dd>`;acts=`<a class="pill gold" href="../#order">اكتب البريف</a><a class="pill" href="https://wa.me/201005134040" target="_blank" rel="noopener">واتساب</a>`;}
- dr.innerHTML=`<div class="shot"><img src="p/shots/${b.id}.jpg" alt=""><small>AI ESTABLISHING SHOT</small></div><div class="hd"><span class="sc">SC ${b.n}${b.d?' · '+b.d:''}</span><span style="display:flex;gap:8px;align-items:center">${chip(b.st)}<button class="x" id="dx" type="button" aria-label="رجوع للمدينة">✕</button></span></div>
+ dr.innerHTML=`<div class="shot"><img src="p/shots/${b.id}.jpg" alt=""><small>AI ESTABLISHING SHOT</small>${b.type!=="soon"?logoHTML(b.id):""}</div><div class="hd"><span class="sc">SC ${b.n}${b.d?' · '+b.d:''}</span><span style="display:flex;gap:8px;align-items:center">${chip(b.st)}<button class="x" id="dx" type="button" aria-label="رجوع للمدينة">✕</button></span></div>
   <h2>${b.t}</h2><p class="k">${b.k}</p>${b.hook?`<p class="hook">${b.hook}</p>`:''}${media}<dl class="spec">${spec}</dl>${b.note?`<p class="note">${b.note}</p>`:''}${b.type==='soon'?'<p class="note">مشروع تحت الإنشاء. التفاصيل مقفولة لحد يوم الإطلاق.</p>':''}${b.st==='spec'&&b.type==='film'?'<p class="note">Concept Lab: فكرة عملتها كاملة لبراند شدّني، مش بتكليف منه.</p>':''}
   <div class="act">${acts}<button class="pill" id="dn" type="button">المبنى الجاي ←</button></div>
   <div class="act" style="margin-top:8px"><button class="pill" id="dl" type="button">انسخ لينك المبنى ده</button></div><div class="copied" id="dc"></div>`;
@@ -682,11 +699,11 @@ const HS={rasmeti:[318,212,82,124],efham:[505,145,160,165],about:[675,198,66,72]
 let PHOTO=new URLSearchParams(location.search).get('mode')!=='3d';
 const photo=$('#photo'),pw=$('#pw'),IW=1280,IH=720;let pBase={s:1,x:0,y:0},pPar={x:0,y:0},pFocus=null;
 B.forEach((b,i)=>{const r=HS[b.id];if(!r)return;const h=document.createElement('button');h.type='button';h.className='hs';h.style.cssText=`left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px`;
- const rank=CFG.top.indexOf(b.id);h.innerHTML=`<i class="pulse"></i>${rank>=0?`<b>★ ${rank+1}</b>`:''}<span>${b.t}</span>`;h.setAttribute('aria-label',b.t);h.onclick=e=>{e.stopPropagation();go(i);};pw.appendChild(h);b.hs=h;});
+ const rank=CFG.top.indexOf(b.id);h.innerHTML=`<i class="pulse"></i>${LOGO[b.id]?logoHTML(b.id).replace('</i>',(rank>=0?`<b>★ ${rank+1}</b>`:'')+'</i>'):(rank>=0?`<b>★ ${rank+1}</b>`:'')}<span>${b.t}</span>`;if(LOGO[b.id])h.classList.add('haslg');h.setAttribute('aria-label',b.t);h.onclick=e=>{e.stopPropagation();go(i);};pw.appendChild(h);b.hs=h;});
 photo.addEventListener('click',()=>{if(focusIdx>=0)back();});
 function pLayout(){const W=innerWidth,H=innerHeight,M=W<760;
- if(M){const s=Math.max(W/IW*1.3,H*.5/IH);pBase={s,x:(W-IW*s)/2,y:(H-IH*s)*.52};}
- else{const s=Math.min(W*.68/1050,H*.92/560);pBase={s,x:W*.38-630*s,y:H*.56-380*s};}pApply();}
+ if(M){const s=Math.min(W/740,H*.56/IH);pBase={s,x:W/2-624*s,y:H*.37-70*s};}
+ else{const s=Math.min(W*.68/1050,H*.92/560);pBase={s,x:W*.38-630*s,y:H*.56-380*s};}pw.style.setProperty('--ps',pBase.s);pApply();}
 function pApply(){let {s,x,y}=pBase;if(pFocus){const r=HS[pFocus.id],cx=r[0]+r[2]/2,cy=r[1]+r[3]/2,M=innerWidth<760;const z=M?2.3:1.9;s=pBase.s*z;const tx=M?innerWidth/2:innerWidth*.34,ty=M?innerHeight*.3:innerHeight*.5;x=tx-cx*s;y=ty-cy*s;}
  else{x+=pPar.x;y+=pPar.y;}pw.style.transform=`translate(${x}px,${y}px) scale(${s})`;}
 addEventListener('pointermove',e=>{if(!PHOTO||pFocus)return;pPar.x=(e.clientX/innerWidth-.5)*-18;pPar.y=(e.clientY/innerHeight-.5)*-12;pw.style.transition='transform .9s cubic-bezier(.2,.8,.2,1)';pApply();});
