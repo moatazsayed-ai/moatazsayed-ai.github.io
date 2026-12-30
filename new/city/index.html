@@ -142,6 +142,13 @@ body.trailer .strip{opacity:0;pointer-events:none}
 .settings .row .pill{flex:1;justify-content:center;color:#16131F;background:transparent;border-color:rgba(22,19,31,.2);backdrop-filter:none}
 .settings .row .pill.gold{color:var(--ink)}
 .settings pre{direction:ltr;text-align:left;background:#16131F;color:#F3D99B;border-radius:10px;padding:10px;font:500 12px "JetBrains Mono";white-space:pre-wrap;margin:10px 0 0}
+.shot{position:relative;margin:-16px -16px 12px;height:168px;overflow:hidden;border-radius:21px 21px 0 0}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 14s ease-out both}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(9,10,20,.92))}
+.drawer.paper .shot::after{background:linear-gradient(180deg,transparent 45%,var(--cream))}
+.shot small{position:absolute;z-index:2;left:12px;top:10px;font:500 10px "JetBrains Mono";letter-spacing:.14em;color:rgba(241,236,227,.8);background:rgba(6,7,13,.5);border-radius:99px;padding:2px 8px;direction:ltr}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+@media (max-width:760px){.shot{margin:-12px -12px 10px;height:120px;border-radius:19px 19px 0 0}}
 .build{position:absolute;bottom:84px;left:22px;font:500 10.5px "JetBrains Mono";letter-spacing:.08em;color:rgba(241,236,227,.45);direction:ltr;opacity:0;transition:opacity 1s 1s}
 body.ready .build{opacity:1}
 body.trailer .build,body.trailer .top{opacity:0}
@@ -196,7 +203,7 @@ body.trailer .tcap{opacity:1}
   <svg class="beam" id="bm" aria-hidden="true"><defs><linearGradient id="bg1" gradientUnits="userSpaceOnUse" id2=""><stop offset="0" stop-color="#D6F1FF" stop-opacity=".55"/><stop offset="1" stop-color="#BFE6FF" stop-opacity=".05"/></linearGradient></defs><polygon id="bmP" fill="url(#bg1)"/><path id="bmE1" class="edge"/><path id="bmE2" class="edge"/><polygon id="bmS" class="src"/><g id="bmDots"></g><text id="bmT"></text></svg>
   <aside class="drawer hit" id="dr"></aside>
   <nav class="strip hit" id="strip" aria-label="مباني المدينة"></nav>
-  <div class="build">BUILD v2.6 · 30.12.2026 · TOP 5 + SETTINGS</div>
+  <div class="build">BUILD v2.7 · 30.12.2026 · AI ESTABLISHING SHOTS + RANK PLATES</div>
 </div>
 
 <div class="settings" id="set" role="dialog" aria-modal="true"><div class="box"><h3>الإعدادات · أهم المشاريع</h3><p>علّم لحد ٥ مشاريع، ورتّبهم بالأسهم. «جرّب» بيوريك الشكل عندك بس. «انسخ» بيجهّز الإعدادات عشان تحطها في config.json فتظهر لكل الناس.</p><ol id="setL"></ol><div class="row"><button class="pill gold" id="setTry" type="button">جرّب عندي</button><button class="pill" id="setCopy" type="button">انسخ الإعدادات</button><a class="pill" id="setGH" target="_blank" rel="noopener" href="https://github.com/moatazsayed-ai/moatazsayed-ai.github.io/edit/main/new/city/config.json">افتح config.json ↗</a><button class="pill" id="setX" type="button">إغلاق</button></div><pre id="setOut" hidden></pre></div></div>
@@ -554,7 +561,7 @@ function render(b){
   acts=`<a class="pill gold" href="https://wa.me/201005134040?text=${encodeURIComponent('أهلاً معتز، بلّغني أول ما نانو يطلع')}" target="_blank" rel="noopener">بلّغني أول ما يطلع</a>`;}
  else if(b.type==='about'){media=`<div class="media"><img src="${b.img}" alt="معتز سيد" style="object-position:50% 25%"></div>`;spec=`<dt>مين</dt><dd>${b.role}</dd><dt>إزاي</dt><dd>${b.what}</dd>`;acts=`<a class="pill gold" href="../#order">ابدأ مشروع معايا</a>`;}
  else{media=`<div class="media"><video src="${b.pv}" poster="${b.img}" muted loop playsinline autoplay></video></div>`;spec=`<dt>الخطوة الجاية</dt><dd>${b.what}</dd>`;acts=`<a class="pill gold" href="../#order">اكتب البريف</a><a class="pill" href="https://wa.me/201005134040" target="_blank" rel="noopener">واتساب</a>`;}
- dr.innerHTML=`<div class="hd"><span class="sc">SC ${b.n}${b.d?' · '+b.d:''}</span><span style="display:flex;gap:8px;align-items:center">${chip(b.st)}<button class="x" id="dx" type="button" aria-label="رجوع للمدينة">✕</button></span></div>
+ dr.innerHTML=`<div class="shot"><img src="p/shots/${b.id}.jpg" alt=""><small>AI ESTABLISHING SHOT</small></div><div class="hd"><span class="sc">SC ${b.n}${b.d?' · '+b.d:''}</span><span style="display:flex;gap:8px;align-items:center">${chip(b.st)}<button class="x" id="dx" type="button" aria-label="رجوع للمدينة">✕</button></span></div>
   <h2>${b.t}</h2><p class="k">${b.k}</p>${media}<dl class="spec">${spec}</dl>${b.note?`<p class="note">${b.note}</p>`:''}${b.type==='soon'?'<p class="note">مشروع تحت الإنشاء. التفاصيل مقفولة لحد يوم الإطلاق.</p>':''}${b.st==='spec'&&b.type==='film'?'<p class="note">Concept Lab: فكرة عملتها كاملة لبراند شدّني، مش بتكليف منه.</p>':''}
   <div class="act">${acts}<button class="pill" id="dn" type="button">المبنى الجاي ←</button></div>
   <div class="act" style="margin-top:8px"><button class="pill" id="dl" type="button">انسخ لينك المبنى ده</button></div><div class="copied" id="dc"></div>`;
@@ -610,6 +617,15 @@ function spotTick(dt){if(!GL)return;const on=focusIdx>=0&&!trailer,b=on?B[focusI
  if(b){const c=b.bb.getCenter(new THREE.Vector3()),sz=b.bb.getSize(new THREE.Vector3());spot.target.position.copy(c);const n=new THREE.Vector3(...(b.cd||b.nrm)).normalize();spot.position.copy(c).addScaledVector(n,14).add(new THREE.Vector3(0,sz.y+14,0));}
  const SK={rasmeti:.3,dukhoon:.28,coffee:.45,about:.7,order:.6};spot.intensity+=((on?7*(SK[b.id]||1):0)-spot.intensity)*k;
  B.forEach(x=>{if(!x.scr||x.scr.userData.shader)return;const m=x.scr.material,want=(on&&x===b)?2.1:(on?.35:(x.scr.userData.v?.85:(x.scr.userData.ei||.7)));m.emissiveIntensity+=(want-m.emissiveIntensity)*k;});}
+
+/* rank plates above Top 5 buildings (driven by config.json) */
+const plates=[];
+if(GL){CFG.top.forEach((id,k)=>{const b=B.find(x=>x.id===id);if(!b)return;const c=document.createElement('canvas');c.width=256;c.height=96;const x=c.getContext('2d');
+ const draw=()=>{x.clearRect(0,0,256,96);x.fillStyle='rgba(6,7,13,.78)';x.strokeStyle='#D8B46A';x.lineWidth=4;x.beginPath();x.roundRect(6,10,244,76,38);x.fill();x.stroke();
+  x.fillStyle='#F3D99B';x.font='800 44px Alexandria, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('★ '+(k+1),128,50);t.needsUpdate=true;};
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;draw();document.fonts.ready.then(draw);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,fog:false}));sp.renderOrder=10;const sc=k===0?3.4:2.7;sp.scale.set(sc,sc*96/256,1);
+ const top=b.bb.max.y,cx=(b.bb.min.x+b.bb.max.x)/2,cz=(b.bb.min.z+b.bb.max.z)/2;sp.position.set(cx,top+2.2,cz);sp.userData.y0=top+2.2;sp.userData.k=k;scene.add(sp);plates.push(sp);});}
 function playOnly(b){if(MOBILE)vids.forEach(v=>{if(!(b&&b.vs.includes(v)))v.pause();});if(b)b.vs.forEach(v=>v.play().catch(()=>{}));}
 function go(i){i=(i+B.length)%B.length;finishIntro();focusIdx=i;const b=B[i];focusOn(b);document.body.classList.add('focused');
  B.forEach(x=>x.btn&&x.btn.classList.toggle('on',x===b));strip.scrollTo({left:b.btn.offsetLeft-strip.clientWidth/2+b.btn.clientWidth/2,behavior:'smooth'});
@@ -668,7 +684,7 @@ const frame=()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
  cars.forEach(c=>{if(!CALM)c.t+=c.v*dt;const {p,dir}=onLoop(c.t,c.off);const d=c.v<0?dir.clone().negate():dir;c.g.position.set(p.x,0,p.z);c.g.rotation.y=Math.atan2(-d.z,d.x);});
  if(!CALM)spinners.forEach(o=>{if(o.userData.spin)o.rotation.y+=dt*o.userData.spin;if(o.userData.bob!==undefined)o.position.y=3.4+Math.sin(t*.8+o.userData.bob)*.35;});
  smoke.forEach(o=>{const u=(t*.12+o.userData.smoke)%1;o.position.set(2+Math.sin(u*7+o.userData.smoke*9)*.35*u,6+u*5.5,Math.cos(u*5)*.25*u);o.scale.setScalar(.5+u*2.2);o.material.opacity=Math.sin(u*Math.PI)*.32;});
- shaders.forEach(m=>m.uniforms.t.value=t);blinks.forEach(o=>o.visible=(t%1.4)<.7);pMat.uniforms.t.value=t;grade.uniforms.t.value=t%10;
+ shaders.forEach(m=>m.uniforms.t.value=t);plates.forEach(p=>{p.position.y=p.userData.y0+Math.sin(t*1.2+p.userData.k)*.25;p.material.opacity=(focusIdx<0&&!trailer)?1:0;p.visible=p.material.opacity>0;});blinks.forEach(o=>o.visible=(t%1.4)<.7);pMat.uniforms.t.value=t;grade.uniforms.t.value=t%10;
  scanTick();spotTick(dt);composer.render();drawVF();drawBeam(t);requestAnimationFrame(frame);};
 frame();
 }
