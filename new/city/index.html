@@ -67,7 +67,7 @@ body.trailer .strip{opacity:0;pointer-events:none}
 .chip.client{background:var(--gold);color:var(--ink);border-color:transparent}
 .chip.live{border-color:rgba(47,138,92,.5);color:#2f8a5c}
 .chip.mvp{border-color:rgba(90,70,184,.5);color:#5a46b8}
-.chip.spec{color:var(--mute)}
+.chip.spec{color:var(--mute)}.drawer.paper .chip.spec{color:#5b5566;border-color:rgba(22,19,31,.22)}
 .drawer .x{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px;flex:none}
 .drawer.paper .x{border-color:rgba(22,19,31,.18)}
 .drawer h2{margin:10px 0 0;font:800 26px/1.45 "Alexandria"}
@@ -98,6 +98,20 @@ body.trailer .strip{opacity:0;pointer-events:none}
 .drawer.paper .act .pill:not(.gold){background:transparent;color:#16131F;border-color:rgba(22,19,31,.2);backdrop-filter:none}
 .copied{font-size:12px;color:var(--gold);min-height:18px;margin-top:6px;word-break:break-all;direction:ltr;text-align:right}
 .drawer.paper .copied{color:var(--goldD)}
+.link{position:absolute;inset:0;width:100%;height:100%;pointer-events:none!important;opacity:0;transition:opacity .35s}
+.link.on{opacity:1}
+.link{filter:drop-shadow(0 0 4px rgba(216,180,106,.8))}.link path{fill:none;stroke:#F3D99B;stroke-width:2;stroke-dasharray:4 6;animation:dash 1.2s linear infinite}
+.link .rt{fill:none;stroke:var(--gold);stroke-width:1.2}
+.link .rt2{fill:none;stroke:var(--gold);stroke-width:1;opacity:.5;transform-box:fill-box;transform-origin:center;animation:ping 1.8s ease-out infinite}
+.link .dt{fill:var(--gold)}
+.link text{font:500 11px "JetBrains Mono";fill:var(--gold);letter-spacing:.12em}
+@keyframes dash{to{stroke-dashoffset:-18}}
+@keyframes ping{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.2);opacity:0}}
+.drawer.on{animation:reveal .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes reveal{0%{clip-path:inset(0 0 100% 0)}100%{clip-path:inset(0 0 0 0)}}
+.drawer::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;pointer-events:none}
+.drawer.on::after{animation:scan .9s ease-out .05s}
+@keyframes scan{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(60vh)}}
 .build{position:absolute;bottom:84px;left:22px;font:500 10.5px "JetBrains Mono";letter-spacing:.08em;color:rgba(241,236,227,.45);direction:ltr;opacity:0;transition:opacity 1s 1s}
 body.ready .build{opacity:1}
 body.trailer .build,body.trailer .top{opacity:0}
@@ -147,11 +161,12 @@ body.trailer .tcap{opacity:1}
     <div class="hit" style="display:flex;gap:8px"><a class="pill" href="../">عرض عادي</a><a class="pill gold" href="../#order">ابدأ مشروعك</a></div>
   </div>
   <div class="title"><span class="eyebrow">AI FILM DIRECTOR · EGYPT &amp; GCC</span><h1>أفلام إعلانية عربية<br><span>بإحساس السينما.</span></h1><p>دي مدينتي. كل مبنى فيها فيلم أو منتج. دوس على أي مبنى وادخل.</p>
-   <div class="stats"><span><b>5</b>أفلام</span><span><b>1</b>شغل لعميل</span><span><b>2</b>منتجات من بنائي</span></div></div>
+   <div class="stats"><span><b>5</b>أفلام</span><span><b>1</b>شغل لعميل</span><span><b>2</b>منتجات من بنائي</span><span><b>1</b>براند كامل</span></div></div>
   <div class="vf" id="vf"><i></i><i></i><i></i><i></i><span id="vfL"></span></div>
+  <svg class="link" id="lk" aria-hidden="true"><path id="lkP"/><circle class="rt2" id="lkR2" r="10"/><circle class="rt" id="lkR" r="9"/><circle class="dt" id="lkD" r="2.5"/><circle class="dt" id="lkE" r="3"/><text id="lkT"></text></svg>
   <aside class="drawer hit" id="dr"></aside>
   <nav class="strip hit" id="strip" aria-label="مباني المدينة"></nav>
-  <div class="build">BUILD v2.1 · 30.12.2026 · +RASMETI +NANO +FAST TRACK</div>
+  <div class="build">BUILD v2.2 · 30.12.2026 · +BAIT DUKHOON</div>
 </div>
 
 <div class="film" id="film" role="dialog" aria-modal="true"><button class="pill close" id="fx" type="button">رجوع للمدينة ✕</button><video id="fV" controls playsinline></video><div class="bar"><div><h3 id="fT"></h3><small id="fK"></small></div><a class="pill gold" href="../#order">عايز حاجة زي دي ←</a></div></div>
@@ -193,12 +208,18 @@ const DATA={
   role:'فكرة المنتج · تصميم UX · البناء',what:'«اشتري بيزنس في مصر من أي مكان. فريق نانو راجع مستنداته، وقيّم سعره.»',
   flow:'البايع يعرض ← فريق نانو يراجع المستندات ويقيّم السعر ← المشتري يقدّم طلب شراء من أي دولة',feat:'«جواز سفر البيزنس»: مدة الاسترداد التقديرية، ودخل المالك، وتقييم نانو وسببه',tools:['Next.js','Supabase'],
   note:'MVP. كل البيزنسات اللي في الصور بيانات تجريبية.'},
- about:{n:'08',type:'about',t:'استوديو المخرج',k:'مين ورا الكاميرا',img:'../../img/moataz.jpg',
+ dukhoon:{n:'08',type:'brand',st:'spec',t:'بيت دخون',k:'براند كامل · بخور يومي للبيت السعودي',
+  gallery:[['لوحة الهوية','p/dukhoon-identity.jpg'],['البوستات','p/dukhoon-posts.jpg'],['إعلانات A/B','p/dukhoon-ads.jpg']],
+  role:'الاسم · التموضع · الهوية واللوجو · دليل الأسلوب · المحتوى · الإعلانات',what:'«دخون كل يوم، مو بس للضيف». السوق كله بيبيع البخور للضيوف والمناسبات، وبيت دخون بيبيعه كطقس يومي للبيت نفسه.',
+  got:'لوجو بـ ٣ أشكال · ٣ ألوان (جمرة، عود، جص) · ٣ بوستات وكاروسيل · إعلانين A/B وستوري',
+  decision:'سبت صورة المنتج المتولّدة رغم إنها أجمل، وصوّرت منتج حقيقي في نور النهار. الإعلان لازم يوعد بحاجة هتوصل فعلًا.',tools:['Nano Banana Pro','Claude Design'],
+  note:'Concept Lab: براند كامل لعميل افتراضي (مشروع تخرج). الصور المتولّدة متعلّم عليها، وصورة المنتج في الإعلان حقيقية.'},
+ about:{n:'09',type:'about',t:'استوديو المخرج',k:'مين ورا الكاميرا',img:'../../img/moataz.jpg',
   role:'مخرج إبداعي بعقلية مدير مشاريع',what:'بريف واضح، ومراجعات في مراحل محددة، وسبب ورا كل لقطة. الذكاء الاصطناعي أداة الإنتاج، والفكرة والذوق شغلي.'},
- order:{n:'09',type:'order',t:'شباك التذاكر',k:'ابدأ مشروعك',img:'../pv/year.jpg',pv:'../pv/year.mp4',
+ order:{n:'10',type:'order',t:'شباك التذاكر',k:'ابدأ مشروعك',img:'../pv/year.jpg',pv:'../pv/year.mp4',
   what:'ابعتلي فكرتك في جملة، والبراند، والمنصة. وهرجعلك بفكرة وخطة وعرض سعر.'}
 };
-const ORDER=['efham','coffee','skawr','aqar','badelha','rasmeti','nano','about','order'];
+const ORDER=['efham','coffee','skawr','aqar','badelha','rasmeti','nano','dukhoon','about','order'];
 
 let renderer=null;
 try{renderer=new THREE.WebGLRenderer({antialias:!MOBILE,powerPreference:'high-performance'});if(!renderer.getContext())throw 0;}
@@ -357,6 +378,25 @@ const tree=(x,z,s)=>{put(box(.22*s,1.1*s,.22*s,M.trunk,0),x,.55*s,z);const c=new
  put(sign('MVP · DEMO DATA',3.2,.5,{color:'#06070D',bg:'#B4A0F5',font:800}),1.6,1.55,2.74,g);
  building('nano',g,0,17.5,[0,4.6,20.5],[0,0,1]);}
 
+/* 08 BAIT DUKHOON · Najdi house with mabkhara smoke */
+{const g=new THREE.Group();
+ const jiss=std({color:0xE9DFD0,roughness:.85}),oud=std({color:0x3B2A22,roughness:.6}),jamra=std({color:0x9C3D1E,emissive:0xC2552A,emissiveIntensity:1.6});
+ put(box(7.4,4.4,5.6,jiss,.12),0,2.2,0,g);put(box(4.6,2.6,4.2,jiss,.1),-1.2,5.7,-.4,g);
+ const mer=new THREE.ConeGeometry(.28,.6,4);
+ for(let x=-3.4;x<=3.4;x+=.68){const m=new THREE.Mesh(mer,jiss);m.rotation.y=Math.PI/4;m.castShadow=true;put(m,x,4.7,2.8,g);}
+ for(let x=-3.3;x<=.9;x+=.6){const m=new THREE.Mesh(mer,jiss);m.rotation.y=Math.PI/4;m.castShadow=true;put(m,x,7.3,1.7,g);}
+ put(box(1.5,2.5,.2,oud,.05),-1.9,1.25,2.82,g);put(new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),M.goldMetal),-1.4,1.3,2.95,g);
+ [[-3.1,3.2],[-.6,3.2],[-2.4,5.9],[-.1,5.9]].forEach(([x,y])=>put(box(.7,.9,.1,M.warm,.04),x,y,y>5?1.72:2.82,g));
+ put(box(3,3.7,.2,oud,.06),1.9,2.35,2.84,g);put(imgScreen('p/dukhoon-morning.jpg',2.7,3.38,.55),1.9,2.35,2.96,g);
+ put(sign('بيت دخون',3,.75,{color:'#F3ECE2',bg:'#3B2A22'}),-1.9,3.4,2.93,g);
+ /* rooftop mabkhara + ember */
+ const mb=new THREE.Group();put(box(.9,.5,.9,oud,.08),0,.25,0,mb);put(box(.5,.5,.5,oud,.04),0,.75,0,mb);put(box(1,.25,1,oud,.06),0,1.1,0,mb);put(new THREE.Mesh(new THREE.SphereGeometry(.22,12,10),jamra),0,1.3,0,mb);mb.position.set(2,4.4,0);g.add(mb);
+ const ember=new THREE.PointLight(0xff8a4a,6,6,2);ember.position.set(2,6,0);g.add(ember);
+ /* smoke */
+ const sm=new THREE.CanvasTexture((()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const gr=x.createRadialGradient(32,32,2,32,32,30);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);return c;})());
+ for(let i=0;i<14;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:sm,color:0xE8DCCB,transparent:true,opacity:.0,depthWrite:false}));sp.position.set(2,6,0);sp.userData.smoke=i/14;g.add(sp);}
+ building('dukhoon',g,16.5,19,[18.4,2.35,21.9],[0,0,1],1,.85);}
+
 /* 08 about */
 {const g=new THREE.Group();
  const shell=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.4,8,40,1,false,0,Math.PI),M.dark);shell.rotation.z=Math.PI/2;shell.castShadow=shell.receiveShadow=true;put(shell,0,0,0,g);
@@ -370,7 +410,7 @@ const tree=(x,z,s)=>{put(box(.22*s,1.1*s,.22*s,M.trunk,0),x,.55*s,z);const c=new
  put(box(3.8,3,2.8,M.goldMetal,.35),0,1.5,0,g);put(box(2.6,1.1,.1,M.warm,.04),0,1.8,1.42,g);put(box(4.4,.32,3.4,M.dark,.12),0,3.16,0,g);
  put(sign('التذاكر',3.6,1,{bg:'#0b0c16'}),0,3.9,.9,g);
  [-1.4,1.4].forEach(x=>put(box(.08,1,.08,M.goldMetal,0),x,.5,2.8,g));put(box(2.8,.06,.06,std({color:0x3a2a1a,roughness:.6}),0),0,.85,2.8,g);
- building('order',g,16.5,17.5,[16.5,2,18.9],[0,0,1]);}
+ building('order',g,16.5,10.8,[16.5,2,12.2],[0,0,1],1,.8,[1,0,.3]);}
 
 const beamMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false,uniforms:{c:{value:new THREE.Color(0xF3D99B)}},
  vertexShader:'varying float vY;varying vec3 vN;varying vec3 vV;void main(){vY=uv.y;vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
@@ -454,18 +494,18 @@ function stripBtn(b,i){const bt=document.createElement('button');bt.type='button
 const dr=$('#dr');
 function chip(st){return st?`<span class="chip ${st}">${st==='live'?'● ':''}${STL[st]}</span>`:'';}
 function render(b){
- const paper=b.type==='app'||b.type==='venture';dr.classList.toggle('paper',paper);
+ const paper=b.type==='app'||b.type==='venture'||b.type==='brand';dr.classList.toggle('paper',paper);
  let media='',spec='',acts='';
  if(b.type==='film'){media=`<div class="media" id="mF"><video src="${b.pv}" poster="${b.img}" muted loop playsinline autoplay></video><span class="play"><i><svg width="11" height="11" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="#06070D"/></svg></i>شغّل الفيلم بالصوت · ${b.d}</span></div>`;
   spec=`<dt>المطلوب</dt><dd>${b.need}</dd><dt>اتعمل</dt><dd>${b.got}</dd><dt>دوري</dt><dd>${b.role}</dd>${b.tools?`<dt>الأدوات</dt><dd class="tags">${b.tools.map(x=>`<span>${x}</span>`).join('')}</dd>`:''}`;
   acts=`<a class="pill gold" href="../#order">عايز حاجة زي دي</a>`;}
  else if(paper){media=`<div class="media contain" id="mG"><img src="${b.gallery[0][1]}" alt="">${b.demo?'<span class="demo">بيانات تجريبية</span>':''}</div><div class="tabs">${b.gallery.map((g,i)=>`<button type="button" data-i="${i}" class="${i?'':'on'}">${g[0]}</button>`).join('')}</div>`;
-  spec=`<dt>الفكرة</dt><dd>${b.what}</dd><dt>بيشتغل إزاي</dt><dd>${b.flow}</dd>${b.feat?`<dt>الميزة</dt><dd>${b.feat}</dd>`:''}${b.lang?`<dt>اللغات</dt><dd>${b.lang}</dd>`:''}<dt>دوري</dt><dd>${b.role}</dd>${b.tools?`<dt>Stack</dt><dd class="tags">${b.tools.map(x=>`<span>${x}</span>`).join('')}</dd>`:''}`;
-  acts=b.url?`<a class="pill gold" href="${b.url}" target="_blank" rel="noopener">افتح ${b.urlLabel} ↗</a>`:`<a class="pill gold" href="https://wa.me/201005134040?text=${encodeURIComponent('أهلاً معتز، عايز أشوف ديمو نانو')}" target="_blank" rel="noopener">اطلب ديمو</a>`;}
+  spec=`<dt>الفكرة</dt><dd>${b.what}</dd>${b.flow?`<dt>بيشتغل إزاي</dt><dd>${b.flow}</dd>`:''}${b.got?`<dt>اتسلّم</dt><dd>${b.got}</dd>`:''}${b.feat?`<dt>الميزة</dt><dd>${b.feat}</dd>`:''}${b.decision?`<dt>أصعب قرار</dt><dd>${b.decision}</dd>`:''}${b.lang?`<dt>اللغات</dt><dd>${b.lang}</dd>`:''}<dt>دوري</dt><dd>${b.role}</dd>${b.tools?`<dt>Stack</dt><dd class="tags">${b.tools.map(x=>`<span>${x}</span>`).join('')}</dd>`:''}`;
+  acts=b.url?`<a class="pill gold" href="${b.url}" target="_blank" rel="noopener">افتح ${b.urlLabel} ↗</a>`:b.type==='brand'?`<a class="pill gold" href="../#order">عايز براند زي ده</a>`:`<a class="pill gold" href="https://wa.me/201005134040?text=${encodeURIComponent('أهلاً معتز، عايز أشوف ديمو نانو')}" target="_blank" rel="noopener">اطلب ديمو</a>`;}
  else if(b.type==='about'){media=`<div class="media"><img src="${b.img}" alt="معتز سيد" style="object-position:50% 25%"></div>`;spec=`<dt>مين</dt><dd>${b.role}</dd><dt>إزاي</dt><dd>${b.what}</dd>`;acts=`<a class="pill gold" href="../#order">ابدأ مشروع معايا</a>`;}
  else{media=`<div class="media"><video src="${b.pv}" poster="${b.img}" muted loop playsinline autoplay></video></div>`;spec=`<dt>الخطوة الجاية</dt><dd>${b.what}</dd>`;acts=`<a class="pill gold" href="../#order">اكتب البريف</a><a class="pill" href="https://wa.me/201005134040" target="_blank" rel="noopener">واتساب</a>`;}
  dr.innerHTML=`<div class="hd"><span class="sc">SC ${b.n}${b.d?' · '+b.d:''}</span><span style="display:flex;gap:8px;align-items:center">${chip(b.st)}<button class="x" id="dx" type="button" aria-label="رجوع للمدينة">✕</button></span></div>
-  <h2>${b.t}</h2><p class="k">${b.k}</p>${media}<dl class="spec">${spec}</dl>${b.note?`<p class="note">${b.note}</p>`:''}${b.st==='spec'?'<p class="note">Concept Lab: فكرة عملتها كاملة لبراند شدّني، مش بتكليف منه.</p>':''}
+  <h2>${b.t}</h2><p class="k">${b.k}</p>${media}<dl class="spec">${spec}</dl>${b.note?`<p class="note">${b.note}</p>`:''}${b.st==='spec'&&b.type==='film'?'<p class="note">Concept Lab: فكرة عملتها كاملة لبراند شدّني، مش بتكليف منه.</p>':''}
   <div class="act">${acts}<button class="pill" id="dn" type="button">المبنى الجاي ←</button></div>
   <div class="act" style="margin-top:8px"><button class="pill" id="dl" type="button">انسخ لينك المبنى ده</button></div><div class="copied" id="dc"></div>`;
  $('#dx').onclick=back;$('#dn').onclick=()=>go(focusIdx+1);
@@ -474,6 +514,18 @@ function render(b){
  dr.querySelectorAll('.tabs button').forEach(t=>t.onclick=()=>{dr.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===t));$('#mG img').src=b.gallery[+t.dataset.i][1];});
 }
 
+
+/* intel link: dotted leader from building to inspector */
+const lk=$('#lk'),lkP=$('#lkP'),lkR=$('#lkR'),lkR2=$('#lkR2'),lkD=$('#lkD'),lkE=$('#lkE'),lkT=$('#lkT'),av=new THREE.Vector3();
+function drawLink(){if(focusIdx<0||trailer||!dr.classList.contains('on')){lk.classList.remove('on');return;}
+ const b=B[focusIdx];av.set(...b.focus).project(cam);if(av.z>1){lk.classList.remove('on');return;}
+ const x=(av.x+1)/2*innerWidth,y=(1-av.y)/2*innerHeight,r=dr.getBoundingClientRect();
+ let ex,ey,d;
+ if(innerWidth>760){ex=r.left;ey=Math.min(Math.max(y,r.top+60),r.top+180);const mx=x+(ex-x)*.55;d=`M${x},${y} L${mx},${y} L${mx+Math.abs(ey-y)*0},${ey} L${ex},${ey}`;
+  d=`M${x},${y} L${mx-Math.min(40,Math.abs(ey-y))},${y} L${mx},${ey} L${ex},${ey}`;}
+ else{ex=Math.min(Math.max(x,r.left+40),r.right-40);ey=r.top;const my=y+(ey-y)*.5;d=`M${x},${y} L${x},${my} L${ex},${my} L${ex},${ey}`;}
+ lkP.setAttribute('d',d);[lkR,lkR2,lkD].forEach(c=>{c.setAttribute('cx',x);c.setAttribute('cy',y);});lkE.setAttribute('cx',ex);lkE.setAttribute('cy',ey);
+ lkT.setAttribute('x',x+14);lkT.setAttribute('y',y-14);lkT.textContent=`LOCK · SC ${b.n}`;lk.classList.add('on');}
 function playOnly(b){if(MOBILE)vids.forEach(v=>{if(!(b&&b.vs.includes(v)))v.pause();});if(b)b.vs.forEach(v=>v.play().catch(()=>{}));}
 function go(i){i=(i+B.length)%B.length;finishIntro();focusIdx=i;const b=B[i];focusOn(b);document.body.classList.add('focused');
  B.forEach(x=>x.btn&&x.btn.classList.toggle('on',x===b));strip.scrollTo({left:b.btn.offsetLeft-strip.clientWidth/2+b.btn.clientWidth/2,behavior:'smooth'});
@@ -508,7 +560,7 @@ addEventListener('resize',()=>{if(!GL)return;cam.aspect=innerWidth/innerHeight;c
 
 if(GL){
 const clock=new THREE.Clock();const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
-const spinners=[];scene.traverse(o=>{if(o.userData.spin||o.userData.bob!==undefined)spinners.push(o);});
+const spinners=[],smoke=[];scene.traverse(o=>{if(o.userData.spin||o.userData.bob!==undefined)spinners.push(o);if(o.userData.smoke!==undefined)smoke.push(o);});
 const frame=()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
  if(introOn){const p=Math.min(1,(performance.now()-introStart)/5200),e=ease(p);rig.pos.lerpVectors(introFrom,rig.wantPos,e);rig.tgt.lerpVectors(introTgt,rig.wantTgt,e);if(p>=.55)document.body.classList.add('ready');if(p>=1)introOn=false;}
  else{const k=1-Math.pow(trailer?.25:.02,dt);rig.pos.lerp(rig.wantPos,k);rig.tgt.lerp(rig.wantTgt,k);}
@@ -517,8 +569,9 @@ const frame=()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
  beams.forEach(({p,ph})=>{p.rotation.z=Math.sin(t*.35+ph)*.42;p.rotation.x=Math.cos(t*.27+ph)*.3-.12;});
  cars.forEach(c=>{if(!CALM)c.t+=c.v*dt;const {p,dir}=onLoop(c.t,c.off);const d=c.v<0?dir.clone().negate():dir;c.g.position.set(p.x,0,p.z);c.g.rotation.y=Math.atan2(-d.z,d.x);});
  if(!CALM)spinners.forEach(o=>{if(o.userData.spin)o.rotation.y+=dt*o.userData.spin;if(o.userData.bob!==undefined)o.position.y=3.4+Math.sin(t*.8+o.userData.bob)*.35;});
+ smoke.forEach(o=>{const u=(t*.12+o.userData.smoke)%1;o.position.set(2+Math.sin(u*7+o.userData.smoke*9)*.35*u,6+u*5.5,Math.cos(u*5)*.25*u);o.scale.setScalar(.5+u*2.2);o.material.opacity=Math.sin(u*Math.PI)*.32;});
  pMat.uniforms.t.value=t;grade.uniforms.t.value=t%10;
- composer.render();drawVF();requestAnimationFrame(frame);};
+ composer.render();drawVF();drawLink();requestAnimationFrame(frame);};
 frame();
 }
 window.__go=go;window.__back=back;window.__trailer=startTrailer;
