@@ -54,7 +54,7 @@ body.trailer .strip{opacity:0;pointer-events:none}
 .strip button.on{background:rgba(216,180,106,.18)}
 .strip button.on b{color:var(--gold)}
 .dot{width:6px;height:6px;border-radius:50%;display:inline-block}
-.st-client{background:var(--gold)}.st-spec{background:rgba(241,236,227,.4)}.st-live{background:var(--live)}.st-mvp{background:var(--vio)}
+.st-client{background:var(--gold)}.st-spec{background:rgba(241,236,227,.4)}.st-live{background:var(--live)}.st-mvp{background:var(--vio)}.st-soon{background:var(--vio);box-shadow:0 0 6px var(--vio);animation:bl 1.2s steps(2,start) infinite}
 .drawer{position:absolute;top:70px;bottom:86px;right:18px;width:400px;border-radius:22px;padding:16px;overflow:auto;scrollbar-width:none;opacity:0;transform:translateX(30px);transition:opacity .5s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1),background .4s,color .4s;pointer-events:none!important;
  border:1px solid rgba(216,180,106,.4);background:linear-gradient(180deg,rgba(20,22,38,.88),rgba(9,10,20,.92));backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);box-shadow:0 30px 90px rgba(0,0,0,.5)}
 .drawer::-webkit-scrollbar{display:none}
@@ -67,7 +67,7 @@ body.trailer .strip{opacity:0;pointer-events:none}
 .chip.client{background:var(--gold);color:var(--ink);border-color:transparent}
 .chip.live{border-color:rgba(47,138,92,.5);color:#2f8a5c}
 .chip.mvp{border-color:rgba(90,70,184,.5);color:#5a46b8}
-.chip.spec{color:var(--mute)}.drawer.paper .chip.spec{color:#5b5566;border-color:rgba(22,19,31,.22)}
+.chip.spec{color:var(--mute)}.chip.soon{border-color:rgba(180,160,245,.7);color:var(--vio)}.drawer.paper .chip.spec{color:#5b5566;border-color:rgba(22,19,31,.22)}
 .drawer .x{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px;flex:none}
 .drawer.paper .x{border-color:rgba(22,19,31,.18)}
 .drawer h2{margin:10px 0 0;font:800 26px/1.45 "Alexandria"}
@@ -119,6 +119,14 @@ body.trailer .strip{opacity:0;pointer-events:none}
 .drawer::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;pointer-events:none}
 .drawer.on::after{animation:scan .9s ease-out .05s}
 @keyframes scan{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(60vh)}}
+.classified{position:relative;margin-top:14px;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#0d0b1a;display:grid;place-items:center;border:1px solid rgba(180,160,245,.35)}
+.classified::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(180,160,245,.07) 0 2px,transparent 2px 4px);animation:scn 6s linear infinite}
+.classified b{position:relative;font:800 34px/1.3 "Alexandria";color:var(--paper);letter-spacing:.02em}
+.classified small{position:absolute;top:10px;left:12px;font:500 10.5px "JetBrains Mono";letter-spacing:.2em;color:var(--vio);direction:ltr}
+.classified i{position:absolute;bottom:10px;right:12px;font:500 10.5px "JetBrains Mono";letter-spacing:.16em;color:rgba(241,236,227,.5);direction:ltr;font-style:normal}
+@keyframes scn{to{background-position:0 120px}}
+.red{display:inline-block;height:.95em;vertical-align:-.12em;border-radius:3px;background:linear-gradient(90deg,#2a2540,#3a3358,#2a2540);background-size:200% 100%;animation:shim 2.4s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
 .build{position:absolute;bottom:84px;left:22px;font:500 10.5px "JetBrains Mono";letter-spacing:.08em;color:rgba(241,236,227,.45);direction:ltr;opacity:0;transition:opacity 1s 1s}
 body.ready .build{opacity:1}
 body.trailer .build,body.trailer .top{opacity:0}
@@ -173,7 +181,7 @@ body.trailer .tcap{opacity:1}
   <svg class="beam" id="bm" aria-hidden="true"><defs><linearGradient id="bg1" gradientUnits="userSpaceOnUse" id2=""><stop offset="0" stop-color="#D6F1FF" stop-opacity=".55"/><stop offset="1" stop-color="#BFE6FF" stop-opacity=".05"/></linearGradient></defs><polygon id="bmP" fill="url(#bg1)"/><path id="bmE1" class="edge"/><path id="bmE2" class="edge"/><polygon id="bmS" class="src"/><g id="bmDots"></g><text id="bmT"></text></svg>
   <aside class="drawer hit" id="dr"></aside>
   <nav class="strip hit" id="strip" aria-label="مباني المدينة"></nav>
-  <div class="build">BUILD v2.4 · 30.12.2026 · SPOTLIGHT MODE</div>
+  <div class="build">BUILD v2.5 · 30.12.2026 · FILE 07 CLASSIFIED</div>
 </div>
 
 <div class="film" id="film" role="dialog" aria-modal="true"><button class="pill close" id="fx" type="button">رجوع للمدينة ✕</button><video id="fV" controls playsinline></video><div class="bar"><div><h3 id="fT"></h3><small id="fK"></small></div><a class="pill gold" href="../#order">عايز حاجة زي دي ←</a></div></div>
@@ -210,11 +218,8 @@ const DATA={
  rasmeti:{cat:'WEB · PRODUCT',n:'06',type:'app',st:'live',t:'رسمتي',k:'منتج من بنائي · كتب تلوين مخصّصة للأطفال',
   gallery:[['الكتب','p/rasmeti-3-books-pricing.jpg'],['نماذج الصفحات','p/rasmeti-2-samples.jpg']],url:'https://rasmetikids.com',urlLabel:'rasmetikids.com',
   role:'فكرة المنتج · تصميم · بناء الموقع',what:'كتاب تلوين بطله الطفل نفسه: اسمه وشكله والعالم اللي بيحبه.',flow:'الأم بتطلب من الموقع ← تدفع InstaPay أو محفظة ← الصفحات تترسم ← تسليم',lang:'عربي وإنجليزي'},
- nano:{cat:'WEB · PRODUCT',n:'07',type:'venture',st:'mvp',t:'نانو',k:'منتج من بنائي · سوق بيع وشراء البيزنس الشغّال في مصر',
-  gallery:[['ديسكتوب','p/nano-desktop.jpg'],['موبايل','p/nano-mobile.jpg']],demo:1,
-  role:'فكرة المنتج · تصميم UX · البناء',what:'«اشتري بيزنس في مصر من أي مكان. فريق نانو راجع مستنداته، وقيّم سعره.»',
-  flow:'البايع يعرض ← فريق نانو يراجع المستندات ويقيّم السعر ← المشتري يقدّم طلب شراء من أي دولة',feat:'«جواز سفر البيزنس»: مدة الاسترداد التقديرية، ودخل المالك، وتقييم نانو وسببه',tools:['Next.js','Supabase'],
-  note:'MVP. كل البيزنسات اللي في الصور بيانات تجريبية.'},
+ nano:{cat:'COMING SOON',n:'07',type:'soon',st:'soon',t:'نانو',k:'منتج جديد · تحت الإنشاء',
+  role:'تصميم وتنفيذ'},
  dukhoon:{cat:'BRAND',n:'08',type:'brand',st:'spec',t:'بيت دخون',k:'براند كامل · بخور يومي للبيت السعودي',
   gallery:[['لوحة الهوية','p/dukhoon-identity.jpg'],['البوستات','p/dukhoon-posts.jpg'],['إعلانات A/B','p/dukhoon-ads.jpg']],
   role:'الاسم · التموضع · الهوية واللوجو · دليل الأسلوب · المحتوى · الإعلانات',what:'«دخون كل يوم، مو بس للضيف». السوق كله بيبيع البخور للضيوف والمناسبات، وبيت دخون بيبيعه كطقس يومي للبيت نفسه.',
@@ -374,16 +379,28 @@ const tree=(x,z,s)=>{put(box(.22*s,1.1*s,.22*s,M.trunk,0),x,.55*s,z);const c=new
  [[-3.6,3.6,0xF4C14A],[3.9,-2.6,0x9fd3cf],[-3.9,-3.3,0xf2a6a0]].forEach(([x,z,c],i)=>{const b=new THREE.Mesh(new THREE.SphereGeometry(.5,20,14),std({color:c,roughness:.3,emissive:c,emissiveIntensity:.3}));put(b,x,3.4,z,g);b.userData.bob=i*2;put(box(.02,2.6,.02,M.white,0),x,1.6,z,g);});
  building('rasmeti',g,-16.5,-16.5,[-14.6,6.9,-15.1],[0,0,1],1,.8);}
 
-/* 07 NANO · venture tower */
+/* 07 NANO · under wraps: tarp, scaffolding, crane, static screen */
 {const g=new THREE.Group();
- put(box(7,9,5.4,M.vio,.3),0,4.5,0,g);
- for(let y=1;y<9;y+=1)put(box(7.06,.05,5.46,M.vioLit,0),0,y,0,g);
- put(box(7.4,.4,5.8,M.goldMetal,.15),0,9.2,0,g);
- const mk=new THREE.Group();[[0,1,1],[-1,0,1],[-1,-1,1],[1,-1,1],[1,-.25,.5]].forEach(([x,y,h])=>put(box(.8,.8*h,.8,x===0&&y===1?M.vioLit:M.white,.06),x*.95,y*.95,0,mk));mk.position.set(0,11.3,0);g.add(mk);mk.userData.spin=.4;
- put(box(6.4,3.8,.24,M.dark,.08),0,4.6,2.84,g);put(imgScreen('p/nano-desktop.jpg',6.1,3.38,.8),0,4.6,2.97,g);
- put(sign('نانو',2,.7,{color:'#B4A0F5'}),-2.2,7.3,2.74,g);
- put(sign('MVP · DEMO DATA',3.2,.5,{color:'#06070D',bg:'#B4A0F5',font:800}),1.6,1.55,2.74,g);
- building('nano',g,0,17.5,[0,4.6,20.5],[0,0,1]);}
+ const tarp=std({color:0x15132a,roughness:.95,metalness:0});
+ put(box(7,9,5.4,tarp,.25),0,4.5,0,g);
+ [2.2,4.6,7].forEach(y=>put(box(7.08,.06,5.48,M.vioLit,0),0,y,0,g));
+ const pipe=std({color:0x8a7a5a,roughness:.4,metalness:.8});
+ for(let x=-3.6;x<=3.6;x+=1.2)put(box(.07,9.6,.07,pipe,0),x,4.8,3.05,g);
+ for(let y=.6;y<=9.6;y+=1.5)put(box(7.3,.07,.07,pipe,0),0,y,3.05,g);
+ for(let y=.6;y<=9.6;y+=3)put(box(7.3,.12,.5,std({color:0x3a3326,roughness:.8}),0),0,y,3.3,g);
+ /* crane */
+ put(box(.35,8,.35,pipe,0),2.6,13,-1.6,g);put(box(10,.3,.3,pipe,0),.6,17,-1.6,g);put(box(1.2,.8,.8,M.dark,.1),-3.8,16.6,-1.6,g);
+ put(box(.03,5,.03,M.white,0),4.8,14.5,-1.6,g);put(box(.7,.5,.7,M.goldMetal,.05),4.8,11.9,-1.6,g);
+ const blink=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),M.vioLit);put(blink,5.4,17.3,-1.6,g);blink.userData.blink=1;
+ /* static screen */
+ put(box(6.4,3.8,.24,M.dark,.08),0,5.6,3.6,g);
+ const stM=new THREE.ShaderMaterial({uniforms:{t:{value:0}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'uniform float t;varying vec2 vUv;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}void main(){vec2 q=floor(vUv*vec2(160.,90.));float n=h(q+floor(t*24.));float sl=.75+.25*sin(vUv.y*300.+t*8.);vec3 c=mix(vec3(.08,.06,.16),vec3(.7,.62,.98),n*.55)*sl;float bar=smoothstep(.0,.02,abs(fract(vUv.y-t*.15)-.5)-.47);c*=1.-(1.-bar)*.0;c+=vec3(.7,.6,1.)*(1.-smoothstep(0.,.04,abs(vUv.y-fract(t*.3))))*.25;gl_FragColor=vec4(c,1.);}'});
+ const st=new THREE.Mesh(new THREE.PlaneGeometry(6.1,3.38),stM);st.userData.scr=[6.1,3.38];st.userData.shader=stM;put(st,0,5.6,3.73,g);
+ put(sign('قريبًا',3.2,1.1,{color:'#F1ECE3'}),0,5.75,3.76,g);
+ put(sign('COMING SOON · قريبًا · COMING SOON',6.8,.55,{color:'#06070D',bg:'#B4A0F5'}),0,1.4,3.45,g);
+ put(sign('نانو',2,.7,{color:'#B4A0F5'}),-2.2,8.2,3.42,g);
+ building('nano',g,0,17.5,[0,5.6,21.2],[0,0,1]);}
 
 /* 08 BAIT DUKHOON · Najdi house with mabkhara smoke */
 {const g=new THREE.Group();
@@ -490,7 +507,7 @@ function drawVF(){const i=focusIdx>=0||trailer?-1:hover;if(i<0||!document.body.c
 
 /* strip: Top 3 + rest */
 const strip=$('#strip');
-const STL={client:'CLIENT',spec:'SPEC',live:'LIVE',mvp:'MVP'};
+const STL={client:'CLIENT',spec:'SPEC',live:'LIVE',mvp:'MVP',soon:'SOON'};
 function stripBtn(b,i){const bt=document.createElement('button');bt.type='button';bt.innerHTML=`<b>${b.st?`<i class="dot st-${b.st}"></i>`:''}${b.cat||'SC '+b.n}${b.st?' · '+STL[b.st]:''}</b><span>${b.t}</span>`;bt.onclick=()=>go(i);b.btn=bt;return bt;}
 {const g1=document.createElement('div');g1.className='grp';g1.textContent='★ TOP 3';strip.appendChild(g1);
  B.forEach((b,i)=>{if(b.top)strip.appendChild(stripBtn(b,i));});
@@ -509,10 +526,13 @@ function render(b){
  else if(paper){media=`<div class="media contain" id="mG"><img src="${b.gallery[0][1]}" alt="">${b.demo?'<span class="demo">بيانات تجريبية</span>':''}</div><div class="tabs">${b.gallery.map((g,i)=>`<button type="button" data-i="${i}" class="${i?'':'on'}">${g[0]}</button>`).join('')}</div>`;
   spec=`<dt>الفكرة</dt><dd>${b.what}</dd>${b.flow?`<dt>بيشتغل إزاي</dt><dd>${b.flow}</dd>`:''}${b.got?`<dt>اتسلّم</dt><dd>${b.got}</dd>`:''}${b.feat?`<dt>الميزة</dt><dd>${b.feat}</dd>`:''}${b.decision?`<dt>أصعب قرار</dt><dd>${b.decision}</dd>`:''}${b.lang?`<dt>اللغات</dt><dd>${b.lang}</dd>`:''}<dt>دوري</dt><dd>${b.role}</dd>${b.tools?`<dt>Stack</dt><dd class="tags">${b.tools.map(x=>`<span>${x}</span>`).join('')}</dd>`:''}`;
   acts=b.url?`<a class="pill gold" href="${b.url}" target="_blank" rel="noopener">افتح ${b.urlLabel} ↗</a>`:b.type==='brand'?`<a class="pill gold" href="../#order">عايز براند زي ده</a>`:`<a class="pill gold" href="https://wa.me/201005134040?text=${encodeURIComponent('أهلاً معتز، عايز أشوف ديمو نانو')}" target="_blank" rel="noopener">اطلب ديمو</a>`;}
+ else if(b.type==='soon'){media=`<div class="classified"><small>FILE 07 · CLASSIFIED</small><b>قريبًا</b><i>UNLOCKS AT LAUNCH</i></div>`;
+  spec=`<dt>الفكرة</dt><dd><span class="red" style="width:88%"></span></dd><dt>المجال</dt><dd><span class="red" style="width:46%"></span></dd><dt>الجمهور</dt><dd><span class="red" style="width:64%"></span></dd><dt>دوري</dt><dd>${b.role}</dd><dt>الإطلاق</dt><dd>قريبًا</dd>`;
+  acts=`<a class="pill gold" href="https://wa.me/201005134040?text=${encodeURIComponent('أهلاً معتز، بلّغني أول ما نانو يطلع')}" target="_blank" rel="noopener">بلّغني أول ما يطلع</a>`;}
  else if(b.type==='about'){media=`<div class="media"><img src="${b.img}" alt="معتز سيد" style="object-position:50% 25%"></div>`;spec=`<dt>مين</dt><dd>${b.role}</dd><dt>إزاي</dt><dd>${b.what}</dd>`;acts=`<a class="pill gold" href="../#order">ابدأ مشروع معايا</a>`;}
  else{media=`<div class="media"><video src="${b.pv}" poster="${b.img}" muted loop playsinline autoplay></video></div>`;spec=`<dt>الخطوة الجاية</dt><dd>${b.what}</dd>`;acts=`<a class="pill gold" href="../#order">اكتب البريف</a><a class="pill" href="https://wa.me/201005134040" target="_blank" rel="noopener">واتساب</a>`;}
  dr.innerHTML=`<div class="hd"><span class="sc">SC ${b.n}${b.d?' · '+b.d:''}</span><span style="display:flex;gap:8px;align-items:center">${chip(b.st)}<button class="x" id="dx" type="button" aria-label="رجوع للمدينة">✕</button></span></div>
-  <h2>${b.t}</h2><p class="k">${b.k}</p>${media}<dl class="spec">${spec}</dl>${b.note?`<p class="note">${b.note}</p>`:''}${b.st==='spec'&&b.type==='film'?'<p class="note">Concept Lab: فكرة عملتها كاملة لبراند شدّني، مش بتكليف منه.</p>':''}
+  <h2>${b.t}</h2><p class="k">${b.k}</p>${media}<dl class="spec">${spec}</dl>${b.note?`<p class="note">${b.note}</p>`:''}${b.type==='soon'?'<p class="note">مشروع تحت الإنشاء. التفاصيل مقفولة لحد يوم الإطلاق.</p>':''}${b.st==='spec'&&b.type==='film'?'<p class="note">Concept Lab: فكرة عملتها كاملة لبراند شدّني، مش بتكليف منه.</p>':''}
   <div class="act">${acts}<button class="pill" id="dn" type="button">المبنى الجاي ←</button></div>
   <div class="act" style="margin-top:8px"><button class="pill" id="dl" type="button">انسخ لينك المبنى ده</button></div><div class="copied" id="dc"></div>`;
  $('#dx').onclick=back;$('#dn').onclick=()=>go(focusIdx+1);
@@ -566,7 +586,7 @@ function spotTick(dt){if(!GL)return;const on=focusIdx>=0&&!trailer,b=on?B[focusI
  beams.forEach(({p})=>p.children[0].material.uniforms.c.value.lerp(on?new THREE.Color(0x3a3018):new THREE.Color(0xF3D99B),k));
  if(b){const c=b.bb.getCenter(new THREE.Vector3()),sz=b.bb.getSize(new THREE.Vector3());spot.target.position.copy(c);const n=new THREE.Vector3(...(b.cd||b.nrm)).normalize();spot.position.copy(c).addScaledVector(n,14).add(new THREE.Vector3(0,sz.y+14,0));}
  const SK={rasmeti:.3,dukhoon:.28,coffee:.45,about:.7,order:.6};spot.intensity+=((on?7*(SK[b.id]||1):0)-spot.intensity)*k;
- B.forEach(x=>{if(!x.scr)return;const m=x.scr.material,want=(on&&x===b)?2.1:(on?.35:(x.scr.userData.v?.85:(x.scr.userData.ei||.7)));m.emissiveIntensity+=(want-m.emissiveIntensity)*k;});}
+ B.forEach(x=>{if(!x.scr||x.scr.userData.shader)return;const m=x.scr.material,want=(on&&x===b)?2.1:(on?.35:(x.scr.userData.v?.85:(x.scr.userData.ei||.7)));m.emissiveIntensity+=(want-m.emissiveIntensity)*k;});}
 function playOnly(b){if(MOBILE)vids.forEach(v=>{if(!(b&&b.vs.includes(v)))v.pause();});if(b)b.vs.forEach(v=>v.play().catch(()=>{}));}
 function go(i){i=(i+B.length)%B.length;finishIntro();focusIdx=i;const b=B[i];focusOn(b);document.body.classList.add('focused');
  B.forEach(x=>x.btn&&x.btn.classList.toggle('on',x===b));strip.scrollTo({left:b.btn.offsetLeft-strip.clientWidth/2+b.btn.clientWidth/2,behavior:'smooth'});
@@ -602,7 +622,7 @@ addEventListener('resize',()=>{if(!GL)return;cam.aspect=innerWidth/innerHeight;c
 
 if(GL){
 const clock=new THREE.Clock();const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
-const spinners=[],smoke=[];scene.traverse(o=>{if(o.userData.spin||o.userData.bob!==undefined)spinners.push(o);if(o.userData.smoke!==undefined)smoke.push(o);});
+const spinners=[],smoke=[],shaders=[],blinks=[];scene.traverse(o=>{if(o.userData.shader)shaders.push(o.userData.shader);if(o.userData.blink)blinks.push(o);if(o.userData.spin||o.userData.bob!==undefined)spinners.push(o);if(o.userData.smoke!==undefined)smoke.push(o);});
 const frame=()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
  if(introOn){const p=Math.min(1,(performance.now()-introStart)/5200),e=ease(p);rig.pos.lerpVectors(introFrom,rig.wantPos,e);rig.tgt.lerpVectors(introTgt,rig.wantTgt,e);if(p>=.55)document.body.classList.add('ready');if(p>=1)introOn=false;}
  else{const k=1-Math.pow(trailer?.25:.02,dt);rig.pos.lerp(rig.wantPos,k);rig.tgt.lerp(rig.wantTgt,k);}
@@ -612,7 +632,7 @@ const frame=()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
  cars.forEach(c=>{if(!CALM)c.t+=c.v*dt;const {p,dir}=onLoop(c.t,c.off);const d=c.v<0?dir.clone().negate():dir;c.g.position.set(p.x,0,p.z);c.g.rotation.y=Math.atan2(-d.z,d.x);});
  if(!CALM)spinners.forEach(o=>{if(o.userData.spin)o.rotation.y+=dt*o.userData.spin;if(o.userData.bob!==undefined)o.position.y=3.4+Math.sin(t*.8+o.userData.bob)*.35;});
  smoke.forEach(o=>{const u=(t*.12+o.userData.smoke)%1;o.position.set(2+Math.sin(u*7+o.userData.smoke*9)*.35*u,6+u*5.5,Math.cos(u*5)*.25*u);o.scale.setScalar(.5+u*2.2);o.material.opacity=Math.sin(u*Math.PI)*.32;});
- pMat.uniforms.t.value=t;grade.uniforms.t.value=t%10;
+ shaders.forEach(m=>m.uniforms.t.value=t);blinks.forEach(o=>o.visible=(t%1.4)<.7);pMat.uniforms.t.value=t;grade.uniforms.t.value=t%10;
  scanTick();spotTick(dt);composer.render();drawVF();drawBeam(t);requestAnimationFrame(frame);};
 frame();
 }
