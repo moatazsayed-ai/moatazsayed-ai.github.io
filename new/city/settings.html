@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الإعدادات · مدينة معتز</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@800&family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#06070D;color:#16131F;font:400 15px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;display:flex;justify-content:center;padding:20px}
+.box{width:min(480px,100%);background:#F4EEE3;border-radius:20px;padding:20px;align-self:flex-start}
+h1{margin:0;font:800 22px/1.4 "Alexandria"}
+p{margin:4px 0 12px;color:#5b5566;font-size:14px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+li{display:flex;align-items:center;gap:8px;border:1px solid rgba(22,19,31,.14);border-radius:12px;padding:8px 10px;background:#fff}
+li.on{border-color:#8A6A2E;background:#fbf4e4}
+li span{flex:1;font-weight:600}
+li small{font:500 10px "JetBrains Mono";color:#8A6A2E;direction:ltr}
+li button{border:1px solid rgba(22,19,31,.18);background:transparent;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:15px}
+input{width:20px;height:20px}
+.row{display:grid;gap:8px;margin-top:14px}
+.btn{display:block;text-align:center;border:1px solid rgba(22,19,31,.2);border-radius:99px;padding:11px 14px;font:600 14px "IBM Plex Sans Arabic";color:#16131F;text-decoration:none;background:transparent;cursor:pointer}
+.btn.gold{background:linear-gradient(180deg,#F3D99B,#D8B46A);border-color:transparent}
+pre{direction:ltr;text-align:left;background:#16131F;color:#F3D99B;border-radius:10px;padding:10px;font:500 12px "JetBrains Mono";white-space:pre-wrap;margin:10px 0 0}
+.steps{margin-top:16px;padding-top:12px;border-top:1px solid rgba(22,19,31,.12);font-size:13.5px;color:#3b3646}
+.steps b{color:#8A6A2E}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>الإعدادات · أهم المشاريع</h1>
+  <p>علّم لحد ٥ مشاريع، ورتّبهم بالأسهم ↑↓.</p>
+  <ol id="L"></ol>
+  <div class="row">
+    <button class="btn gold" id="try" type="button">جرّب الشكل عندي</button>
+    <button class="btn" id="copy" type="button">انسخ الإعدادات</button>
+    <a class="btn" target="_blank" rel="noopener" href="https://github.com/moatazsayed-ai/moatazsayed-ai.github.io/edit/main/new/city/config.json">افتح config.json على GitHub ↗</a>
+    <a class="btn" href="./">رجوع للمدينة</a>
+  </div>
+  <pre id="out" hidden></pre>
+  <div class="steps"><b>عشان يظهر لكل الناس:</b> ١) دوس «انسخ الإعدادات» · ٢) افتح config.json على GitHub · ٣) امسح اللي فيه والزق · ٤) دوس «Commit changes». بعد دقيقة أو اتنين هيظهر.</div>
+</div>
+<script>
+const NAMES={efham:'حبًا في إفهم',coffee:'Your Coffee Mood',skawr:'SKAWR',aqar:'عقار إكزت',badelha:'بادلها',rasmeti:'رسمتي',nano:'نانو',dukhoon:'بيت دخون'};
+const IDS=Object.keys(NAMES);let pick=['efham','rasmeti','nano','coffee','skawr'];
+const L=document.getElementById('L');
+function draw(){const rest=IDS.filter(x=>!pick.includes(x));L.innerHTML=[...pick,...rest].map(id=>{const on=pick.includes(id),k=pick.indexOf(id);
+ return `<li class="${on?'on':''}" data-id="${id}"><input type="checkbox" ${on?'checked':''} aria-label="${NAMES[id]}"><span>${NAMES[id]}</span><small>${on?'#'+(k+1):''}</small><button type="button" data-m="-1" aria-label="لفوق">↑</button><button type="button" data-m="1" aria-label="لتحت">↓</button></li>`;}).join('');
+ L.querySelectorAll('li').forEach(li=>{const id=li.dataset.id;li.querySelector('input').onchange=e=>{if(e.target.checked){if(pick.length>=5){e.target.checked=false;alert('الحد الأقصى ٥');return;}pick.push(id);}else pick=pick.filter(x=>x!==id);draw();};
+  li.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=pick.indexOf(id);if(k<0)return;const j=k+(+b.dataset.m);if(j<0||j>=pick.length)return;[pick[k],pick[j]]=[pick[j],pick[k]];draw();});});}
+const json=()=>JSON.stringify({_help:'رتّب أهم المشاريع هنا. الأسماء المسموحة: '+IDS.join(', '),top:pick},null,2);
+document.getElementById('try').onclick=()=>{try{localStorage.setItem('city.top',JSON.stringify(pick));}catch(e){}location.href='./?preview=1';};
+document.getElementById('copy').onclick=()=>{const t=json(),o=document.getElementById('out');o.hidden=false;o.textContent=t;
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>document.getElementById('copy').textContent='اتنسخ ✓').catch(()=>{});};
+fetch('config.json?'+Date.now()).then(r=>r.json()).then(j=>{if(Array.isArray(j.top))pick=j.top.filter(x=>IDS.includes(x)).slice(0,5);draw();}).catch(draw);
+draw();
+</script>
+</body>
+</html>
