@@ -109,10 +109,10 @@ body.trailer .strip{opacity:0;pointer-events:none}
 @keyframes ping{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.2);opacity:0}}
 .beam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none!important;opacity:0;transition:opacity .5s;mix-blend-mode:screen}
 .beam.on{opacity:1}
-.beam .edge{fill:none;stroke:#F3D99B;stroke-width:1;stroke-opacity:.55;stroke-dasharray:2 5;animation:dsh 1s linear infinite}
-.beam .src{fill:none;stroke:#F3D99B;stroke-width:2;filter:drop-shadow(0 0 6px #D8B46A)}
-.beam circle{fill:#FFF3D6;filter:drop-shadow(0 0 4px #F3D99B)}
-.beam text{font:500 11px "JetBrains Mono";fill:#F3D99B;letter-spacing:.14em}
+.beam .edge{fill:none;stroke:#D6F1FF;stroke-width:1.2;stroke-opacity:.8;stroke-dasharray:2 5;animation:dsh 1s linear infinite}
+.beam .src{fill:none;stroke:#EAF8FF;stroke-width:2.2;filter:drop-shadow(0 0 8px #9BD8FF)}
+.beam circle{fill:#fff;filter:drop-shadow(0 0 5px #9BD8FF)}
+.beam text{font:500 11px "JetBrains Mono";fill:#CFEFFF;letter-spacing:.14em}
 @keyframes dsh{to{stroke-dashoffset:-14}}
 .drawer.on{animation:reveal .7s cubic-bezier(.2,.8,.2,1)}
 @keyframes reveal{0%{clip-path:inset(0 0 100% 0)}100%{clip-path:inset(0 0 0 0)}}
@@ -170,10 +170,10 @@ body.trailer .tcap{opacity:1}
   <div class="title"><span class="eyebrow">AI CREATIVE DIRECTOR · EGYPT &amp; GCC</span><h1>استوديو إبداعي<br><span>بالذكاء الاصطناعي.</span></h1><p>أفلام وإعلانات، ريلز، هوية براند، ومواقع ومنتجات رقمية. كل مبنى في المدينة دي شغل حقيقي، دوس عليه وادخل.</p>
    <div class="stats hit" id="cats"><button type="button" data-go="efham"><b>4</b>أفلام وإعلانات</button><button type="button" data-go="coffee"><b>1</b>ريلز وسوشيال</button><button type="button" data-go="dukhoon"><b>1</b>هوية براند</button><button type="button" data-go="rasmeti"><b>2</b>مواقع ومنتجات</button></div></div>
   <div class="vf" id="vf"><i></i><i></i><i></i><i></i><span id="vfL"></span></div>
-  <svg class="beam" id="bm" aria-hidden="true"><defs><linearGradient id="bg1" gradientUnits="userSpaceOnUse" id2=""><stop offset="0" stop-color="#F3D99B" stop-opacity=".34"/><stop offset="1" stop-color="#F3D99B" stop-opacity=".03"/></linearGradient></defs><polygon id="bmP" fill="url(#bg1)"/><path id="bmE1" class="edge"/><path id="bmE2" class="edge"/><polygon id="bmS" class="src"/><g id="bmDots"></g><text id="bmT"></text></svg>
+  <svg class="beam" id="bm" aria-hidden="true"><defs><linearGradient id="bg1" gradientUnits="userSpaceOnUse" id2=""><stop offset="0" stop-color="#D6F1FF" stop-opacity=".55"/><stop offset="1" stop-color="#BFE6FF" stop-opacity=".05"/></linearGradient></defs><polygon id="bmP" fill="url(#bg1)"/><path id="bmE1" class="edge"/><path id="bmE2" class="edge"/><polygon id="bmS" class="src"/><g id="bmDots"></g><text id="bmT"></text></svg>
   <aside class="drawer hit" id="dr"></aside>
   <nav class="strip hit" id="strip" aria-label="مباني المدينة"></nav>
-  <div class="build">BUILD v2.3 · 30.12.2026 · CREATIVE CITY · +PROJECTOR BEAM</div>
+  <div class="build">BUILD v2.4 · 30.12.2026 · SPOTLIGHT MODE</div>
 </div>
 
 <div class="film" id="film" role="dialog" aria-modal="true"><button class="pill close" id="fx" type="button">رجوع للمدينة ✕</button><video id="fV" controls playsinline></video><div class="bar"><div><h3 id="fT"></h3><small id="fK"></small></div><a class="pill gold" href="../#order">عايز حاجة زي دي ←</a></div></div>
@@ -261,7 +261,7 @@ function videoScreen(src,poster,w,h){
  v.addEventListener('playing',()=>{const t=new THREE.VideoTexture(v);t.colorSpace=THREE.SRGBColorSpace;m.map=t;m.emissiveMap=t;m.needsUpdate=true;},{once:true});
  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);mesh.userData.v=v;mesh.userData.scr=[w,h];return mesh;}
 function imgScreen(src,w,h,ei=.7,crop=null){const t=new THREE.TextureLoader().load(src);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;if(crop){t.repeat.set(crop[0],crop[1]);t.offset.set(crop[2],crop[3]);}
- const ms=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:ei,roughness:.4}));ms.userData.scr=[w,h];return ms;}
+ const ms=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:ei,roughness:.4}));ms.userData.scr=[w,h];ms.userData.ei=ei;return ms;}
 function sign(text,w,h,{color='#F3D99B',bg=null,font=800}={}){
  const c=document.createElement('canvas');const S=256;c.width=Math.round(S*w/h);c.height=S;
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
@@ -550,13 +550,23 @@ function drawBeam(t){if(!GL||focusIdx<0||trailer||!dr.classList.contains('on')){
 /* 3D scan ring sweeping up the selected building */
 let scanRing=null;
 if(GL){const g=new THREE.BufferGeometry().setFromPoints([[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5],[-.5,-.5]].map(([x,z])=>new THREE.Vector3(x,0,z)));
- scanRing=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xF3D99B,transparent:true,opacity:0,depthTest:false,blending:THREE.AdditiveBlending}));scanRing.renderOrder=9;scene.add(scanRing);
- const pl=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0xF3D99B,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));pl.rotation.x=-Math.PI/2;scanRing.add(pl);scanRing.userData.pl=pl;}
+ scanRing=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xCFEFFF,transparent:true,opacity:0,depthTest:false,blending:THREE.AdditiveBlending}));scanRing.renderOrder=9;scene.add(scanRing);
+ const pl=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0xCFEFFF,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));pl.rotation.x=-Math.PI/2;scanRing.add(pl);scanRing.userData.pl=pl;}
 function scanStart(b){if(scanRing)scanRing.userData.s={b,t0:performance.now()+350};}
 function scanTick(){if(!scanRing||!scanRing.userData.s)return;const {b,t0}=scanRing.userData.s,p=(performance.now()-t0)/1400;if(p<0)return;
  if(p>1){scanRing.material.opacity=0;scanRing.userData.pl.material.opacity=0;scanRing.userData.s=null;return;}
  const bb=b.bb,e=1-Math.pow(1-p,2);scanRing.position.set((bb.min.x+bb.max.x)/2,bb.min.y+(bb.max.y-bb.min.y)*e,(bb.min.z+bb.max.z)/2);
  scanRing.scale.set(bb.max.x-bb.min.x+.6,1,bb.max.z-bb.min.z+.6);const o=Math.sin(p*Math.PI);scanRing.material.opacity=o;scanRing.userData.pl.material.opacity=o*.12;}
+
+/* spotlight mode: dim the city, light the chosen building in cool white */
+let spot=null;const BASE_EXP=MOBILE?1.4:1.2;
+if(GL){spot=new THREE.SpotLight(0xEAF6FF,0,70,.42,.55,0);scene.add(spot,spot.target);}
+function spotTick(dt){if(!GL)return;const on=focusIdx>=0&&!trailer,b=on?B[focusIdx]:null,k=1-Math.pow(.03,dt);
+ renderer.toneMappingExposure+=((on?BASE_EXP*.5:BASE_EXP)-renderer.toneMappingExposure)*k;
+ beams.forEach(({p})=>p.children[0].material.uniforms.c.value.lerp(on?new THREE.Color(0x3a3018):new THREE.Color(0xF3D99B),k));
+ if(b){const c=b.bb.getCenter(new THREE.Vector3()),sz=b.bb.getSize(new THREE.Vector3());spot.target.position.copy(c);const n=new THREE.Vector3(...(b.cd||b.nrm)).normalize();spot.position.copy(c).addScaledVector(n,14).add(new THREE.Vector3(0,sz.y+14,0));}
+ const SK={rasmeti:.3,dukhoon:.28,coffee:.45,about:.7,order:.6};spot.intensity+=((on?7*(SK[b.id]||1):0)-spot.intensity)*k;
+ B.forEach(x=>{if(!x.scr)return;const m=x.scr.material,want=(on&&x===b)?2.1:(on?.35:(x.scr.userData.v?.85:(x.scr.userData.ei||.7)));m.emissiveIntensity+=(want-m.emissiveIntensity)*k;});}
 function playOnly(b){if(MOBILE)vids.forEach(v=>{if(!(b&&b.vs.includes(v)))v.pause();});if(b)b.vs.forEach(v=>v.play().catch(()=>{}));}
 function go(i){i=(i+B.length)%B.length;finishIntro();focusIdx=i;const b=B[i];focusOn(b);document.body.classList.add('focused');
  B.forEach(x=>x.btn&&x.btn.classList.toggle('on',x===b));strip.scrollTo({left:b.btn.offsetLeft-strip.clientWidth/2+b.btn.clientWidth/2,behavior:'smooth'});
@@ -603,7 +613,7 @@ const frame=()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
  if(!CALM)spinners.forEach(o=>{if(o.userData.spin)o.rotation.y+=dt*o.userData.spin;if(o.userData.bob!==undefined)o.position.y=3.4+Math.sin(t*.8+o.userData.bob)*.35;});
  smoke.forEach(o=>{const u=(t*.12+o.userData.smoke)%1;o.position.set(2+Math.sin(u*7+o.userData.smoke*9)*.35*u,6+u*5.5,Math.cos(u*5)*.25*u);o.scale.setScalar(.5+u*2.2);o.material.opacity=Math.sin(u*Math.PI)*.32;});
  pMat.uniforms.t.value=t;grade.uniforms.t.value=t%10;
- scanTick();composer.render();drawVF();drawBeam(t);requestAnimationFrame(frame);};
+ scanTick();spotTick(dt);composer.render();drawVF();drawBeam(t);requestAnimationFrame(frame);};
 frame();
 }
 window.__go=go;window.__back=back;window.__trailer=startTrailer;
