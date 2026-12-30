@@ -69,7 +69,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const GOLD=0xD8B46A, stage=document.getElementById('stage');
-const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true});if(!renderer.getContext())throw 0;}catch(e){stage.style.cssText+=';background:#07080F url('+(innerWidth<700?'poster-m.jpg':'poster.jpg')+') center/cover no-repeat';document.getElementById('tags').remove();throw new Error('no-webgl');}
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
