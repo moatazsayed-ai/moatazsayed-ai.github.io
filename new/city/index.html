@@ -646,7 +646,8 @@ document.querySelectorAll('#cats button').forEach(c=>c.onclick=()=>go(B.findInde
  $('#setX').onclick=()=>{set.classList.remove('on');if(location.hash==='#settings')history.replaceState(null,'',location.pathname+location.search);};
  $('#setTry').onclick=()=>{try{localStorage.setItem('city.top',JSON.stringify(pick));}catch(e){}location.href=location.pathname+'?preview=1';};
  $('#setCopy').onclick=()=>{const t=json();const o=$('#setOut');o.hidden=false;o.textContent=t;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$('#setCopy').textContent='اتنسخ ✓').catch(()=>{});};
- if(location.hash==='#settings')open();addEventListener('hashchange',()=>{if(location.hash==='#settings')open();});}
+ const want=()=>location.hash==='#settings'||new URLSearchParams(location.search).has('settings');
+ if(want())setTimeout(open,50);addEventListener('hashchange',()=>{if(want())open();});window.__settings=open;}
 function finishIntro(){if(!introOn)return;introOn=false;document.body.classList.add('ready');}
 $('#skip').onclick=finishIntro;
 if(!MOBILE)vids.forEach(v=>v.play().catch(()=>{}));
