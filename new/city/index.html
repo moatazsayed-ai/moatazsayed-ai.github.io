@@ -185,6 +185,10 @@ body.photomode #stage{visibility:hidden}
 @keyframes pl{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3.2);opacity:0}}
 body.focused .hs b,body.focused .hs .pulse,body.focused .hs span{opacity:0!important}
 .mode{font:600 12px "JetBrains Mono";letter-spacing:.06em}
+.drawer h2{margin:10px 0 0;font:800 26px/1.35 "Alexandria"}
+.drawer .k{margin:8px 0 0!important;line-height:1.6}
+.hook{margin:12px 0 0;padding:10px 14px;border-radius:12px;font:800 16px/1.55 "Alexandria";background:linear-gradient(135deg,rgba(216,180,106,.22),rgba(216,180,106,.06));border:1px solid rgba(216,180,106,.55)}
+.drawer.paper .hook{background:linear-gradient(135deg,#F7E3B0,#FBF2DC);border-color:#D8B46A;color:#3a2a0f}
 .build{position:absolute;bottom:84px;left:22px;font:500 10.5px "JetBrains Mono";letter-spacing:.08em;color:rgba(241,236,227,.45);direction:ltr;opacity:0;transition:opacity 1s 1s}
 body.ready .build{opacity:1}
 body.trailer .build,body.trailer .top{opacity:0}
@@ -232,7 +236,7 @@ body.trailer .tcap{opacity:1}
 <div class="ui">
   <div class="top">
     <div class="brand hit"><svg viewBox="0 0 58 24" aria-hidden="true"><mask id="mk"><rect width="58" height="24" fill="#fff"/><circle cx="7.6" cy="12" r="7.6" fill="#000"/></mask><rect x="7.6" y="2" width="49" height="20" rx="1.2" fill="#F1ECE3" mask="url(#mk)"/><circle cx="7.6" cy="12" r="5.2" fill="#D8B46A"/></svg>معتز سيد <span class="rec" id="rec" role="button" tabindex="0" aria-label="REC"><i></i>REC</span></div>
-    <div class="hit" style="display:flex;gap:8px"><button class="pill mode" id="modeBtn" type="button">3D</button><a class="pill" href="../">عرض عادي</a><a class="pill gold" href="../#order">ابدأ مشروعك</a></div>
+    <div class="hit" style="display:flex;gap:8px"><button class="pill mode" id="modeBtn" type="button">3D</button><a class="pill" href="../" title="كل الشغل في صفحة واحدة">كل الشغل</a><a class="pill gold" href="../#order">ابدأ مشروعك</a></div>
   </div>
   <div class="title"><span class="eyebrow">AI CREATIVE DIRECTOR · EGYPT &amp; GCC</span><h1>استوديو إبداعي<br><span>بالذكاء الاصطناعي.</span></h1><p>أفلام وإعلانات، ريلز، هوية براند، ومواقع ومنتجات رقمية. كل مبنى في المدينة دي شغل حقيقي، دوس عليه وادخل.</p>
    <div class="stats hit" id="cats"><button type="button" data-go="efham"><b>4</b>أفلام وإعلانات</button><button type="button" data-go="coffee"><b>1</b>ريلز وسوشيال</button><button type="button" data-go="dukhoon"><b>1</b>هوية براند</button><button type="button" data-go="rasmeti"><b>2</b>مواقع ومنتجات</button></div></div>
@@ -278,7 +282,7 @@ const DATA={
   role:'سكريبت · ديمو · فويس أوفر',need:'شرح تطبيق حجز ملاعب بادل',got:'فيديو ديمو خطوة بخطوة'},
  rasmeti:{cat:'WEB · PRODUCT',n:'06',type:'app',st:'live',t:'رسمتي',k:'منتج من بنائي · كتب تعليم وتلوين مخصّصة للأطفال',
   gallery:[['الكتب','p/rasmeti-3-books-pricing.jpg'],['نماذج الصفحات','p/rasmeti-2-samples.jpg']],url:'https://rasmetikids.com',urlLabel:'rasmetikids.com',
-  role:'فكرة المنتج · تصميم · بناء الموقع',what:'كتب تلوين وتعليم ومتاهات، بطلها الطفل نفسه: اسمه وشكله والعالم اللي بيحبه.',feat:'بنولّد صورة الطفل من صورته الحقيقية بشبه يتعدّى ٩٠٪، وبجودة عالية. وده اللي بيفرّقنا عن غيرنا.',featLabel:'قوتنا',flow:'الأم بتطلب من الموقع ← تدفع InstaPay أو محفظة ← الصفحات تترسم ← تسليم',lang:'عربي وإنجليزي'},
+  role:'فكرة المنتج · تصميم · بناء الموقع',what:'كتب تلوين وتعليم ومتاهات، بطلها الطفل نفسه: اسمه وشكله والعالم اللي بيحبه.',feat:'بنولّد صورة الطفل من صورته الحقيقية بشبه يتعدّى ٩٠٪، وبجودة عالية. وده اللي بيفرّقنا عن غيرنا.',featLabel:'قوتنا',hook:'شبه طفلك الحقيقي بنسبة تتعدّى ٩٠٪، وبجودة عالية.',flow:'الأم بتطلب من الموقع ← تدفع InstaPay أو محفظة ← الصفحات تترسم ← تسليم',lang:'عربي وإنجليزي'},
  nano:{cat:'COMING SOON',n:'07',type:'soon',st:'soon',t:'نانو',k:'منتج جديد · تحت الإنشاء',
   role:'تصميم وتنفيذ'},
  dukhoon:{cat:'BRAND',n:'08',type:'brand',st:'spec',t:'بيت دخون',k:'براند كامل · بخور يومي للبيت السعودي',
@@ -600,7 +604,7 @@ function render(b){
  else if(b.type==='about'){media=`<div class="media"><img src="${b.img}" alt="معتز سيد" style="object-position:50% 25%"></div>`;spec=`<dt>مين</dt><dd>${b.role}</dd><dt>إزاي</dt><dd>${b.what}</dd>`;acts=`<a class="pill gold" href="../#order">ابدأ مشروع معايا</a>`;}
  else{media=`<div class="media"><video src="${b.pv}" poster="${b.img}" muted loop playsinline autoplay></video></div>`;spec=`<dt>الخطوة الجاية</dt><dd>${b.what}</dd>`;acts=`<a class="pill gold" href="../#order">اكتب البريف</a><a class="pill" href="https://wa.me/201005134040" target="_blank" rel="noopener">واتساب</a>`;}
  dr.innerHTML=`<div class="shot"><img src="p/shots/${b.id}.jpg" alt=""><small>AI ESTABLISHING SHOT</small></div><div class="hd"><span class="sc">SC ${b.n}${b.d?' · '+b.d:''}</span><span style="display:flex;gap:8px;align-items:center">${chip(b.st)}<button class="x" id="dx" type="button" aria-label="رجوع للمدينة">✕</button></span></div>
-  <h2>${b.t}</h2><p class="k">${b.k}</p>${media}<dl class="spec">${spec}</dl>${b.note?`<p class="note">${b.note}</p>`:''}${b.type==='soon'?'<p class="note">مشروع تحت الإنشاء. التفاصيل مقفولة لحد يوم الإطلاق.</p>':''}${b.st==='spec'&&b.type==='film'?'<p class="note">Concept Lab: فكرة عملتها كاملة لبراند شدّني، مش بتكليف منه.</p>':''}
+  <h2>${b.t}</h2><p class="k">${b.k}</p>${b.hook?`<p class="hook">${b.hook}</p>`:''}${media}<dl class="spec">${spec}</dl>${b.note?`<p class="note">${b.note}</p>`:''}${b.type==='soon'?'<p class="note">مشروع تحت الإنشاء. التفاصيل مقفولة لحد يوم الإطلاق.</p>':''}${b.st==='spec'&&b.type==='film'?'<p class="note">Concept Lab: فكرة عملتها كاملة لبراند شدّني، مش بتكليف منه.</p>':''}
   <div class="act">${acts}<button class="pill" id="dn" type="button">المبنى الجاي ←</button></div>
   <div class="act" style="margin-top:8px"><button class="pill" id="dl" type="button">انسخ لينك المبنى ده</button></div><div class="copied" id="dc"></div>`;
  $('#dx').onclick=back;$('#dn').onclick=()=>go(focusIdx+1);
