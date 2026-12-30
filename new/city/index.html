@@ -160,6 +160,31 @@ body.trailer .strip{opacity:0;pointer-events:none}
 .estab b{display:block;font:800 clamp(30px,5vw,64px)/1.4 "Alexandria";text-shadow:0 4px 30px rgba(0,0,0,.8)}
 @keyframes est{0%{opacity:0}12%{opacity:1}72%{opacity:1}100%{opacity:0}}
 @keyframes kb2{from{transform:scale(1.08)}to{transform:scale(1)}}
+.photo{position:fixed;inset:0;z-index:1;background:#060a19;overflow:hidden;display:none;touch-action:pan-y}
+body.photomode .photo{display:block}
+body.photomode #stage{visibility:hidden}
+.pw{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;transition:transform 1.25s cubic-bezier(.65,0,.2,1);will-change:transform}
+.pw img.base{position:absolute;inset:0;width:1280px;height:720px;user-select:none;-webkit-user-drag:none}
+.pw .glowv{position:absolute;left:530px;top:150px;width:100px;height:58px;border-radius:6px;background:radial-gradient(closest-side,rgba(190,150,255,.55),transparent);mix-blend-mode:screen;animation:gv 3.2s ease-in-out infinite}
+@keyframes gv{50%{opacity:.45}}
+.pw .sl{position:absolute;left:566px;top:150px;width:0;height:0}
+.pw .sl i{position:absolute;bottom:0;left:-40px;width:80px;height:420px;transform-origin:50% 100%;background:linear-gradient(0deg,rgba(243,217,155,.42),rgba(243,217,155,0) 85%);clip-path:polygon(44% 100%,56% 100%,100% 0,0 0);mix-blend-mode:screen;filter:blur(3px);animation:sw 7s ease-in-out infinite}
+.pw .sl i:nth-child(2){animation-delay:-3.5s;animation-duration:8.5s}
+@keyframes sw{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(16deg)}}
+.pw .smk{position:absolute;left:752px;top:395px}
+.pw .smk i{position:absolute;width:14px;height:14px;border-radius:50%;background:rgba(235,228,215,.5);filter:blur(5px);animation:smk 5s linear infinite;opacity:0}
+.pw .smk i:nth-child(2){animation-delay:-1.7s}.pw .smk i:nth-child(3){animation-delay:-3.3s}
+@keyframes smk{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:.6}100%{transform:translate(14px,-120px) scale(3.2);opacity:0}}
+.hs{position:absolute;border:0;background:none;padding:0;cursor:pointer;border-radius:10px}
+.hs::before{content:"";position:absolute;inset:-6px;border-radius:12px;border:1.5px solid rgba(243,217,155,0);transition:border-color .25s,box-shadow .25s}
+.hs:hover::before,.hs:focus-visible::before,.hs.on::before{border-color:rgba(243,217,155,.85);box-shadow:0 0 24px rgba(216,180,106,.35)}
+.hs span{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,6px);white-space:nowrap;font:500 12.5px "IBM Plex Sans Arabic";background:rgba(6,7,13,.82);border:1px solid rgba(216,180,106,.55);border-radius:8px;padding:3px 9px;color:var(--paper);opacity:0;transition:all .25s;pointer-events:none}
+.hs:hover span,.hs:focus-visible span{opacity:1;transform:translate(-50%,0)}
+.hs b{position:absolute;left:50%;top:-30px;transform:translateX(-50%);font:800 11px "Alexandria";color:var(--ink);background:linear-gradient(180deg,var(--gold2),var(--gold));border-radius:99px;padding:2px 8px;white-space:nowrap;box-shadow:0 0 14px rgba(216,180,106,.5)}
+.hs .pulse{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--gold2);box-shadow:0 0 12px var(--gold);animation:pl 2.4s ease-out infinite}
+@keyframes pl{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+body.focused .hs b,body.focused .hs .pulse,body.focused .hs span{opacity:0!important}
+.mode{font:600 12px "JetBrains Mono";letter-spacing:.06em}
 .build{position:absolute;bottom:84px;left:22px;font:500 10.5px "JetBrains Mono";letter-spacing:.08em;color:rgba(241,236,227,.45);direction:ltr;opacity:0;transition:opacity 1s 1s}
 body.ready .build{opacity:1}
 body.trailer .build,body.trailer .top{opacity:0}
@@ -198,6 +223,7 @@ body.trailer .tcap{opacity:1}
 </head>
 <body>
 <div id="stage"></div>
+<div class="photo" id="photo" aria-label="المدينة"><div class="pw" id="pw"><img class="base" src="p/city-real.jpg" alt="مدينة معتز الإبداعية" width="1280" height="720"><div class="glowv"></div><div class="sl"><i></i><i></i></div><div class="smk"><i></i><i></i><i></i></div></div></div>
 <div class="bars" aria-hidden="true"><i></i><i></i></div>
 <div class="slate" aria-hidden="true"><div><b>MOATAZ CREATIVE CITY · SC 00 · TAKE 01</b><h2>مدينة معتز الإبداعية</h2></div></div>
 <button class="skip" id="skip" type="button">تخطّي المقدمة</button>
@@ -206,7 +232,7 @@ body.trailer .tcap{opacity:1}
 <div class="ui">
   <div class="top">
     <div class="brand hit"><svg viewBox="0 0 58 24" aria-hidden="true"><mask id="mk"><rect width="58" height="24" fill="#fff"/><circle cx="7.6" cy="12" r="7.6" fill="#000"/></mask><rect x="7.6" y="2" width="49" height="20" rx="1.2" fill="#F1ECE3" mask="url(#mk)"/><circle cx="7.6" cy="12" r="5.2" fill="#D8B46A"/></svg>معتز سيد <span class="rec" id="rec" role="button" tabindex="0" aria-label="REC"><i></i>REC</span></div>
-    <div class="hit" style="display:flex;gap:8px"><a class="pill" href="../">عرض عادي</a><a class="pill gold" href="../#order">ابدأ مشروعك</a></div>
+    <div class="hit" style="display:flex;gap:8px"><button class="pill mode" id="modeBtn" type="button">3D</button><a class="pill" href="../">عرض عادي</a><a class="pill gold" href="../#order">ابدأ مشروعك</a></div>
   </div>
   <div class="title"><span class="eyebrow">AI CREATIVE DIRECTOR · EGYPT &amp; GCC</span><h1>استوديو إبداعي<br><span>بالذكاء الاصطناعي.</span></h1><p>أفلام وإعلانات، ريلز، هوية براند، ومواقع ومنتجات رقمية. كل مبنى في المدينة دي شغل حقيقي، دوس عليه وادخل.</p>
    <div class="stats hit" id="cats"><button type="button" data-go="efham"><b>4</b>أفلام وإعلانات</button><button type="button" data-go="coffee"><b>1</b>ريلز وسوشيال</button><button type="button" data-go="dukhoon"><b>1</b>هوية براند</button><button type="button" data-go="rasmeti"><b>2</b>مواقع ومنتجات</button></div></div>
@@ -214,7 +240,7 @@ body.trailer .tcap{opacity:1}
   <svg class="beam" id="bm" aria-hidden="true"><defs><linearGradient id="bg1" gradientUnits="userSpaceOnUse" id2=""><stop offset="0" stop-color="#D6F1FF" stop-opacity=".55"/><stop offset="1" stop-color="#BFE6FF" stop-opacity=".05"/></linearGradient></defs><polygon id="bmP" fill="url(#bg1)"/><path id="bmE1" class="edge"/><path id="bmE2" class="edge"/><polygon id="bmS" class="src"/><g id="bmDots"></g><text id="bmT"></text></svg>
   <aside class="drawer hit" id="dr"></aside>
   <nav class="strip hit" id="strip" aria-label="مباني المدينة"></nav>
-  <div class="build">BUILD v2.8 · 30.12.2026 · ESTABLISHING CUT</div>
+  <div class="build">BUILD v3.0 · 30.12.2026 · PHOTOREAL CITY</div>
 </div>
 
 <div class="settings" id="set" role="dialog" aria-modal="true"><div class="box"><h3>الإعدادات · أهم المشاريع</h3><p>علّم لحد ٥ مشاريع، ورتّبهم بالأسهم. «جرّب» بيوريك الشكل عندك بس. «انسخ» بيجهّز الإعدادات عشان تحطها في config.json فتظهر لكل الناس.</p><ol id="setL"></ol><div class="row"><button class="pill gold" id="setTry" type="button">جرّب عندي</button><button class="pill" id="setCopy" type="button">انسخ الإعدادات</button><a class="pill" id="setGH" target="_blank" rel="noopener" href="https://github.com/moatazsayed-ai/moatazsayed-ai.github.io/edit/main/new/city/config.json">افتح config.json ↗</a><button class="pill" id="setX" type="button">إغلاق</button></div><pre id="setOut" hidden></pre></div></div>
@@ -516,7 +542,7 @@ function onLoop(t,off){t=((t%1)+1)%1;const s=t*56,seg=Math.floor(s/14),u=(s%14)/
 
 /* camera rig */
 const rig={pos:new THREE.Vector3(),tgt:new THREE.Vector3(),wantPos:new THREE.Vector3(),wantTgt:new THREE.Vector3()};
-let orbit={th:Math.PI/4,ph:.62,r:0},drag=null,focusIdx=-1,introOn=GL&&!CALM&&!MOBILE&&!location.hash&&!location.search.includes('preview');
+let orbit={th:Math.PI/4,ph:.62,r:0},drag=null,focusIdx=-1,introOn=GL&&!CALM&&!MOBILE&&!location.hash&&!location.search.includes('preview')&&new URLSearchParams(location.search).get('mode')==='3d';
 const baseR=()=>{const a=innerWidth/innerHeight;return a>1?110:90*Math.min(2.15,1.02/a);};
 orbit.r=baseR();
 function overview(){if(!GL)return;scene.fog.density=.62/orbit.r;const D=innerWidth>900,sh=D?11.3:0;const c=new THREE.Vector3(Math.sin(orbit.th)*sh,0,-Math.cos(orbit.th)*sh);
@@ -590,8 +616,10 @@ const bm=$('#bm'),bmP=$('#bmP'),bmE1=$('#bmE1'),bmE2=$('#bmE2'),bmS=$('#bmS'),bm
 const DOTS=[];for(let i=0;i<14;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',1.6);bmDots.appendChild(c);DOTS.push({c,o:Math.random(),l:Math.random()});}
 const cv=new THREE.Vector3(),pr=(x,y,z,o)=>{cv.set(x,y,z);o.localToWorld(cv);cv.project(cam);return[(cv.x+1)/2*innerWidth,(1-cv.y)/2*innerHeight,cv.z];};
 let bmT0=0;
-function drawBeam(t){if(!GL||focusIdx<0||trailer||!dr.classList.contains('on')){bm.classList.remove('on');return;}
+function drawBeam(t){if((!GL&&!PHOTO)||focusIdx<0||trailer||!dr.classList.contains('on')){bm.classList.remove('on');return;}
  const b=B[focusIdx];let q;
+ if(PHOTO&&b.hs){const r=b.hs.getBoundingClientRect();q=[[r.left,r.top,0],[r.right,r.top,0],[r.right,r.bottom,0],[r.left,r.bottom,0]];}
+ else 
  if(b.scr){const [w,h]=b.scr.userData.scr;q=[pr(-w/2,h/2,0,b.scr),pr(w/2,h/2,0,b.scr),pr(w/2,-h/2,0,b.scr),pr(-w/2,-h/2,0,b.scr)];}
  else{const f=new THREE.Vector3(...b.focus);q=[[-1,1],[1,1],[1,-1],[-1,-1]].map(([a,c])=>pr(f.x+a*.9,f.y+c*.9,f.z,scene));}
  if(q.some(p=>p[2]>1)){bm.classList.remove('on');return;}
@@ -644,12 +672,32 @@ const est=$('#est'),estI=$('#estI');let estLast=0;
 function establish(b){if(CALM||trailer)return;const now=performance.now();if(now-estLast<2600){estLast=now;return;}estLast=now;
  estI.src='p/shots/'+b.id+'.jpg';$('#estS').textContent=`SC ${b.n} · ${b.cat||''} · ESTABLISHING SHOT`;$('#estT').textContent=b.t;
  est.classList.remove('on');void est.offsetWidth;est.classList.add('on');}
+
+/* ===== PHOTO MODE: photoreal AI city with hotspots ===== */
+const HS={rasmeti:[318,212,82,124],efham:[505,145,160,165],about:[675,198,66,72],skawr:[825,128,72,175],coffee:[400,293,138,104],badelha:[228,328,162,104],nano:[520,372,130,128],dukhoon:[688,398,134,104],aqar:[818,268,198,172],order:[700,308,88,72]};
+let PHOTO=new URLSearchParams(location.search).get('mode')!=='3d';
+const photo=$('#photo'),pw=$('#pw'),IW=1280,IH=720;let pBase={s:1,x:0,y:0},pPar={x:0,y:0},pFocus=null;
+B.forEach((b,i)=>{const r=HS[b.id];if(!r)return;const h=document.createElement('button');h.type='button';h.className='hs';h.style.cssText=`left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px`;
+ const rank=CFG.top.indexOf(b.id);h.innerHTML=`<i class="pulse"></i>${rank>=0?`<b>★ ${rank+1}</b>`:''}<span>${b.t}</span>`;h.setAttribute('aria-label',b.t);h.onclick=e=>{e.stopPropagation();go(i);};pw.appendChild(h);b.hs=h;});
+photo.addEventListener('click',()=>{if(focusIdx>=0)back();});
+function pLayout(){const W=innerWidth,H=innerHeight,M=W<760;
+ if(M){const s=Math.max(W/IW*1.3,H*.5/IH);pBase={s,x:(W-IW*s)/2,y:(H-IH*s)*.52};}
+ else{const s=Math.min(W*.68/1050,H*.92/560);pBase={s,x:W*.38-630*s,y:H*.56-380*s};}pApply();}
+function pApply(){let {s,x,y}=pBase;if(pFocus){const r=HS[pFocus.id],cx=r[0]+r[2]/2,cy=r[1]+r[3]/2,M=innerWidth<760;const z=M?2.3:1.9;s=pBase.s*z;const tx=M?innerWidth/2:innerWidth*.34,ty=M?innerHeight*.3:innerHeight*.5;x=tx-cx*s;y=ty-cy*s;}
+ else{x+=pPar.x;y+=pPar.y;}pw.style.transform=`translate(${x}px,${y}px) scale(${s})`;}
+addEventListener('pointermove',e=>{if(!PHOTO||pFocus)return;pPar.x=(e.clientX/innerWidth-.5)*-18;pPar.y=(e.clientY/innerHeight-.5)*-12;pw.style.transition='transform .9s cubic-bezier(.2,.8,.2,1)';pApply();});
+addEventListener('deviceorientation',e=>{if(!PHOTO||pFocus||e.gamma==null)return;pPar.x=Math.max(-1,Math.min(1,e.gamma/30))*-14;pPar.y=Math.max(-1,Math.min(1,(e.beta-45)/30))*-10;pApply();});
+addEventListener('resize',()=>{if(PHOTO)pLayout();});
+function setMode(ph){PHOTO=ph;document.body.classList.toggle('photomode',PHOTO);$('#modeBtn').textContent=PHOTO?'3D':'صورة';if(PHOTO){pLayout();if(focusIdx>=0){pFocus=B[focusIdx];pApply();}}else if(focusIdx>=0)focusOn(B[focusIdx]);}
+$('#modeBtn').onclick=()=>setMode(!PHOTO);
+function photoGo(b){if(!PHOTO)return;pw.style.transition='transform 1.25s cubic-bezier(.65,0,.2,1)';pFocus=b;B.forEach(x=>x.hs&&x.hs.classList.toggle('on',x===b));pApply();}
+function photoBack(){pFocus=null;B.forEach(x=>x.hs&&x.hs.classList.remove('on'));pw.style.transition='transform 1.1s cubic-bezier(.65,0,.2,1)';pApply();}
 function playOnly(b){if(MOBILE)vids.forEach(v=>{if(!(b&&b.vs.includes(v)))v.pause();});if(b)b.vs.forEach(v=>v.play().catch(()=>{}));}
 function go(i){i=(i+B.length)%B.length;finishIntro();focusIdx=i;const b=B[i];focusOn(b);document.body.classList.add('focused');
  B.forEach(x=>x.btn&&x.btn.classList.toggle('on',x===b));strip.scrollTo({left:b.btn.offsetLeft-strip.clientWidth/2+b.btn.clientWidth/2,behavior:'smooth'});
- if(location.hash!=='#'+b.id)history.replaceState(null,'','#'+b.id);playOnly(b);scanStart(b);establish(b);
+ if(location.hash!=='#'+b.id)history.replaceState(null,'','#'+b.id);playOnly(b);scanStart(b);establish(b);photoGo(b);
  dr.classList.remove('on');clearTimeout(go.t);go.t=setTimeout(()=>{render(b);dr.scrollTop=0;dr.classList.add('on');},GL?(performance.now()-estLast<300?1700:(MOBILE?420:600)):0);}
-function back(){focusIdx=-1;overview();dr.classList.remove('on');document.body.classList.remove('focused');B.forEach(x=>x.btn&&x.btn.classList.remove('on'));history.replaceState(null,'',location.pathname);if(MOBILE)playOnly(null);}
+function back(){focusIdx=-1;overview();photoBack();dr.classList.remove('on');document.body.classList.remove('focused');B.forEach(x=>x.btn&&x.btn.classList.remove('on'));history.replaceState(null,'',location.pathname);if(MOBILE)playOnly(null);}
 addEventListener('keydown',e=>{if(film.classList.contains('on')){if(e.key==='Escape')closeFilm();return;}if(trailer){stopTrailer();return;}
  if(e.target.closest&&e.target.closest('.drawer'))return;
  if(e.key==='ArrowLeft')go(focusIdx+1);if(e.key==='ArrowRight')go(focusIdx-1);if(e.key==='Escape')back();});
@@ -690,10 +738,13 @@ addEventListener('pointerdown',()=>{if(!MOBILE)vids.forEach(v=>v.play().catch(()
 
 addEventListener('resize',()=>{if(!GL)return;cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);orbit.r=baseR();if(focusIdx<0&&!trailer)overview();else if(focusIdx>=0)focusOn(B[focusIdx]);});
 
+(function ploop(t){if(PHOTO){drawBeam(t/1000);}requestAnimationFrame(ploop);})(0);
+setMode(PHOTO);if(PHOTO)document.body.classList.add('ready');
 if(GL){
 const clock=new THREE.Clock();const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const spinners=[],smoke=[],shaders=[],blinks=[];scene.traverse(o=>{if(o.userData.shader)shaders.push(o.userData.shader);if(o.userData.blink)blinks.push(o);if(o.userData.spin||o.userData.bob!==undefined)spinners.push(o);if(o.userData.smoke!==undefined)smoke.push(o);});
 const frame=()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+ if(PHOTO){requestAnimationFrame(frame);return;}
  if(introOn){const p=Math.min(1,(performance.now()-introStart)/5200),e=ease(p);rig.pos.lerpVectors(introFrom,rig.wantPos,e);rig.tgt.lerpVectors(introTgt,rig.wantTgt,e);if(p>=.55)document.body.classList.add('ready');if(p>=1)introOn=false;}
  else{const k=1-Math.pow(trailer?.25:.02,dt);rig.pos.lerp(rig.wantPos,k);rig.tgt.lerp(rig.wantTgt,k);}
  if(focusIdx<0&&!drag&&!introOn&&!trailer&&!CALM){orbit.th+=dt*.012;overview();}
