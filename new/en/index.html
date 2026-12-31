@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Moataz Sayed | Films, UGC, websites and apps for your brand</title>
+<meta name="description" content="Brand films, UGC ads, campaign images, websites, app design and Figma prototypes for brands in Egypt and the Gulf.">
+<meta property="og:title" content="Moataz Sayed | Films, UGC, websites and apps for your brand">
+<meta property="og:description" content="Brand films, UGC ads, campaign images, websites, app design and Figma prototypes for brands in Egypt and the Gulf.">
+<meta property="og:image" content="https://moatazsayed-ai.github.io/films/hero-poster.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://moatazsayed-ai.github.io/new/en/">
+<link rel="alternate" hreflang="ar" href="https://moatazsayed-ai.github.io/new/"><link rel="alternate" hreflang="en" href="https://moatazsayed-ai.github.io/new/en/">
+<meta name="theme-color" content="#0A0910">
+<link rel="icon" type="image/svg+xml" href="/img/logo/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/img/logo/favicon-32.png"><link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0A0910;--ink2:#13111A;--ink3:#1B1824;--line:rgba(241,236,227,.12);--paper:#F1ECE3;--mute:rgba(241,236,227,.76);--sig:#D8B46A;
+--disp:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;--body:"IBM Plex Sans Arabic",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}
+html{background:var(--ink);color:var(--paper);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.75 var(--body);overflow-x:hidden}
+a{color:inherit}img,video{display:block;max-width:100%}
+::selection{background:var(--sig);color:var(--ink)}
+.mono{font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:500 13px var(--body);color:var(--mute)}
+.kicker::before{content:"";width:22px;height:1px;background:var(--sig)}
+.wrap{padding:0 var(--pad);max-width:1400px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:99px;background:var(--sig);color:var(--ink);font:600 16px var(--body);padding:14px 26px;cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--paper);color:var(--ink)}
+.btn.ghost{background:transparent;border:1px solid rgba(241,236,227,.35);color:var(--paper)}
+.btn.ghost:hover{border-color:var(--paper);background:rgba(241,236,227,.08)}
+/* camera HUD */
+.frame{position:fixed;inset:10px;border:1px solid var(--line);border-radius:4px;pointer-events:none;z-index:49}
+.frame i{position:absolute;width:16px;height:16px;border:0 solid var(--paper);opacity:.7}
+.frame i:nth-child(1){top:-1px;right:-1px;border-width:1px 1px 0 0}.frame i:nth-child(2){top:-1px;left:-1px;border-width:1px 0 0 1px}
+.frame i:nth-child(3){bottom:-1px;right:-1px;border-width:0 1px 1px 0}.frame i:nth-child(4){bottom:-1px;left:-1px;border-width:0 0 1px 1px}
+.hud{position:fixed;inset:0;pointer-events:none;z-index:50}
+.hud>div{position:absolute;display:flex;align-items:center;gap:10px}
+.hud .tl{top:20px;left:calc(var(--pad) - 6px)}.hud .tr{top:18px;right:calc(var(--pad) - 6px)}
+.hud .bl{bottom:18px;left:calc(var(--pad) - 6px)}.hud .br{bottom:18px;right:calc(var(--pad) - 6px)}
+.brand{pointer-events:auto;text-decoration:none;display:flex;align-items:center;gap:10px;font:500 15px/1.4 var(--disp)}
+.brand svg{width:28px;height:28px;flex:none}
+.rec{width:8px;height:8px;border-radius:50%;background:var(--sig);animation:blink 1.6s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+.tc{font:500 12px var(--mono);letter-spacing:.08em;direction:ltr}
+.chap{font:500 12px var(--body);color:var(--mute)}
+.hud .tr>a{pointer-events:auto;text-decoration:none;font:600 13px var(--body);border-radius:99px;padding:9px 16px;background:var(--sig);color:var(--ink)}
+.hud .tr>a.city{background:rgba(10,9,16,.55);color:var(--paper);border:1px solid rgba(216,180,106,.7);margin-inline-end:8px;backdrop-filter:blur(8px)}.hud .tr>a.city:hover{background:var(--sig);color:var(--ink)}
+.hud nav{pointer-events:auto;display:flex;gap:22px;font:500 14px var(--body);margin-inline-end:18px}
+.hud nav a{text-decoration:none;color:var(--mute)}.hud nav a:hover{color:var(--paper)}
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#000}
+.hero video,.hero img.p{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,9,16,.95) 4%,rgba(10,9,16,.35) 50%,rgba(10,9,16,.45)),linear-gradient(90deg,rgba(10,9,16,.55),transparent 65%)}
+.hero .txt{position:absolute;inset-inline:var(--pad);bottom:clamp(80px,13vh,140px);max-width:1050px}
+.hero h1{margin:0;font:800 clamp(34px,6.6vw,100px)/1.4 var(--disp)}
+.hero h1 span{color:var(--sig)}
+.hero p{margin:22px 0 0;font:400 clamp(17px,1.6vw,21px)/1.65 var(--body);color:rgba(241,236,227,.86);max-width:36em}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.specs{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.specs b{color:var(--paper);font-weight:500}
+/* section heads */
+section{position:relative}
+.head{padding:clamp(100px,15vh,170px) 0 clamp(34px,5vh,56px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 60px;align-items:end}
+.head h2{margin:14px 0 0;font:800 clamp(34px,5vw,72px)/1.4 var(--disp)}
+.head p{margin:0;color:var(--mute);font-size:clamp(16px,1.35vw,18px)}
+/* case */
+.case .player{position:relative;border-radius:8px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.case .player video{width:100%;aspect-ratio:21/9;object-fit:cover}
+.case .player .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(0deg,rgba(10,9,16,.6),transparent 60%);border:0;cursor:pointer;color:#fff}
+.case .player .play span{display:flex;align-items:center;gap:14px;font:600 17px var(--body)}
+.case .player .play i{width:76px;height:76px;border-radius:50%;background:var(--sig);display:grid;place-items:center;transition:transform .3s}
+.case .player .play:hover i{transform:scale(1.07)}
+.case .player.on .play{display:none}
+.brief-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(30px,4vw,48px);border-top:1px solid var(--line)}
+.brief-grid>div{padding:22px 0 0;padding-inline-end:28px}
+.brief-grid h3{margin:0 0 10px;font:500 14px var(--body);color:var(--sig)}
+.brief-grid p{margin:0;font-size:16px;color:rgba(241,236,227,.86)}
+.brief-grid ul{margin:0;padding:0;list-style:none;font-size:16px;color:rgba(241,236,227,.86)}
+.brief-grid li{padding:2px 0}.brief-grid li::before{content:"— ";color:var(--mute)}
+.stills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:clamp(30px,4vw,44px)}
+.stills img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
+.tagc{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--body);border:1px solid rgba(216,180,106,.6);border-radius:99px;padding:5px 12px;margin-top:18px}
+.tagc i{width:7px;height:7px;border-radius:50%;background:var(--sig)}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{position:relative;background:var(--ink2);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.card .vid{position:relative;aspect-ratio:16/8;background:#000;overflow:hidden}
+.card .vid video,.card .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .vid.tall video,.card .vid.tall img{object-fit:contain;background:#0d0b12}
+.card .vid .ex{position:absolute;bottom:10px;left:12px;font:500 12px var(--body);background:rgba(10,9,16,.75);padding:4px 10px;border-radius:99px;color:var(--mute)}
+.card .in{padding:24px 26px 26px;display:flex;flex-direction:column}
+.card .no{font:500 12px var(--mono);color:var(--sig);direction:ltr;text-align:left}
+.card h3{margin:6px 0 8px;font:800 clamp(24px,2.2vw,32px)/1.45 var(--disp)}
+.card .for{font-size:15px;color:var(--mute);margin:0}
+.card ul{margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);list-style:none;display:grid;gap:6px;font-size:15.5px}
+.card li{display:flex;gap:10px}.card li::before{content:"";flex:none;width:6px;height:6px;margin-top:.7em;border-radius:50%;background:var(--sig)}
+.card .ord{margin-top:20px;align-self:flex-start;font:600 14px var(--body);color:var(--paper);text-decoration:none;border-bottom:1px solid var(--sig);padding-bottom:2px;background:none;border-top:0;border-inline:0;cursor:pointer}
+/* why */
+.why{background:var(--paper);color:var(--ink)}
+.why .head p,.why .kicker{color:rgba(10,9,16,.6)}.why .why-grid .n{color:#8A6A2E}.why .kicker::before{background:#8A6A2E}
+.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-bottom:clamp(90px,13vh,150px);border-top:1px solid rgba(10,9,16,.15)}
+.why-grid>div{padding:28px 0 26px;padding-inline-end:36px;border-bottom:1px solid rgba(10,9,16,.15)}
+.why-grid b{display:block;font:800 clamp(20px,1.8vw,25px)/1.45 var(--disp);margin-bottom:10px}
+.why-grid p{margin:0;font-size:16px;color:rgba(10,9,16,.72)}
+.why-grid .n{display:block;font:500 12px var(--mono);color:var(--sig);direction:ltr;text-align:left;margin-bottom:12px}
+/* work */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{background:none;border:1px solid var(--line);color:var(--mute);font:500 14px var(--body);padding:8px 16px;border-radius:99px;cursor:pointer}
+.filters button.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.work{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;padding-bottom:20px}
+.w{grid-column:span 4;position:relative;border:0;padding:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.w.wide{grid-column:span 8;grid-row:span 2}
+.w .vid{position:relative;border-radius:8px;overflow:hidden;background:#000;aspect-ratio:16/10}
+.w.wide .vid{aspect-ratio:auto;height:100%;min-height:300px}
+.w .vid video,.w .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.w:hover .vid video{transform:scale(1.03)}
+.w .vid::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,9,16,.88),transparent 55%)}
+.w .meta{position:absolute;z-index:2;inset-inline:18px;bottom:16px}
+.w .meta small{display:block;font-size:13px;color:var(--mute)}
+.w .meta h3{margin:2px 0 0;font:800 clamp(20px,1.9vw,27px)/1.45 var(--disp)}
+.w .pill{position:absolute;z-index:2;top:12px;left:12px;font:600 12px var(--body);padding:4px 10px;border-radius:99px;background:rgba(10,9,16,.7);color:var(--mute);backdrop-filter:blur(6px)}
+.w .pill.c{background:var(--sig);color:var(--ink)}
+.w .dur{position:absolute;z-index:2;top:12px;right:12px;font:500 11px var(--mono);background:rgba(10,9,16,.7);padding:4px 8px;border-radius:4px;direction:ltr}
+.w[hidden]{display:none}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0;padding-bottom:clamp(60px,10vh,110px)}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.step{border-top:2px solid var(--line);padding-top:20px;position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);font:500 13px var(--mono);color:var(--sig);direction:ltr;display:block}
+.step h3{margin:10px 0 8px;font:800 22px/1.45 var(--disp)}
+.step p{margin:0;font-size:15.5px;color:var(--mute)}
+.step .you{display:block;margin-top:12px;font-size:14px;color:var(--paper)}
+.step .you::before{content:"From you: ";color:var(--sig);font-weight:600}
+.need{margin-top:clamp(36px,5vw,56px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:30px;background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:clamp(22px,3vw,36px)}
+.need h3{margin:0;font:800 clamp(22px,2vw,28px)/1.45 var(--disp)}
+.need ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;font-size:16px}
+.need li::before{content:"✓  ";color:var(--sig)}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(100px,15vh,170px) 0 0}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;filter:grayscale(.15)}
+.about h2{margin:14px 0 16px;font:800 clamp(30px,4vw,56px)/1.4 var(--disp)}
+.about p{margin:0;font-size:clamp(16px,1.4vw,19px);color:rgba(241,236,227,.84);max-width:36em}
+.about ul{margin:24px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.about li{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px}
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;padding-bottom:20px}
+.faq details{border-top:1px solid var(--line);padding:18px 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font:500 clamp(17px,1.5vw,20px)/1.5 var(--disp)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:300 24px/1 var(--mono);color:var(--sig);flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:12px 0 0;color:var(--mute);font-size:16px}
+/* brief form */
+.order{background:linear-gradient(180deg,var(--ink),#15101F);padding:clamp(100px,15vh,170px) 0 clamp(80px,12vh,130px);margin-top:clamp(70px,10vh,120px)}
+.order h2{margin:14px 0 0;font:800 clamp(38px,6vw,92px)/1.55 var(--disp)}
+.order h2 span{color:var(--sig)}
+.order>.wrap>p{margin:18px 0 0;color:var(--mute);font-size:18px;max-width:34em}
+form{margin-top:clamp(30px,5vh,50px);background:rgba(241,236,227,.035);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:26px 32px;max-width:1100px}
+.f{display:grid;gap:10px}.f.full{grid-column:1/-1}
+.f>label,.f>span{font:600 15px var(--body)}
+.f small{font-weight:400;color:var(--mute);font-size:13px}
+.f input,.f textarea{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:8px;color:var(--paper);font:400 16px var(--body);padding:13px 14px;outline:none}
+.f input:focus,.f textarea:focus{border-color:var(--paper)}
+.f textarea{min-height:96px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer;position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;padding:0;inset:0}
+.chips span{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14.5px;color:rgba(241,236,227,.82);transition:all .15s}
+.chips input:checked+span{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.chips input:focus-visible+span{outline:2px solid var(--sig);outline-offset:2px}
+.sendrow{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+.sendrow small{color:var(--mute);font-size:14px}
+.alt{margin-top:22px;font-size:15px;color:var(--mute)}
+footer{padding:28px 0 64px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(5,4,8,.95);display:none;align-items:center;justify-content:center;padding:var(--pad);overflow:auto}
+.modal.on{display:flex}
+.modal .box{width:min(1300px,100%)}
+.modal video{width:100%;max-height:72vh;border-radius:8px;background:#000}
+.modal .cap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:18px}
+.modal .cap h3{margin:0;font:800 26px/1.45 var(--disp)}
+.modal .cap p{margin:6px 0 0;color:var(--mute);max-width:44em;font-size:15.5px}
+.modal .x{position:absolute;top:22px;right:22px;background:none;border:1px solid var(--line);color:var(--paper);border-radius:99px;padding:8px 16px;font:500 14px var(--body);cursor:pointer}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+/* English type */
+.hero h1,.head h2,.about h2,.order h2,.cityband h2{line-height:1.14;letter-spacing:-.015em}@media (max-width:480px){.lg{display:none}}.hero h1{font-size:clamp(34px,6vw,92px)}.card h3,.w .meta h3,.why-grid b,.step h3,.sub h3{line-height:1.25}
+/* language */
+.hud .tr>a.lang{display:grid;place-items:center;min-width:44px;height:36px;padding:0 10px;margin-inline-end:8px;background:rgba(10,9,16,.55);color:var(--paper);border:1px solid rgba(241,236,227,.35)}.hud .tr>a.lang:hover{border-color:var(--paper)}
+/* top bar */
+.bar{position:fixed;inset:0 0 auto;height:74px;z-index:48;background:var(--ink);border-bottom:1px solid var(--line);opacity:0;transition:opacity .25s;pointer-events:none}
+.solid .bar{opacity:1}
+.hud .bl,.hud .br{transition:color .2s}.onpaper .hud .bl,.onpaper .hud .chap{color:var(--ink)}.onpaper .rec{background:#8A6A2E}
+.mbtn{display:none;pointer-events:auto;width:44px;height:44px;border:1px solid rgba(241,236,227,.35);border-radius:50%;background:var(--ink);color:var(--paper);cursor:pointer;place-items:center;padding:0}
+.menu{position:fixed;inset:0;z-index:47;background:var(--ink);display:none;flex-direction:column;justify-content:center;padding:90px var(--pad) 60px}
+.menu.on{display:flex}
+.menu a{text-decoration:none;font:800 clamp(26px,8vw,38px)/1.5 var(--disp);padding:8px 0;border-bottom:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
+/* images */
+.sub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 30px;margin:0 0 16px}
+.sub h3{margin:0;font:800 clamp(21px,2vw,28px)/1.45 var(--disp)}.sub p{margin:0;color:var(--mute);font-size:16px}
+.shots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:clamp(40px,6vw,64px)}
+.shots.six{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:24px}
+.shots button{border:0;padding:0;background:none;color:inherit;font:500 15px/1.5 var(--body);text-align:left;cursor:pointer}
+.shots span{display:block;padding-top:8px;color:var(--mute)}
+.shots i{display:block;overflow:hidden;border-radius:8px;background:#000}
+.shots img{width:100%;aspect-ratio:9/16;object-fit:cover;transition:transform .8s ease}.shots.six img{aspect-ratio:4/5}.shots img[src*="cm-app"]{object-fit:contain}
+.shots button:hover img{transform:scale(1.03)}
+.modal img{display:none;max-height:72vh;margin:0 auto;border-radius:8px}
+.modal .cap .btn{align-self:center}.modal .btn[hidden]{display:none}.modal .cap>div{flex:1 1 320px}
+.modal .x{position:fixed;z-index:2;background:var(--ink)}
+@media (max-width:640px){.modal img{max-height:58vh}.solid .hud .bl,.solid .hud .br{display:none}}
+.modal.pic img{display:block}.modal.pic video{display:none}
+/* city */
+.cityband{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--ink2);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:clamp(60px,9vh,100px)}
+.cityband img{width:100%;height:100%;min-height:300px;object-fit:cover}
+.cityband>div{padding:clamp(26px,4vw,56px);align-self:center}
+.cityband h2{margin:0 0 14px;font:800 clamp(28px,3.4vw,48px)/1.4 var(--disp)}.cityband p{margin:0 0 26px;color:var(--mute)}
+.w.two{grid-column:span 8}.w.two .vid img,.w.two:hover .vid img{transform:none}.w.two .vid{aspect-ratio:auto;height:100%}
+@media (max-width:980px){
+ .w.two{grid-column:span 12}.w.two .vid{aspect-ratio:16/9;height:auto}
+ .mbtn{display:grid}
+ .cityband{grid-template-columns:minmax(0,1fr)}.cityband img{min-height:0;aspect-ratio:16/9}
+ .shots,.shots.six{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none}
+ .shots button{flex:0 0 min(58vw,250px);scroll-snap-align:start}
+ .head{grid-template-columns:1fr}
+ .brief-grid{grid-template-columns:1fr 1fr;gap:6px 0}
+ .stills{grid-template-columns:1fr 1fr}
+ .svc{grid-template-columns:1fr}
+ .why-grid{grid-template-columns:1fr 1fr}
+ .w,.w.wide{grid-column:span 6;grid-row:auto}.w.wide{grid-column:span 12}.w.wide .vid{aspect-ratio:16/9;height:auto;min-height:0}
+ .steps{grid-template-columns:1fr 1fr;gap:28px 14px}
+ .need{grid-template-columns:1fr}
+ .about{grid-template-columns:1fr}.about img{max-width:340px}
+ .faq{grid-template-columns:1fr}
+ .hud nav{display:none}
+ .hud .tl{top:15px;min-height:44px}.hud .tr{top:15px}
+}
+@media (max-width:640px){
+ .frame{inset:6px}
+ .brief-grid,.why-grid{grid-template-columns:1fr}
+ .w,.w.wide{grid-column:span 12}
+ .steps{grid-template-columns:1fr}
+ .need ul{grid-template-columns:1fr}
+ form{grid-template-columns:1fr}
+ .hud .tr a{padding:8px 13px}
+ .hero .txt{bottom:76px}
+ .specs{gap:6px 16px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.rec{animation:none}html{scroll-behavior:auto}}
+</style>
+<script>/* analytics: paste your GoatCounter code between the quotes to switch it on (free, no cookies) */
+window.GC='';window.track=n=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:n,title:n,event:true});}catch(e){}};
+if(window.GC){const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.appendChild(s);}</script>
+</head>
+<body>
+<div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="bar" aria-hidden="true"></div>
+<nav class="menu" id="menu" aria-label="Menu"><a href="#work">Work</a><a href="#images">Images</a><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="../night/">Moataz City</a></nav>
+<div class="hud">
+  <div class="tl"><a class="brand" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="62" cy="40" r="25" fill="none" stroke="#F1ECE3" stroke-width="10"/><circle cx="62" cy="40" r="9" fill="#D8B46A"/><path d="M37 40 C37 66 28 82 10 88" fill="none" stroke="#F1ECE3" stroke-width="10" stroke-linecap="round"/></svg>Moataz Sayed</a></div>
+  <div class="tr"><nav><a href="#work">Work</a><a href="#images">Images</a><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="../night/">Moataz City</a></nav><a class="lang" href="../" hreflang="ar" lang="ar" aria-label="النسخة العربية">عربي</a><a href="#order" aria-label="Start a project">Start<span class="lg">&nbsp;a project</span></a><button class="mbtn" id="mbtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 1h18M0 6h18M0 11h18" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+  <div class="bl"><span class="rec" aria-hidden="true"></span><span class="tc" id="tc">00:00:00:00</span></div>
+  <div class="br chap" id="chap">Scene 01 · Opening</div>
+</div>
+
+<main id="top">
+<section class="hero" data-chap="Scene 01 · Opening">
+  <img class="p" src="../../films/hero-poster.jpg" alt="">
+  <video src="../../films/hero-loop.mp4" poster="../../films/hero-poster.jpg" autoplay muted loop playsinline preload="auto" id="heroV"></video>
+  <div class="shade"></div>
+  <div class="txt">
+    <h1>Your whole brand,<br><span>from film to app.</span></h1>
+    <p>I’m Moataz Sayed, a creative director. I make films, UGC ads and campaign images, and design websites, apps and Figma prototypes for brands in Egypt and the Gulf.</p>
+    <div class="cta"><button class="btn" type="button" id="heroPlay"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg>Play the film · 59 seconds</button><a class="btn ghost" href="#order">Start a project →</a></div>
+    <div class="specs"><span>Dialects: <b>Egyptian · Saudi · Gulf</b></span><span>Formats: <b class="mono">21:9 · 16:9 · 9:16 · 1:1</b></span><span>Languages: <b>Arabic and English</b></span></div>
+  </div>
+</section>
+
+<section class="case" id="case" data-chap="Scene 02 · Client work">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="kicker">Client work · Efham AI</span><h2>“For the Love of Efham”<br>A brand film for Egypt and the Gulf.</h2></div>
+      <p>An Arabic platform for learning AI, with an audience across Egypt and the Gulf. It needed a film about what it changed in people’s lives, not a list of features.</p>
+    </div>
+    <div class="player reveal" id="casePlayer">
+      <video src="../../films/cin-efham-wm.mp4" poster="../../films/cin-efham.jpg" playsinline preload="none" id="caseV"></video><script>(()=>{if(matchMedia("(max-width:900px),(hover:none)").matches){const v=document.getElementById("caseV");v.src="../../films/cin-efham-wm-720.mp4";}})()</script>
+      <button class="play" type="button" aria-label="Play the film"><span><i><svg width="22" height="22" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="#0A0910"/></svg></i>Play the film with sound · 59 seconds</span></button>
+    </div>
+    <div class="brief-grid reveal">
+      <div><h3>The question</h3><p>What did Efham really change?</p></div>
+      <div><h3>The idea</h3><p>AI spoke a language that wasn’t ours, until Efham opened the door.</p></div>
+      <div><h3>The audience on screen</h3><p>An Egyptian woman and a Saudi man. When the door opens, each hears AI in their own dialect.</p></div>
+      <div><h3>Delivered</h3><ul><li>A 59-second film in cinema format</li><li>Egyptian and Saudi voice-over</li><li>Music made for the film</li><li>Motion and graphics in the brand’s identity</li></ul></div>
+    </div>
+    <div class="stills reveal"><img src="../../img/efham-1.jpg" alt="" loading="lazy"><img src="../../img/efham-2.jpg" alt="" loading="lazy"><img src="../../img/efham-3.jpg" alt="" loading="lazy"><img src="../../img/efham-4.jpg" alt="" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="services" data-chap="Scene 03 · Services">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="kicker">Services</span><h2>What can you ask me for?</h2></div>
+      <p>From video to website to app. Everything starts with an idea you approve and ends with work ready to publish or build.</p>
+    </div>
+    <div class="svc">
+      <article class="card reveal"><div class="vid"><video data-src="../pv/efham.mp4" poster="../pv/efham.jpg" muted loop playsinline preload="none"></video><span class="ex">Example: Efham</span></div>
+        <div class="in"><span class="no">01</span><h3>Brand film</h3><p class="for">For when you want people to feel the brand before they understand it: a new identity, Ramadan and Eid, or a “who we are” film.</p>
+        <ul><li>A film of 45 to 90 seconds</li><li>A script in your audience’s dialect</li><li>Voice-over and music made for the film</li><li>Shorter cuts for social</li></ul>
+        <button class="ord" type="button" data-pick="Brand film">Request a brand film</button></div></article>
+      <article class="card reveal"><div class="vid tall"><video data-src="../pv/coffee.mp4" poster="../pv/coffee.jpg" muted loop playsinline preload="none"></video><span class="ex">Example: Concept Lab</span></div>
+        <div class="in"><span class="no">02</span><h3>Social and UGC ads</h3><p class="for">For when you want ads that work on Reels, TikTok and Stories, and more than one version to test.</p>
+        <ul><li>Vertical videos with a hook in the first 3 seconds</li><li>Several hooks per video for testing</li><li>UGC or cinematic style</li><li>A full campaign on one idea: video, posts and carousel</li></ul>
+        <button class="ord" type="button" data-pick="Social and UGC ads">Request social ads</button></div></article>
+      <article class="card reveal"><div class="vid"><video data-src="../pv/skawr-en.mp4" poster="../pv/skawr-en.jpg" muted loop playsinline preload="none"></video><span class="ex">Example: SKAWR · client work</span></div>
+        <div class="in"><span class="no">03</span><h3>Product or app launch film</h3><p class="for">For when you have a new product or feature and people need to get it in under a minute.</p>
+        <ul><li>A film that starts with the customer’s problem and ends with the fix</li><li>Clean, animated product screens</li><li>Arabic and English versions</li><li>Versions for app stores and ads</li></ul>
+        <button class="ord" type="button" data-pick="Launch film">Request a launch film</button></div></article>
+      <article class="card reveal"><div class="vid"><video data-src="../pv/aqar.mp4" poster="../pv/aqar.jpg" muted loop playsinline preload="none"></video><span class="ex">Example: Concept Lab</span></div>
+        <div class="in"><span class="no">04</span><h3>Explainer with numbers</h3><p class="for">For when your service needs numbers to convince: property, finance, subscriptions, or any offer with a calculation.</p>
+        <ul><li>Motion graphics that let the numbers tell the story</li><li>Voice-over in your audience’s dialect</li><li>In your brand’s identity and colours</li><li>Cinematic and vertical formats</li></ul>
+        <button class="ord" type="button" data-pick="Explainer with numbers">Request an explainer</button></div></article>
+      <article class="card reveal"><div class="vid"><img src="../city/p/rasmeti-3-books-pricing.jpg" alt="The Rasmeti website" loading="lazy" style="object-position:top"><span class="ex">Example: Rasmeti · my own product</span></div>
+        <div class="in"><span class="no">05</span><h3>Website or landing page</h3><p class="for">For when you need a place that explains what you sell and gets visitors to order or contact you.</p>
+        <ul><li>A full website or a page for one campaign</li><li>Copy and design done together</li><li>Arabic and English</li><li>Works properly on phones</li></ul>
+        <button class="ord" type="button" data-pick="Website or landing page">Request a website</button></div></article>
+      <article class="card reveal"><div class="vid"><img src="../../img/badelha-63.jpg" alt="A screen from the Badelha app" loading="lazy"><span class="ex">Example: Badelha · Concept Lab</span></div>
+        <div class="in"><span class="no">06</span><h3>App and Figma prototype</h3><p class="for">For when you have an app idea and want to see it and try it before you pay for development.</p>
+        <ul><li>Mobile or web app screens</li><li>A clickable Figma prototype you can try</li><li>Developer-ready design files</li><li>A demo video for the app if you need one</li></ul>
+        <button class="ord" type="button" data-pick="App or Figma prototype">Request a prototype</button></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why" data-chap="Scene 04 · Why AI">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="kicker">Why produce with AI</span><h2>The feeling of film.<br>Without the shoot.</h2></div>
+      <p>The idea, the story and the taste are human work. AI takes the heavy part of production off your hands.</p>
+    </div>
+    <div class="why-grid reveal">
+      <div><span class="n">01</span><b>No shoot day</b><p>No locations, permits, equipment or cast schedules. The scene is built the way the script needs it.</p></div>
+      <div><span class="n">02</span><b>You see the film before it’s made</b><p>The storyboard is made of frames that look like the finished film, so you approve something you can see, not a description.</p></div>
+      <div><span class="n">03</span><b>In your audience’s dialect</b><p>Egyptian, Saudi, Gulf. The same film can be made in several dialects for several markets.</p></div>
+      <div><span class="n">04</span><b>Every format from one production</b><p>Cinematic for YouTube, vertical for Reels and TikTok, square for posts, without paying for a production per format.</p></div>
+      <div><span class="n">05</span><b>A change isn’t a reshoot</b><p>Want to change a scene, a line or an outfit? Only that scene is redone. The rest stays as it is.</p></div>
+      <div><span class="n">06</span><b>It doesn’t look “generated”</b><p>The goal is a cinematic shot with light, lens and feeling, not a glossy picture that shouts AI.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work" data-chap="Scene 05 · Work">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="kicker">Work</span><h2>See for yourself.</h2></div>
+      <p>Efham and SKAWR are client work. Rasmeti and Moataz City are my own projects. The rest is Concept Lab: ideas I produced in full without a commission, to the same standard as client work.</p>
+    </div>
+    <div class="filters reveal" id="filters">
+      <button class="on" data-f="all" type="button">All</button><button data-f="brand" type="button">Brand films</button><button data-f="social" type="button">Social and UGC</button><button data-f="product" type="button">Products and apps</button><button data-f="web" type="button">Websites</button><button data-f="id" type="button">Identity</button>
+    </div>
+    <div class="work" id="workGrid"></div>
+    <p class="note">Concept Lab projects are self-initiated and not commissioned by the brands. Names and trademarks belong to their owners.</p>
+  </div>
+</section>
+
+<section id="images" data-chap="Scene 06 · Images">
+  <div class="wrap">
+    <div class="head reveal" style="padding-top:0">
+      <div><span class="kicker">Images made with AI</span><h2>One shot is enough.</h2></div>
+      <p>Campaign and product images made the way I make films: the idea first, then a character and product that stay the same in every scene.</p>
+    </div>
+    <div class="sub reveal"><h3>One character, five scenes</h3><p>The face and logo stay the same. The place and light change.</p></div>
+    <div class="shots reveal" id="people"></div>
+    <div class="sub reveal"><h3>Posts and screens</h3><p>One identity, from the post to the app screen.</p></div>
+    <div class="shots six reveal" id="posts"></div>
+    <p class="note" style="padding-bottom:22px">All images here are from Concept Lab, made for Dancing Goat without a commission from the brand.</p>
+    <button class="btn ghost ord2" type="button" data-pick="Campaign and product images">Request campaign images</button>
+    <div class="cityband reveal" id="city">
+      <img src="../../img/city-crop.jpg" alt="A 3D city at night where every building is a project" loading="lazy">
+      <div><h2>Fly through the work.</h2><p>Every project is a building in a 3D city. Fly your drone close and it opens the work inside. The city’s text is in Arabic.</p><a class="btn" href="../night/">Enter Moataz City →</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="process" data-chap="Scene 07 · Process">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="kicker">Process</span><h2>Four steps.<br>You approve each one.</h2></div>
+      <p>I come from project management, so there are no surprises: a clear brief, set review stages, and no next step until you approve the last one.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><h3>Brief</h3><p>We talk about the goal, the audience and the platform. You get back an idea, a direction and a quote.</p><span class="you">The goal, the audience and the platforms.</span></div>
+      <div class="step"><h3>Concept</h3><p>For video: a script and a storyboard that looks like the finished film. For websites and apps: the screens designed in Figma.</p><span class="you">Approval or changes.</span></div>
+      <div class="step"><h3>Production</h3><p>I make what you approved: scenes, sound and edit, or pages and screens. You get a full first version.</p><span class="you">Your notes on the first version.</span></div>
+      <div class="step"><h3>Delivery</h3><p>Revisions, then the final files in the form we agreed, ready to publish or build.</p><span class="you">Nothing. Publish it.</span></div>
+    </div>
+    <div class="need reveal">
+      <h3>To get started, send me what you have of these:</h3>
+      <ul><li>Logo and identity (colours, fonts)</li><li>Product photos or app screens</li><li>The project’s goal in one sentence</li><li>Platforms and formats</li><li>Any ad you like as a reference</li><li>The date you need it by</li></ul>
+    </div>
+  </div>
+</section>
+
+<section data-chap="Scene 08 · Behind the camera">
+  <div class="wrap">
+    <div class="about reveal">
+      <img src="../../img/moataz-director.jpg" alt="Moataz Sayed" loading="lazy">
+      <div>
+        <span class="kicker">Behind the camera</span>
+        <h2>A creative director<br>with a project manager’s mind.</h2>
+        <p>I’m Moataz Sayed, working from Egypt with brands in Egypt and the Gulf. I come from project management, and it shows in every project, whether a film, a website or an app: a clear brief, a plan with set review stages, and a reason behind every decision. AI is the production tool. The idea, the story and the taste are mine.</p>
+        <ul><li>A brief and a concept before any production</li><li>Reviews at clear stages</li><li>Delivered ready to publish or build</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" data-chap="Scene 09 · FAQ">
+  <div class="wrap">
+    <div class="head reveal"><div><span class="kicker">Asked before every project</span><h2>Before you ask.</h2></div></div>
+    <div class="faq reveal">
+      <details><summary>Will people be able to tell the film was made with AI?</summary><p>The goal is a cinematic feel: lens, light and natural performance. We agree on the style at the storyboard stage, so you see how the film will look before production.</p></details>
+      <details><summary>Can my real product appear in the film?</summary><p>Yes. I work from photos of your real product and your identity, and from your app’s screens if you have one.</p></details>
+      <details><summary>Can I use a real person’s face or a brand ambassador?</summary><p>Only with written consent from that person. Otherwise the characters are generated and don’t resemble a real person.</p></details>
+      <details><summary>How much does it cost?</summary><p>It depends on the type and size of the project: the film’s length and number of versions, or the number of website pages and app screens. Send the brief and you’ll get back an idea, a plan and a clear quote.</p></details>
+      <details><summary>Do you make websites and apps too?</summary><p>Yes: websites and landing pages, mobile and web app design, and Figma prototypes you can try before development. See Rasmeti and Badelha in the work above.</p></details>
+      <details><summary>Do you work with brands outside Egypt?</summary><p>Yes. All the work is done online, with brands in Egypt and the Gulf. Reviews happen over shared links.</p></details>
+      <details><summary>Can the film be in English too?</summary><p>Yes. The same film can have an Arabic and an English version, like the SKAWR film in the work above.</p></details>
+      <details><summary>How many times can I ask for changes?</summary><p>There are agreed review rounds at each step: the idea, the script, the storyboard and the first version. We set them in the quote from the start.</p></details>
+      <details><summary>Are the final files mine?</summary><p>You get the final files to publish in your campaigns on all the platforms we agreed.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="order" data-chap="Scene 10 · Your project">
+  <div class="wrap">
+    <span class="kicker reveal">Start a project</span>
+    <h2 class="reveal">Your next project<br><span>starts here.</span></h2>
+    <p class="reveal">Answer a few questions and your brief reaches me on WhatsApp, neatly organised. I’ll reply with an idea, a plan and a quote.</p>
+    <form id="brief" class="reveal" novalidate>
+      <div class="f"><label for="bn">Brand name</label><input id="bn" name="brand" autocomplete="organization" placeholder="e.g. Dancing Goat"></div>
+      <div class="f"><label for="bw">Website or Instagram <small>(optional)</small></label><input id="bw" name="web" dir="ltr" placeholder="instagram.com/brand"></div>
+      <div class="f full"><span>Business sector</span><div class="chips" id="sector">
+        <label><input type="radio" name="sector" value="Real estate"><span>Real estate</span></label>
+        <label><input type="radio" name="sector" value="Restaurants and cafés"><span>Restaurants and cafés</span></label>
+        <label><input type="radio" name="sector" value="Clinics and beauty"><span>Clinics and beauty</span></label>
+        <label><input type="radio" name="sector" value="App or digital platform"><span>App or digital platform</span></label>
+        <label><input type="radio" name="sector" value="Online store"><span>Online store</span></label>
+        <label><input type="radio" name="sector" value="Education"><span>Education</span></label>
+        <label><input type="radio" name="sector" value="Tourism and events"><span>Tourism and events</span></label>
+        <label><input type="radio" name="sector" value="Something else"><span>Something else</span></label>
+      </div></div>
+      <div class="f full"><span>What do you need?</span><div class="chips" id="type">
+        <label><input type="checkbox" value="Brand film"><span>Brand film</span></label>
+        <label><input type="checkbox" value="Social and UGC ads"><span>Social and UGC ads</span></label>
+        <label><input type="checkbox" value="Launch film"><span>Product or app launch film</span></label>
+        <label><input type="checkbox" value="Explainer with numbers"><span>Explainer with numbers</span></label>
+        <label><input type="checkbox" value="Ramadan or seasonal campaign"><span>Ramadan or seasonal campaign</span></label>
+        <label><input type="checkbox" value="Campaign and product images"><span>Campaign and product images</span></label>
+        <label><input type="checkbox" value="Website or landing page"><span>Website or landing page</span></label>
+        <label><input type="checkbox" value="App or Figma prototype"><span>App or Figma prototype</span></label>
+        <label><input type="checkbox" value="Brand identity"><span>Brand identity</span></label>
+      </div></div>
+      <div class="f full"><span>Where will it run?</span><div class="chips" id="where">
+        <label><input type="checkbox" value="Reels and TikTok 9:16"><span>Reels and TikTok · 9:16</span></label>
+        <label><input type="checkbox" value="YouTube and screens 16:9"><span>YouTube and screens · 16:9</span></label>
+        <label><input type="checkbox" value="Cinematic 21:9"><span>Cinematic · 21:9</span></label>
+        <label><input type="checkbox" value="Posts 1:1 and 4:5"><span>Posts · 1:1 and 4:5</span></label>
+      </div></div>
+      <div class="f"><span>Dialect or language</span><div class="chips" id="dialect">
+        <label><input type="checkbox" value="Egyptian"><span>Egyptian</span></label>
+        <label><input type="checkbox" value="Saudi"><span>Saudi</span></label>
+        <label><input type="checkbox" value="Gulf"><span>Gulf</span></label>
+        <label><input type="checkbox" value="English"><span>English</span></label>
+      </div></div>
+      <div class="f"><span>When do you need it?</span><div class="chips" id="when">
+        <label><input type="radio" name="when" value="This month"><span>This month</span></label>
+        <label><input type="radio" name="when" value="Within two months"><span>Within two months</span></label>
+        <label><input type="radio" name="when" value="Still planning"><span>Still planning</span></label>
+      </div></div>
+      <div class="f full"><span>Approximate budget <small>(helps me suggest what suits you best)</small></span><div class="chips" id="budget">
+        <label><input type="radio" name="budget" value="Under $500"><span>Under $500</span></label>
+        <label><input type="radio" name="budget" value="500$ – 1,500$"><span dir="ltr">$500 – $1,500</span></label>
+        <label><input type="radio" name="budget" value="1,500$ – 4,000$"><span dir="ltr">$1,500 – $4,000</span></label>
+        <label><input type="radio" name="budget" value="Over $4,000"><span>Over $4,000</span></label>
+        <label><input type="radio" name="budget" value="Not set yet"><span>Not set yet</span></label>
+      </div></div>
+      <div class="f full"><label for="bg">The project’s goal in one sentence</label><textarea id="bg" name="goal" placeholder="e.g. We want people to download the app in Ramadan. The audience is young people in Saudi Arabia."></textarea></div>
+      <div class="sendrow"><small>WhatsApp opens with the message ready. You press send.</small><button class="btn" type="submit">Send the brief on WhatsApp →</button></div>
+    </form>
+    <p class="alt reveal">Or contact me directly: <a href="https://wa.me/201005134040" dir="ltr">+20 100 513 4040</a> · <a href="mailto:moataz.sayed1@gmail.com">moataz.sayed1@gmail.com</a></p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Moataz Sayed · Creative director</span><span>Films · UGC · Images · Identity · Websites · Apps</span></div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><button class="x" type="button" id="close">Close ✕</button>
+  <div class="box"><video id="mv" controls playsinline></video><img id="mi" alt=""><div class="cap"><div><h3 id="mt"></h3><p id="md"></p></div><a class="btn ghost" id="ml" hidden></a><a class="btn" href="#order" id="mo">I want something like this →</a></div></div></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+/* work */
+const WORK=[
+ {t:'For the Love of Efham',c:'Efham AI · Brand film',f:'brand',v:(matchMedia('(max-width:900px),(hover:none)').matches?'../../films/cin-efham-wm-720.mp4':'../../films/cin-efham-wm.mp4'),p:'../pv/efham.mp4',img:'../pv/efham.jpg',d:'0:59',client:1,wide:1,
+  s:'A brand film for an AI learning platform, for audiences in Egypt and the Gulf: AI spoke a language that wasn’t ours, until Efham opened the door.'},
+ {t:'Your Coffee Mood',c:'Dancing Goat · Social campaign',f:'social',v:'../../films/cin-coffee-mood.mp4',p:'../pv/coffee.mp4',img:'../pv/coffee.jpg',d:'0:35',
+  s:'A campaign that turns each customer’s app orders into a coffee “mood” to share: a vertical film, a result screen, mood cards and lifestyle shots.'},
+ {t:'SKAWR',c:'SKAWR · Product launch film · Arabic and English',f:'product',client:1,v:'../../films/cin-skawr-en.mp4',p:'../pv/skawr-en.mp4',img:'../pv/skawr-en.jpg',d:'0:23',
+  s:'A launch film for a smart search tool for online stores. It opens on a search with “0 results” and ends with the store owner fixing it in one click. Made in Arabic and English.'},
+ {t:'Aqar Exit',c:'Explainer with numbers · Motion graphics',f:'product',v:'../../films/cin-aqar.mp4',p:'../pv/aqar.mp4',img:'../pv/aqar.jpg',d:'0:53',
+  s:'A video that explains a property platform in numbers: how to exit an instalment apartment without losing your money, with an Egyptian voice-over.'},
+ {t:'Badelha',c:'App demo · Egyptian voice-over',f:'product',v:'../../films/cin-badelha.mp4',p:'../pv/badelha.mp4',img:'../pv/badelha.jpg',d:'1:26',
+  s:'A padel court booking app for Egypt. The demo video walks through it step by step, from choosing a court to paying.'},
+ {t:'Rasmeti',c:'Website and product · rasmetikids.com',f:'web',own:1,pic:'../city/p/rasmeti-3-books-pricing.jpg',d:'WEB',url:'https://rasmetikids.com',ul:'Open Rasmeti ↗',
+  s:'Colouring and learning books where the child is the hero. Product idea, design and website build, in Arabic and English.'},
+ {t:'Bait Dukhoon',c:'Brand identity · Saudi incense',f:'id',pic:'../city/p/dukhoon-identity.jpg',d:'BRAND',
+  s:'A complete brand for a fictional client: name, positioning, logo, colours and style guide, then the posts and ads.'},
+ {t:'Moataz City',two:1,c:'Interactive 3D website',f:'web',own:1,pic:'../../img/city-crop.jpg',d:'3D WEB',url:'../night/',ul:'Enter the city →',
+  s:'A portfolio where you fly a drone between buildings, and every building is a project.'}
+];
+$('#workGrid').innerHTML=WORK.map((w,i)=>`<button class="w${w.wide?' wide':''}${w.two?' two':''}" type="button" data-i="${i}" data-f="${w.f}">
+ <div class="vid">${w.pic?`<img src="${w.pic}" alt="" loading="lazy" style="object-position:top">`:`<video data-src="${w.p}" poster="${w.img}" muted loop playsinline preload="none"></video>`}</div>
+ <span class="pill${w.client?' c':''}">${w.client?'Client work':w.own?'My project':'Concept Lab'}</span><span class="dur">${w.d}</span>
+ <div class="meta"><small>${w.c}</small><h3>${w.t}</h3></div></button>`).join('');
+$$('#filters button').forEach(b=>b.addEventListener('click',()=>{
+  $$('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('.w').forEach(w=>{const show=b.dataset.f==='all'||w.dataset.f===b.dataset.f; w.hidden=!show; w.classList.toggle('wide',show&&b.dataset.f==='all'&&WORK[w.dataset.i].wide);w.classList.toggle('two',show&&b.dataset.f==='all'&&!!WORK[w.dataset.i].two);});
+}));
+const mv=$('#mv'),mi=$('#mi');
+/* images */
+const PEOPLE=[['dg-beach','At the beach, morning'],['dg-cafe','In the café'],['dg-pickup','Window pickup'],['cm-pickup','Winter day in the city'],['dg-flash','By the car at night']];
+const POSTS=[['dg-rain','Rainy day post'],['dg-study','Study season'],['cm-moods','Mood cards'],['cm-app','The result screen in the app']];
+const shot=x=>`<button type="button" data-n="${x[0]}" data-t="${x[1]}"><i><img src="../../img/${x[0]}.jpg" alt="${x[1]}" loading="lazy"></i><span>${x[1]}</span></button>`;
+$('#people').innerHTML=PEOPLE.map(shot).join('');$('#posts').innerHTML=POSTS.map(shot).join('');
+$$('.shots button').forEach(b=>b.addEventListener('click',()=>{mi.src='../../img/'+b.dataset.n+'.jpg';mi.alt=b.dataset.t;$('#ml').hidden=true;$('#mt').textContent=b.dataset.t;$('#md').textContent='Dancing Goat · Concept Lab · Image made with AI';$('#modal').classList.add('on','pic');}));
+$('#heroPlay').addEventListener('click',()=>{window.track&&track('film/hero');$('.w').click();});
+/* phone menu */
+const menu=$('#menu'),setMenu=o=>{menu.classList.toggle('on',o);$('#mbtn').setAttribute('aria-expanded',o);document.documentElement.classList.toggle('solid',o||scrollY>40);};
+$('#mbtn').addEventListener('click',()=>setMenu(!menu.classList.contains('on')));
+menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
+$$('.w').forEach(b=>b.addEventListener('click',()=>{const w=WORK[b.dataset.i];$('#mt').textContent=w.t;$('#md').textContent=w.s;$('#ml').hidden=!w.url;if(w.url){$('#ml').href=w.url;$('#ml').textContent=w.ul;}$('#modal').classList.add('on');if(w.pic){mi.src=w.pic;mi.alt=w.t;$('#modal').classList.add('pic');return;}mv.src=w.v;mv.play().catch(()=>{});}));
+const closeM=()=>{mv.pause();mv.removeAttribute('src');mv.load();$('#modal').classList.remove('on','pic');};
+$('#close').addEventListener('click',closeM);$('#mo').addEventListener('click',closeM);
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM();});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();setMenu(false);}});
+/* case player */
+$('#casePlayer .play').addEventListener('click',()=>{window.track&&track('film/efham');const v=$('#caseV');v.controls=true;$('#casePlayer').classList.add('on');v.play().catch(()=>{});});
+/* service → brief */
+$$('.ord,.ord2').forEach(b=>b.addEventListener('click',()=>{$$('#type input').forEach(i=>{if(i.value===b.dataset.pick)i.checked=true;});$('#order').scrollIntoView({behavior:'smooth'});}));
+/* brief → whatsapp */
+$('#brief').addEventListener('submit',e=>{
+  e.preventDefault();window.track&&track('brief/whatsapp');
+  const vals=id=>$$('#'+id+' input:checked').map(i=>i.value).join(', ');
+  const L=[['Brand',$('#bn').value.trim()],['Website',$('#bw').value.trim()],['Sector',vals('sector')],['Needs',vals('type')],['Runs on',vals('where')],['Dialect or language',vals('dialect')],['Date',vals('when')],['Budget',vals('budget')],['Goal',$('#bg').value.trim()]].filter(x=>x[1]);
+  const msg='Hi Moataz, here’s a project brief from your website:\n'+(L.length?L.map(x=>'• '+x[0]+': '+x[1]).join('\n'):'I’d like to talk to you about a project.');
+  window.open('https://wa.me/201005134040?text='+encodeURIComponent(msg),'_blank','noopener');
+});
+/* lazy autoplay previews */
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().catch(()=>{});}else v.pause();}),{threshold:.3});
+$$('video[data-src]').forEach(v=>io.observe(v));
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}}),{threshold:.1});
+$$('.reveal').forEach(el=>ro.observe(el));
+/* HUD: timecode + scene */
+const tc=$('#tc'),chap=$('#chap'),secs=$$('[data-chap]'),FPS=25,RUN=150,p2=n=>String(n).padStart(2,'0');
+const onS=()=>{const max=document.documentElement.scrollHeight-innerHeight,f=Math.round(Math.min(1,scrollY/Math.max(1,max))*RUN*FPS);
+  tc.textContent=`00:${p2(Math.floor(f/FPS/60))}:${p2(Math.floor(f/FPS)%60)}:${p2(f%FPS)}`;
+  let c=secs[0];for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.5)c=s;chap.textContent=c.dataset.chap;
+  const H=document.documentElement.classList,w=$('#why').getBoundingClientRect(),y=innerHeight-28;H.toggle('solid',scrollY>40||menu.classList.contains('on'));H.toggle('onpaper',w.top<y&&w.bottom>y);};
+addEventListener('scroll',onS,{passive:true});onS();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){const h=$('#heroV');h.removeAttribute('autoplay');h.pause();}
+</script>
+</body>
+</html>
