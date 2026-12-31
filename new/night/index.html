@@ -455,7 +455,7 @@ body.ngt .ncard::after{background:linear-gradient(90deg,transparent,#ff2a3a,tran
  <div class="ncard hit" id="ncard"><small id="nsc"></small><h3 id="nt"></h3><p id="nk"></p>
   <div class="row"><button type="button" id="nprev" aria-label="اللقطة اللي فاتت">◂</button><button type="button" class="g" id="nin">ادخل</button><button type="button" class="cut" id="ncut">CUT TO ▸</button></div></div>
  <div class="nstart hit" id="nstart">
-  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v7</span></div>
+  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v8</span></div>
    <small>MISSION BRIEF · ليلة تصوير</small><h1>إنت دلوقتي ماسك<br>درون التصوير.</h1>
    <ol><li>قدّامك مدينة معتز الإبداعية: <b>٩ مباني</b>، وكل مبنى فيها مشروع حقيقي: أفلام وإعلانات، منتجات رقمية، وهوية براند.</li>
     <li>قرّب من أي مبنى: الكشاف هيقفل عليه، والمبنى يصحى ويوريك الشغل اللي جوّاه.</li>
@@ -1024,11 +1024,11 @@ const CORR=B.filter(b=>NCAM0[b.id]&&b.bb).map(b=>{const c=b.bb.getCenter(new THR
 const inCorr=(x,z)=>CORR.some(([c,d,L])=>{const px=x-c.x,pz=z-c.z,t=px*d.x+pz*d.z;if(t<-3||t>L+10)return false;const ex=px-d.x*t,ez=pz-d.z*t;return Math.hypot(ex,ez)<7+t*.42;});
 B.forEach(b=>{if(b.bb)WALLS.push(b.bb.clone().expandByScalar(1.1));});
 /* window texture shared by the filler city and the far skyline */
-const wc=document.createElement('canvas');wc.width=64;wc.height=128;{const x=wc.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,64,128);for(let r=0;r<16;r++)for(let c=0;c<8;c++){if(Math.random()<.48){const w=Math.random();x.fillStyle=w<.72?`rgba(255,${190+Math.random()*40|0},${110+Math.random()*50|0},${.6+Math.random()*.4})`:`rgba(170,210,255,${.55+Math.random()*.4})`;x.fillRect(c*8+2,r*8+2,4,5);}}}
+const wc=document.createElement('canvas');wc.width=64;wc.height=128;{const x=wc.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,64,128);for(let r=0;r<16;r++)for(let c=0;c<8;c++){if(Math.random()<.13){const w=Math.random();x.fillStyle=w<.75?`rgba(150,175,215,${.25+Math.random()*.3})`:`rgba(230,205,160,${.25+Math.random()*.25})`;x.fillRect(c*8+2,r*8+2,4,5);}}}
 const wt=new THREE.CanvasTexture(wc);wt.colorSpace=THREE.SRGBColorSpace;wt.wrapS=wt.wrapT=THREE.RepeatWrapping;wt.repeat.set(2,3);
 /* filler blocks between the landmarks so it reads as a real downtown */
-const fillM=std({color:0x1a1d2c,roughness:.55,metalness:.35,emissive:0xffffff,emissiveMap:wt,emissiveIntensity:.55});
-const roofM=std({color:0x2a2d3e,roughness:.8,metalness:.2});
+const fillM=std({color:0x141724,roughness:.7,metalness:.25,emissive:0xffffff,emissiveMap:wt,emissiveIntensity:.35});
+const roofM=std({color:0x1c1f2c,roughness:.85,metalness:.15});
 {const RDW=[-7*SP,7*SP],L=29*SP-3,cells=[];
  for(let x=-L;x<=L;x+=5.2)for(let z=-L;z<=L;z+=5.2){
   if(RDW.some(r=>Math.abs(x-r)<5.2||Math.abs(z-r)<5.2))continue;
@@ -1087,7 +1087,7 @@ B.forEach(b=>{if(!b.g)return;const cache=new Map();b.mats=[];b.w=0;b.tw=0;
  b.H=b.F.clone().addScaledVector(n,6.5).add(new THREE.Vector3(0,2.6,0));if(b.H.y<4.2)b.H.y=4.2;});
 /* --- endless city around the island so the world feels big and real --- */
 
-const skyM=std({color:0x0c0e18,roughness:.6,metalness:.4,emissive:0xffffff,emissiveMap:wt,emissiveIntensity:.25});
+const skyM=std({color:0x0b0d16,roughness:.7,metalness:.3,emissive:0xffffff,emissiveMap:wt,emissiveIntensity:.25});
 const SKN=MOBILE?150:300,sky=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),skyM,SKN);const sm4=new THREE.Matrix4(),sq=new THREE.Quaternion(),ss=V();let si=0;
 for(let i=0;i<SKN*3&&si<SKN;i++){const a=Math.random()*Math.PI*2,r=88+Math.pow(Math.random(),.7)*130;const x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.abs(x)<72&&Math.abs(z)<72)continue;
  const h=6+Math.pow(Math.random(),2)*(r<120?34:64),w=3+Math.random()*6,d=3+Math.random()*6;sq.setFromAxisAngle(up,Math.random()*.3);ss.set(w,h,d);sm4.compose(new THREE.Vector3(x,h/2,z),sq,ss);sky.setMatrixAt(si++,sm4);}
@@ -1251,7 +1251,7 @@ NGT.tick=(dt,t)=>{
  const aw=VISITED.size/TOUR.length;
  B.forEach(b=>{if(!b.mats)return;const want=VISITED.has(B.indexOf(b))||state==='fin'?1:0;b.w+=(want-b.w)*(1-Math.pow(.25,dt));b.tw*=Math.pow(.2,dt);const lv=Math.min(1,b.w+b.tw);b.mats.forEach(([m,e])=>m.emissiveIntensity=e*(.38+.62*lv)*(DAY?.35:1));
   if(b.scr&&b.scr.material&&b.scr.material.emissiveIntensity!==undefined&&!b.scr.userData.shader){const e=b.scr.userData.v?.85:(b.scr.userData.ei||.7);let fk=1;if(state==='arr'&&B[TOUR[cur]]===b){const u=performance.now()-arrT;if(u<900)fk=u<120?0:(Math.random()>.4?1:.15);}b.scr.material.emissiveIntensity=e*(.25+(MOBILE?.65:.75)*lv)*fk;}});
- const lvl=state==='fin'?1:aw;const dk=DAY?.22:1;MB.forEach(([m,e])=>m.emissiveIntensity=e*(.6+.4*lvl)*dk);skyM.emissiveIntensity=(.5+.6*lvl)*(DAY?.08:1);fillM.emissiveIntensity=(.5+.35*lvl)*(DAY?.1:1);
+ const lvl=state==='fin'?1:aw;const dk=DAY?.22:1;MB.forEach(([m,e])=>m.emissiveIntensity=e*(.6+.4*lvl)*dk);skyM.emissiveIntensity=(.28+.12*lvl)*(DAY?.05:1);fillM.emissiveIntensity=(.3+.1*lvl)*(DAY?.05:1);
  lights.forEach(([l,i])=>{if(l===sl)return;l.intensity=i*(DAY?1:(1+.25*lvl));});
  renderer.toneMappingExposure+=((BASE_EXP*(DAY?1.05:(1.05+.12*lvl)))-renderer.toneMappingExposure)*(1-Math.pow(.2,dt));
  
