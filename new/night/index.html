@@ -512,7 +512,7 @@ body.nside-on .nzone{opacity:0}
  <div class="ncard hit" id="ncard"><small id="nsc"></small><h3 id="nt"></h3><p id="nk"></p>
   <div class="row"><button type="button" id="nprev" aria-label="اللقطة اللي فاتت">◂</button><button type="button" class="g" id="nin">ادخل</button><button type="button" class="cut" id="ncut">CUT TO ▸</button></div></div>
  <div class="nstart hit" id="nstart">
-  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v22</span></div>
+  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v23</span></div>
    <small>MISSION BRIEF · ليلة تصوير</small><h1>إنت دلوقتي ماسك<br>درون التصوير.</h1>
    <ol><li>قدّامك كومباوند معتز الإبداعي، مقسوم <b>٤ أحياء</b>: الأفلام والإعلانات، المنتجات الرقمية، البراند والسوشيال، وساحة الاستوديو في النص.</li>
     <li>قرّب من أي مبنى: الكشاف هيقفل عليه، والمبنى يصحى ويوريك الشغل اللي جوّاه.</li>
@@ -1219,7 +1219,11 @@ sky.count=si;scene.add(sky);
 const dM=std({color:0x12131c,roughness:.28,metalness:.85}),gM=std({color:GOLD,emissive:GOLD,emissiveIntensity:1.6,roughness:.25,metalness:.8});
 const drone=new THREE.Group(),dIn=new THREE.Group();drone.add(dIn);
 dIn.add(box(1.25,.3,1.25,dM,.14));
-{const r=new THREE.Mesh(new THREE.TorusGeometry(.72,.045,8,40),gM);r.rotation.x=Math.PI/2;r.position.y=.02;dIn.add(r);}
+const radarM=std({color:0xff1424,emissive:0xff0a1a,emissiveIntensity:2.4});
+{const r=new THREE.Mesh(new THREE.TorusGeometry(.72,.06,8,48),radarM);r.rotation.x=Math.PI/2;r.position.y=.02;dIn.add(r);}
+// red radar ping: a ring that spreads out under the drone and fades
+const pingM=new THREE.MeshBasicMaterial({color:0xff1a2a,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false});
+const ping=new THREE.Mesh(new THREE.RingGeometry(.86,.94,48),pingM);ping.rotation.x=-Math.PI/2;ping.position.y=-.05;dIn.add(ping);
 const rotors=[];
 [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([sx,sz])=>{const arm=box(1.5,.08,.14,dM,0);arm.rotation.y=Math.atan2(sz,sx)*-1;arm.position.set(sx*.52,.05,sz*.52);dIn.add(arm);
  const mo=new THREE.Mesh(new THREE.CylinderGeometry(.12,.14,.16,14),gM);mo.position.set(sx*1.02,.12,sz*1.02);dIn.add(mo);
@@ -1231,6 +1235,7 @@ const navR=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),std({color:0xff3344,
 const navG=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),std({color:0x33ff99,emissive:0x33ff99,emissiveIntensity:3}));navG.position.set(1.02,.05,1.02);dIn.add(navG);
 const strobe=new THREE.Mesh(new THREE.SphereGeometry(.06,8,6),std({color:0xffffff,emissive:0xffffff,emissiveIntensity:6}));strobe.position.set(0,.2,-.4);dIn.add(strobe);
 drone.scale.setScalar(MOBILE?1.15:1.2);scene.add(drone);
+function radarTick(t){const u=(t%1.8)/1.8;ping.scale.setScalar(1+u*2.6);pingM.opacity=.85*(1-u)*(1-u)*(DAY?.6:1);radarM.emissiveIntensity=(DAY?1.4:2)+1.6*Math.pow(Math.max(0,Math.sin(t*3.5)),6);}
 /* --- searchlight: real light + visible cone --- */
 const sl=new THREE.SpotLight(0xEAF6FF,0,120,.34,.45,0);scene.add(sl,sl.target);
 const coneM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false,uniforms:{c:{value:new THREE.Color(0xDDF2FF)},k:{value:0}},
@@ -1393,7 +1398,7 @@ $('#nday').onclick=()=>setDay(!DAY);$('#nday2')&&($('#nday2').onclick=()=>setDay
 /* --- per-frame --- */
 const tmp=V(),q=new THREE.Quaternion(),dn=new THREE.Vector3(0,-1,0);let hold=0;
 NGT.tick=(dt,t)=>{
- const now=performance.now();sideTick(now,dt);
+ const now=performance.now();sideTick(now,dt);radarTick(t);
  // city wake level
  const aw=VISITED.size/TOUR.length;
  B.forEach(b=>{if(!b.mats)return;const want=VISITED.has(B.indexOf(b))||state==='fin'?1:0;b.w+=(want-b.w)*(1-Math.pow(.25,dt));b.tw*=Math.pow(.2,dt);const lv=Math.min(1,b.w+b.tw);b.mats.forEach(([m,e])=>m.emissiveIntensity=e*(.38+.62*lv)*(DAY?.35:1));
