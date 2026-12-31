@@ -482,7 +482,7 @@ body.nside-on .nzone{opacity:0}
  .nsk{font-size:10.5px}.nsd{font-size:11.5px;line-height:1.55;margin-top:6px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.nsr{display:none}
  .nsa{flex-direction:column;align-items:stretch;gap:7px;margin-top:9px}.nsa .g{padding:10px 8px;font-size:12px}.ncx{padding:8px;font-size:9px}.nstag{display:none}}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"../../lib/three-0.170.0/build/three.module.min.js","three/addons/":"../../lib/three-0.170.0/examples/jsm/"}}</script>
 <link rel="icon" type="image/svg+xml" href="/img/logo/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/img/logo/favicon-32.png"><link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png"><script>/* analytics: paste your GoatCounter code between the quotes to switch it on (free, no cookies) */
 window.GC='';window.track=n=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:n,title:n,event:true});}catch(e){}};
 if(window.GC){const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.appendChild(s);}</script>
@@ -1567,14 +1567,14 @@ window.__go=go;window.__back=back;window.__trailer=startTrailer;
 let humO=null,humO2=null,humF=null,humG=null,washF=null,washG=null;let ctx=null,master,musicG,sfxG,airG,airF,music=null,musicReady=false,on=true,duck=false,lastTick=0;
 try{if(localStorage.getItem('city-sound')==='off')on=false;}catch(e){}
 const btn=document.getElementById('sndBtn');
-const MUSIC='../../city/p/audio/ambient.mp3?v=1',MVOL=.22;
+const MUSIC='../../audio/city-ambient.mp3',MVOL=.22;
 function ui(){if(!btn)return;btn.classList.toggle('on',on&&!!ctx);btn.setAttribute('aria-pressed',on?'true':'false');btn.title=on?'Turn sound off':'Turn sound on';}
 function init(){if(ctx)return;ctx=new AC();master=ctx.createGain();master.gain.value=on?1:0;master.connect(ctx.destination);
  sfxG=ctx.createGain();sfxG.gain.value=.9;sfxG.connect(master);
  musicG=ctx.createGain();musicG.gain.value=0;musicG.connect(master);
  // air layer that follows mouse speed
  const nb=noiseBuf(2);const ns=ctx.createBufferSource();ns.buffer=nb;ns.loop=true;airF=ctx.createBiquadFilter();airF.type='bandpass';airF.frequency.value=900;airF.Q.value=.7;airG=ctx.createGain();airG.gain.value=0;ns.connect(airF).connect(airG).connect(sfxG);ns.start();
- fetch(MUSIC).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>ctx.decodeAudioData(b)).then(buf=>{music=ctx.createBufferSource();music.buffer=buf;music.loop=true;music.connect(musicG);music.start();musicReady=true;fadeMusic();}).catch(()=>{});
+ fetch(MUSIC).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>ctx.decodeAudioData(b)).then(buf=>{music=ctx.createBufferSource();music.buffer=buf;music.loop=true;music.loopStart=.5;music.loopEnd=64.5;music.connect(musicG);music.start();musicReady=true;fadeMusic();}).catch(()=>{});
  ui();}
 function noiseBuf(sec){const b=ctx.createBuffer(1,ctx.sampleRate*sec,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
 function fadeMusic(){if(!ctx||!musicReady)return;const t=ctx.currentTime;musicG.gain.cancelScheduledValues(t);musicG.gain.setValueAtTime(musicG.gain.value,t);musicG.gain.linearRampToValueAtTime(duck?0:MVOL,t+(duck?.6:3));}

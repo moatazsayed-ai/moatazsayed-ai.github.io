@@ -238,7 +238,7 @@ body.trailer .tcap{opacity:1}
 @media (max-width:760px){.pill.snd span{display:none}.pill.snd{padding-inline:10px}.brand{white-space:nowrap}}
 @media (max-width:420px){.brand{gap:6px}.brand svg{width:24px;height:24px}.hud .tr{gap:6px}}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"../lib/three-0.170.0/build/three.module.min.js","three/addons/":"../lib/three-0.170.0/examples/jsm/"}}</script>
 <link rel="icon" type="image/svg+xml" href="/img/logo/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/img/logo/favicon-32.png"><link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png"></head>
 <body>
 <div id="stage"></div>
@@ -784,14 +784,14 @@ window.__go=go;window.__back=back;window.__trailer=startTrailer;
 let ctx=null,master,musicG,sfxG,airG,airF,music=null,musicReady=false,on=true,duck=false,lastTick=0;
 try{if(localStorage.getItem('city-sound')==='off')on=false;}catch(e){}
 const btn=document.getElementById('sndBtn');
-const MUSIC='p/audio/ambient.mp3?v=1',MVOL=.22;
+const MUSIC='../audio/city-ambient.mp3',MVOL=.22;
 function ui(){if(!btn)return;btn.classList.toggle('on',on&&!!ctx);btn.setAttribute('aria-pressed',on?'true':'false');btn.title=on?'اقفل الصوت':'شغّل الصوت';}
 function init(){if(ctx)return;ctx=new AC();master=ctx.createGain();master.gain.value=on?1:0;master.connect(ctx.destination);
  sfxG=ctx.createGain();sfxG.gain.value=.9;sfxG.connect(master);
  musicG=ctx.createGain();musicG.gain.value=0;musicG.connect(master);
  // air layer that follows mouse speed
  const nb=noiseBuf(2);const ns=ctx.createBufferSource();ns.buffer=nb;ns.loop=true;airF=ctx.createBiquadFilter();airF.type='bandpass';airF.frequency.value=900;airF.Q.value=.7;airG=ctx.createGain();airG.gain.value=0;ns.connect(airF).connect(airG).connect(sfxG);ns.start();
- fetch(MUSIC).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>ctx.decodeAudioData(b)).then(buf=>{music=ctx.createBufferSource();music.buffer=buf;music.loop=true;music.connect(musicG);music.start();musicReady=true;fadeMusic();}).catch(()=>{});
+ fetch(MUSIC).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>ctx.decodeAudioData(b)).then(buf=>{music=ctx.createBufferSource();music.buffer=buf;music.loop=true;music.loopStart=.5;music.loopEnd=64.5;music.connect(musicG);music.start();musicReady=true;fadeMusic();}).catch(()=>{});
  ui();}
 function noiseBuf(sec){const b=ctx.createBuffer(1,ctx.sampleRate*sec,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
 function fadeMusic(){if(!ctx||!musicReady)return;const t=ctx.currentTime;musicG.gain.cancelScheduledValues(t);musicG.gain.setValueAtTime(musicG.gain.value,t);musicG.gain.linearRampToValueAtTime(duck?0:MVOL,t+(duck?.6:3));}
