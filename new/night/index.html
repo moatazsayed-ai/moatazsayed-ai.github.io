@@ -464,7 +464,7 @@ body.ngt .nmap{opacity:1}
  <div class="ncard hit" id="ncard"><small id="nsc"></small><h3 id="nt"></h3><p id="nk"></p>
   <div class="row"><button type="button" id="nprev" aria-label="اللقطة اللي فاتت">◂</button><button type="button" class="g" id="nin">ادخل</button><button type="button" class="cut" id="ncut">CUT TO ▸</button></div></div>
  <div class="nstart hit" id="nstart">
-  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v16</span></div>
+  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v17</span></div>
    <small>MISSION BRIEF · ليلة تصوير</small><h1>إنت دلوقتي ماسك<br>درون التصوير.</h1>
    <ol><li>قدّامك كومباوند معتز الإبداعي، مقسوم <b>٤ أحياء</b>: الأفلام والإعلانات، المنتجات الرقمية، البراند والسوشيال، وساحة الاستوديو في النص.</li>
     <li>قرّب من أي مبنى: الكشاف هيقفل عليه، والمبنى يصحى ويوريك الشغل اللي جوّاه.</li>
@@ -611,12 +611,12 @@ const moon=new THREE.DirectionalLight(0xc4ccff,MOBILE?2.4:1.8);moon.position.set
 moon.shadow.mapSize.set(MOBILE?1024:2048,MOBILE?1024:2048);Object.assign(moon.shadow.camera,{left:-36,right:36,top:36,bottom:-36,near:1,far:170});moon.shadow.bias=-.0005;moon.shadow.radius=5;scene.add(moon);
 const rim=new THREE.DirectionalLight(0x9db4ff,1.3);rim.position.set(40,22,-46);scene.add(rim);
 
-const far=new THREE.Mesh(new THREE.PlaneGeometry(700,700),std({color:0x0a0c18,roughness:.9}));far.rotation.x=-Math.PI/2;far.position.y=-.02;far.receiveShadow=true;scene.add(far);
-if(!MOBILE){const r=new Reflector(new THREE.PlaneGeometry(58,58),{textureWidth:Math.round(innerWidth*.6),textureHeight:Math.round(innerHeight*.6),color:0x8a8a99});r.rotation.x=-Math.PI/2;scene.add(r);}
-const wet=new THREE.Mesh(new THREE.PlaneGeometry(58,58),std({color:MOBILE?0x161a2e:0x0e1120,roughness:.5,metalness:.25,transparent:!MOBILE,opacity:MOBILE?1:.82}));wet.rotation.x=-Math.PI/2;wet.position.y=.01;wet.receiveShadow=true;scene.add(wet);
+const far=new THREE.Mesh(new THREE.PlaneGeometry(700,700),std({color:0x0a0c18,roughness:.9}));far.rotation.x=-Math.PI/2;far.position.y=-.02;far.receiveShadow=true;far.name='farG';scene.add(far);
+if(!MOBILE){const r=new Reflector(new THREE.PlaneGeometry(58,58),{textureWidth:Math.round(innerWidth*.6),textureHeight:Math.round(innerHeight*.6),color:0x8a8a99});r.rotation.x=-Math.PI/2;r.name='refl';scene.add(r);}
+const wet=new THREE.Mesh(new THREE.PlaneGeometry(58,58),std({color:MOBILE?0x161a2e:0x0e1120,roughness:.5,metalness:.25,transparent:!MOBILE,opacity:MOBILE?1:.82}));wet.rotation.x=-Math.PI/2;wet.position.y=.01;wet.receiveShadow=true;wet.name='wetG';scene.add(wet);
 const roadMat=std({color:0x05060b,roughness:.35,metalness:.3,transparent:!MOBILE,opacity:MOBILE?1:.55});
 const RD=[-7,7];
-RD.forEach(z=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(58,3.4),roadMat);m.rotation.x=-Math.PI/2;m.position.set(0,.02,z);m.receiveShadow=true;scene.add(m);});
+RD.forEach(z=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(58,3.4),roadMat);m.rotation.x=-Math.PI/2;m.position.set(0,.02,z);m.receiveShadow=true;m.name='roadG';scene.add(m);});
 RD.forEach(x=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(3.4,58),roadMat);m.rotation.x=-Math.PI/2;m.position.set(x,.025,0);m.receiveShadow=true;scene.add(m);});
 const dash=new THREE.InstancedMesh(new THREE.BoxGeometry(1,.02,.07),M.goldLit,230);let di=0;
 RD.forEach(z=>{for(let x=-28;x<=28;x+=2.6){if(Math.abs(x-7)<2||Math.abs(x+7)<2)continue;dm.makeTranslation(x,.04,z);dash.setMatrixAt(di++,dm);}});
@@ -1315,11 +1315,15 @@ let DAY=false;const skyD=scene.getObjectByName('skydome'),hemi=scene.getObjectBy
 const sun=[];scene.traverse(o=>{if(o.isDirectionalLight)sun.push([o,o.color.clone(),o.intensity]);});
 const bloom=composer.passes.find(p=>p.strength!==undefined),bloom0=bloom?bloom.strength:0;
 function setDay(v){DAY=v;document.body.classList.toggle('day',v);const u=skyD&&skyD.material.uniforms;
- if(u){if(v){u.uH.value.setRGB(.78,.84,.93);u.uT.value.setRGB(.33,.55,.86);u.uG.value.setRGB(.25,.16,.06);}else{u.uH.value.setRGB(.13,.13,.27);u.uT.value.setRGB(.03,.035,.075);u.uG.value.setRGB(.16,.09,.04);}}
- scene.background.set(v?0xb9cbe6:0x06070D);scene.fog.color.set(v?0xc9d6ea:0x0b0d1c);if(stars)stars.visible=!v;
- if(hemi){hemi.color.set(v?0xdfe9ff:0x7d88d6);hemi.groundColor.set(v?0x8a7f70:0x14141f);}
- sun.forEach(([l,c,i])=>{if(v){l.color.set(l.castShadow?0xfff1dc:0xcfe0ff);}else l.color.copy(c);});
- lights.forEach(x=>{const l=x[0];if(l.isDirectionalLight&&l.castShadow)x[1]=v?3.2:(l.userData.i0??(l.userData.i0=x[1]));if(l.isHemisphereLight)x[1]=v?2.2:(l.userData.i0??(l.userData.i0=x[1]));});
+ if(u){if(v){u.uH.value.setRGB(1,.80,.58);u.uT.value.setRGB(.36,.58,.92);u.uG.value.setRGB(.55,.40,.26);}else{u.uH.value.setRGB(.13,.13,.27);u.uT.value.setRGB(.03,.035,.075);u.uG.value.setRGB(.16,.09,.04);}}
+ scene.background.set(v?0xf2cf9e:0x06070D);scene.fog.color.set(v?0xf3d3a6:0x0b0d1c);if(stars)stars.visible=!v;
+ if(hemi){hemi.color.set(v?0xfff1dc:0x7d88d6);hemi.groundColor.set(v?0xc79a68:0x14141f);}
+ sun.forEach(([l,c,i])=>{if(l.userData.p0===undefined)l.userData.p0=l.position.clone();if(v){l.color.set(l.castShadow?0xffc98c:0xffe2bf);if(l.castShadow)l.position.copy(l.userData.p0).multiply(new THREE.Vector3(1,.62,1));}else{l.color.copy(c);l.position.copy(l.userData.p0);}});
+ lights.forEach(x=>{const l=x[0];if(l.isDirectionalLight&&l.castShadow)x[1]=v?4.6:(l.userData.i0??(l.userData.i0=x[1]));if(l.isHemisphereLight)x[1]=v?2.6:(l.userData.i0??(l.userData.i0=x[1]));});
+ // dry sunlit ground by day, wet mirror by night
+ {const rf=scene.getObjectByName('refl');if(rf)rf.visible=!v;const far=scene.getObjectByName('farG'),wet=scene.getObjectByName('wetG'),roadMat=scene.getObjectByName('roadG').material;const G=setDay.G||(setDay.G={far:far.material.color.clone(),wet:wet.material.color.clone(),wo:wet.material.opacity,wr:wet.material.roughness,wm:wet.material.metalness,rd:roadMat.color.clone(),ro:roadMat.opacity,rr:roadMat.roughness});
+  if(v){far.material.color.set(0xb89a76);wet.material.color.set(0xcdb594);wet.material.opacity=1;wet.material.roughness=.92;wet.material.metalness=0;roadMat.color.set(0x3a3a40);roadMat.opacity=1;roadMat.roughness=.85;}
+  else{far.material.color.copy(G.far);wet.material.color.copy(G.wet);wet.material.opacity=G.wo;wet.material.roughness=G.wr;wet.material.metalness=G.wm;roadMat.color.copy(G.rd);roadMat.opacity=G.ro;roadMat.roughness=G.rr;}}
  if(bloom)bloom.strength=v?bloom0*.35:bloom0;const b=$('#nday');if(b)b.innerHTML=v?'☾ ليل':'☀ نهار';window.SND&&SND.tick&&SND.tick();}
 lights.forEach(x=>{x[0].userData.i0=x[1];});
 $('#nday').onclick=()=>setDay(!DAY);$('#nday2')&&($('#nday2').onclick=()=>setDay(!DAY));
@@ -1333,7 +1337,7 @@ NGT.tick=(dt,t)=>{
   if(b.scr&&b.scr.material&&b.scr.material.emissiveIntensity!==undefined&&!b.scr.userData.shader){const e=b.scr.userData.v?.85:(b.scr.userData.ei||.7);let fk=1;if(state==='arr'&&B[TOUR[cur]]===b){const u=performance.now()-arrT;if(u<900)fk=u<120?0:(Math.random()>.4?1:.15);}b.scr.material.emissiveIntensity=e*(.25+(MOBILE?.65:.75)*lv)*fk;}});
  const lvl=state==='fin'?1:aw;const dk=DAY?.22:1;MB.forEach(([m,e])=>m.emissiveIntensity=e*(.6+.4*lvl)*dk);skyM.emissiveIntensity=(.28+.12*lvl)*(DAY?.05:1);fillM.emissiveIntensity=(.3+.1*lvl)*(DAY?.05:1);
  lights.forEach(([l,i])=>{if(l===sl)return;l.intensity=i*(DAY?1:(1+.25*lvl));});
- renderer.toneMappingExposure+=((BASE_EXP*(DAY?1.05:(1.05+.12*lvl)))-renderer.toneMappingExposure)*(1-Math.pow(.2,dt));
+ renderer.toneMappingExposure+=((BASE_EXP*(DAY?1.32:(1.05+.12*lvl)))-renderer.toneMappingExposure)*(1-Math.pow(.2,dt));
  
  // drone flight
  let speed=0;
@@ -1399,7 +1403,7 @@ NGT.tick=(dt,t)=>{
  const o=tgtO*flick;if(proj.material===projM)projM.opacity=o*.95;else staticM.uniforms.o.value=o;staticM.uniforms.t.value=t;frameM.opacity=o*.9;
  // drone hum follows speed
  window.SND&&SND.hum&&NGT.on&&SND.hum(state==='fin'?.4:1,Math.min(1,speed/14));
- if(DAY)scene.fog.density=Math.min(scene.fog.density,.0018);beams.forEach(b=>b.p.visible=!DAY);
+ if(DAY)scene.fog.density=Math.min(scene.fog.density,.0024);beams.forEach(b=>b.p.visible=!DAY);
  // life
  if(LIFE.train){const T=LIFE.train;T.a+=dt*.07;const x=Math.cos(T.a)*T.R,z=Math.sin(T.a)*T.R;T.g.position.set(x,T.y+.9,z);T.g.rotation.y=-T.a-Math.PI/2;}
  LIFE.peds&&LIFE.peds.forEach(P=>{P.p+=P.dir*P.sp*dt;if(P.p>P.L||P.p<-P.L){P.dir*=-1;}const x=P.ln.ax==='z'?P.ln.c:P.p,z=P.ln.ax==='z'?P.p:P.ln.c;P.g.position.set(x,0,z);P.g.rotation.y=P.ln.ax==='z'?(P.dir>0?0:Math.PI):(P.dir>0?Math.PI/2:-Math.PI/2);const w=Math.sin(t*6*P.sp+P.ph);P.legs.forEach((l,k)=>l.rotation.x=(k?1:-1)*w*.55);P.arms.forEach((a,k)=>a.rotation.x=(k?-1:1)*w*.45);P.g.position.y=Math.abs(w)*.015;});
