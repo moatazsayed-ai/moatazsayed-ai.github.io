@@ -512,7 +512,7 @@ body.nside-on .nzone{opacity:0}
  <div class="ncard hit" id="ncard"><small id="nsc"></small><h3 id="nt"></h3><p id="nk"></p>
   <div class="row"><button type="button" id="nprev" aria-label="اللقطة اللي فاتت">◂</button><button type="button" class="g" id="nin">ادخل</button><button type="button" class="cut" id="ncut">CUT TO ▸</button></div></div>
  <div class="nstart hit" id="nstart">
-  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v19</span></div>
+  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v20</span></div>
    <small>MISSION BRIEF · ليلة تصوير</small><h1>إنت دلوقتي ماسك<br>درون التصوير.</h1>
    <ol><li>قدّامك كومباوند معتز الإبداعي، مقسوم <b>٤ أحياء</b>: الأفلام والإعلانات، المنتجات الرقمية، البراند والسوشيال، وساحة الاستوديو في النص.</li>
     <li>قرّب من أي مبنى: الكشاف هيقفل عليه، والمبنى يصحى ويوريك الشغل اللي جوّاه.</li>
@@ -1123,7 +1123,7 @@ const ZSIGN=[],WALLS_EXTRA=[];
   draw();document.fonts&&Promise.all([document.fonts.load('700 84px "Reem Kufi"'),document.fonts.load('500 34px Cinzel')]).then(draw).catch(()=>{});
   [1,-1].forEach(sd=>{const pl=new THREE.Mesh(new THREE.PlaneGeometry(7,1.75),new THREE.MeshBasicMaterial({map:tx,toneMapped:false}));pl.position.set(0,5.1,sd*.16);if(sd<0)pl.rotation.y=Math.PI;sg.add(pl);});
   const bar=new THREE.Mesh(new THREE.BoxGeometry(7.6,.12,.3),acc);bar.position.set(0,6.05,0);sg.add(bar);
-  scene.add(sg);ZSIGN.push(sg);WALLS_EXTRA.push(new THREE.Box3().setFromObject(sg).expandByScalar(.6));});
+  sg.userData.z=z;sg.userData.r=G.r;scene.add(sg);ZSIGN.push(sg);WALLS_EXTRA.push(new THREE.Box3().setFromObject(sg).expandByScalar(.6));});
  /* compound wall with a lit top, opening for the gate in the south */
  const wallM=std({color:0x1b1d29,roughness:.8,metalness:.1}),topM=std({color:GOLD,emissive:GOLD,emissiveIntensity:1.2}),E=61;
  const seg=(x0,z0,x1,z1)=>{const L=Math.hypot(x1-x0,z1-z0),m=new THREE.Mesh(new THREE.BoxGeometry(L,1.6,.7),wallM);m.position.set((x0+x1)/2,.8,(z0+z1)/2);m.rotation.y=-Math.atan2(z1-z0,x1-x0);scene.add(m);
@@ -1268,7 +1268,7 @@ function fit(b,asp){let w=Math.min(b.S.x*.62,6.2),h=w/asp;if(h>b.S.y*.7){h=b.S.y
  pframe.children.forEach(m=>{if(m.name==='t'){m.scale.set(w+th*2,th,1);m.position.set(0,h/2+th/2,0);}if(m.name==='b'){m.scale.set(w+th*2,th,1);m.position.set(0,-h/2-th/2,0);}if(m.name==='l'){m.scale.set(th,h,1);m.position.set(-w/2-th/2,0,0);}if(m.name==='r'){m.scale.set(th,h,1);m.position.set(w/2+th/2,0,0);}});}
 /* --- flight state --- */
 const dpos=new THREE.Vector3(0,16,10),dvel=V(),fwd=new THREE.Vector3(0,0,-1);drone.position.copy(dpos);
-let shK=0,shP=null,shT=null,cyaw=Math.PI,cpitch=.5,keys={},jx=0,jy=0,jv=0,lockB=null,lockT=0,prevState='arr',telT=0;let fovT=0,enT=0,enS=null,fl=null,cur=-1,arrT=0,state='idle',P0=V(),T0=V(),proj0=0;
+let shK=0,shP=null,shT=null,gK=0,gS=null,gP=V(),gT=V(),gH=V(),gateT=0,cyaw=Math.PI,cpitch=.5,keys={},jx=0,jy=0,jv=0,lockB=null,lockT=0,prevState='arr',telT=0;let fovT=0,enT=0,enS=null,fl=null,cur=-1,arrT=0,state='idle',P0=V(),T0=V(),proj0=0;
 const NCAM=new Proxy({},{get:(o,id)=>{const b=B.find(x=>x.id===id);if(!b)return null;const n=new THREE.Vector3(...b.nrm).applyAxisAngle(new THREE.Vector3(0,1,0),.32);return [n.x,n.z];}});
 function camFor(b){const c=NCAM[b.id]||[0,1],dir=new THREE.Vector3(c[0],0,c[1]).normalize();const sz=Math.max(b.S.y,b.S.x*.9);const d=(sz*1.5+17)*(MOBILE?1.8:1.4);
  T0.copy(b.F).lerp(b.C,.45);P0.copy(T0).addScaledVector(dir,d).add(new THREE.Vector3(0,d*.42+2,0));if(MOBILE)T0.y-=1.5;scene.fog.density=.0035;}
@@ -1430,6 +1430,10 @@ NGT.tick=(dt,t)=>{
    shT.copy(b.F).lerp(b.C,.45);if(MOBILE)shT.y-=1.5;shP.copy(shT).addScaledVector(dir,d).add(new THREE.Vector3(0,d*.42+2,0));
    if(showOn){const g=1-Math.pow(.25,dt);drone.position.lerp(b.H,g*.9);dvel.multiplyScalar(1-g);
     const ty=Math.atan2(-dir.x,-dir.z);let dy=ty-cyaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));cyaw+=dy*g;}}
+  {const on=gS&&!lockB&&idleIn&&now-gateT>350;gK=Math.min(1,Math.max(0,gK+(on?dt/1.3:-dt/.5)));
+   if(gS&&gK>0){const r=gS.userData.r,n=new THREE.Vector3(Math.sin(r),0,Math.cos(r)),p=gS.position;const side=Math.sign((drone.position.x-p.x)*n.x+(drone.position.z-p.z)*n.z)||1;n.multiplyScalar(side);
+    const d=MOBILE?40:25;gT.set(p.x,4.2,p.z);gP.copy(gT).addScaledVector(n,d).add(new THREE.Vector3(0,MOBILE?7:5,0));gH.copy(gT).addScaledVector(n,MOBILE?12:9);gH.y=3.4;
+    if(on){const g=1-Math.pow(.25,dt);drone.position.lerp(gH,g*.9);dvel.multiplyScalar(1-g);const ty=Math.atan2(-n.x,-n.z);let dy=ty-cyaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));cyaw+=dy*g;}}}
   dvel.lerp(tv,1-Math.pow(.004,dt));const np=drone.position.clone().addScaledVector(dvel,dt);
   np.y=Math.min(40,Math.max(3.2,np.y));const hr=Math.hypot(np.x,np.z);if(hr>95){np.x*=95/hr;np.z*=95/hr;}
   for(const w of WALLS){if(np.x>w.min.x&&np.x<w.max.x&&np.z>w.min.z&&np.z<w.max.z&&np.y<w.max.y){const dx1=np.x-w.min.x,dx2=w.max.x-np.x,dz1=np.z-w.min.z,dz2=w.max.z-np.z,dy=w.max.y-np.y,m=Math.min(dx1,dx2,dz1,dz2,dy);
@@ -1437,11 +1441,15 @@ NGT.tick=(dt,t)=>{
   speed=dvel.length();drone.position.copy(np);drone.position.y+=Math.sin(t*1.6)*.004;fwd.copy(f);
   // nearest landmark ahead = lock
   let best=null,bd=1e9;TOUR.forEach(i=>{const b=B[i];const dx=b.F.x-np.x,dz=b.F.z-np.z,d=Math.hypot(dx,dz);if(d<20&&d<bd){bd=d;best=b;}});
+  // district gate close by wins over the building behind it
+  {let g=null,gd=1e9;ZSIGN.forEach(sg=>{const d=Math.hypot(sg.position.x-np.x,sg.position.z-np.z);if(d<gd){gd=d;g=sg;}});
+   if(g&&((gd<10&&gd<bd)||(g===gS&&gd<16))){best=null;if(g!==gS){gS=g;gateT=now;}}else if(gS){gS=null;}}
   if(best!==lockB){lockB=best;lockT=now;document.body.classList.toggle('lock',!!best);if(best){const k=TOUR.indexOf(B.indexOf(best));card(best,k);document.body.classList.toggle('ncls',best.id==='nano');}else{ncard.classList.remove('on');document.body.classList.remove('ncls');setProj(null);ngl.classList.remove('on');}}
   if(lockB){aimW.copy(lockB.F);const idx=B.indexOf(lockB);if(!VISITED.has(idx)&&now-lockT>700){VISITED.add(idx);awake();setProj(lockB);arrT=now;if(lockB.id==='nano')ngl.classList.add('on');window.SND&&SND.wake&&SND.wake();}}
   else{aimW.copy(np).addScaledVector(f,12);aimW.y=0;}
   const cd=MOBILE?34:28;rig.wantPos.copy(np).addScaledVector(f,-cd*Math.cos(cpitch)).add(new THREE.Vector3(0,cd*Math.sin(cpitch)+2,0));rig.wantTgt.copy(np).addScaledVector(f,14).add(new THREE.Vector3(0,-3,0));
   if(shK>0&&shP){const e=shK*shK*(3-2*shK);rig.wantPos.lerp(shP,e);rig.wantTgt.lerp(shT,e);if(lockB)aimW.copy(lockB.F);}
+  if(gK>0&&gS){const e=gK*gK*(3-2*gK);rig.wantPos.lerp(gP,e);rig.wantTgt.lerp(gT,e);aimW.copy(gT);aimW.y=3;}
   if(now-telT>120){telT=now;$('#ntel').textContent=`ALT ${Math.round(np.y*3)}M · SPD ${Math.round(speed*7)} KM/H · BAT ${Math.max(12,100-Math.floor((now-t0)/9000))}%`;}}
  else if(state==='idle'){const a=t*.18;drone.position.set(Math.sin(a)*9,14+Math.sin(t*.7)*.6,Math.cos(a)*9+2);fwd.set(Math.cos(a),0,-Math.sin(a));aimW.set(Math.sin(t*.31)*16,0,Math.cos(t*.23)*14);}
  else if(state==='fin'){drone.position.lerp(tmp.set(0,26,8),1-Math.pow(.3,dt));aimW.set(Math.sin(t*.5)*10,0,Math.cos(t*.4)*10);}
@@ -1481,7 +1489,7 @@ NGT.tick=(dt,t)=>{
  // keep the district pill and minimap below the project card
  {const on=ncard.classList.contains('on')&&getComputedStyle(ncard).opacity>.2;const cb=on?Math.round(ncard.getBoundingClientRect().bottom)+8:88;if(NGT._cb!==cb){NGT._cb=cb;document.documentElement.style.setProperty('--cb',cb+'px');}}
  // district + minimap
- {const z=zoneAt(drone.position.x,drone.position.z),el=$('#nzone');const key=z?z.id:'out';
+ {const z=(gS&&gK>.3)?gS.userData.z:zoneAt(drone.position.x,drone.position.z),el=$('#nzone');const key=z?z.id:'out';
   if(NGT.on&&el.dataset.k!==key){el.dataset.k=key;el.querySelector('span').textContent=z?z.t:(Math.abs(drone.position.z)>58||Math.abs(drone.position.x)>58?'برّه الكومباوند · ادخل من البوابة':'الشوارع الرئيسية');el.style.setProperty('--zc','#'+new THREE.Color(z?z.c:0x9fdcf0).getHexString());el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');}
   if(NGT.on&&now-(NGT._mt||0)>90){NGT._mt=now;const cv=$('#nmap'),x=cv.getContext('2d'),W=264,C=W/2,S=C*.86/64;x.clearRect(0,0,W,W);x.save();x.beginPath();x.arc(C,C,C-2,0,7);x.fillStyle='rgba(6,7,13,.78)';x.fill();x.clip();
    ZONES.forEach(Z=>{x.fillStyle='#'+new THREE.Color(Z.c).getHexString()+'40';x.strokeStyle='#'+new THREE.Color(Z.c).getHexString()+'aa';x.lineWidth=2;Z.rects.forEach(([x0,x1,z0,z1])=>{x.fillRect(C+x0*S,C+z0*S,(x1-x0)*S,(z1-z0)*S);x.strokeRect(C+x0*S,C+z0*S,(x1-x0)*S,(z1-z0)*S);});});
