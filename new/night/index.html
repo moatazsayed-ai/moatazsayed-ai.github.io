@@ -371,22 +371,38 @@ body.ngt .ui .top{z-index:7}
 }
 
 /* pilot: project info drops in from the top, compact, never over the drone */
-body.pilot .ncard{top:62px!important;bottom:auto!important;left:50%!important;right:auto!important;width:min(440px,calc(100% - 24px))!important;padding:10px 12px 10px 14px;border-radius:16px;
+body.ngt .ncard{top:62px!important;bottom:auto!important;left:50%!important;right:auto!important;width:min(440px,calc(100% - 24px))!important;padding:10px 12px 10px 14px;border-radius:16px;
  transform:translate(-50%,-140%)!important;opacity:0;transition:transform .7s cubic-bezier(.2,1.25,.3,1),opacity .4s;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto;column-gap:12px;align-items:center}
-body.pilot .ncard.on{transform:translate(-50%,0)!important;opacity:1}
-body.pilot .ncard small{grid-column:1;font-size:9px}
-body.pilot .ncard h3{grid-column:1;font-size:18px;margin:2px 0 0;line-height:1.35}
-body.pilot .ncard p{grid-column:1;font-size:12px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body.pilot .ncard .row{grid-column:2;grid-row:1/4;margin:0;flex-direction:column}
+body.ngt .ncard.on{transform:translate(-50%,0)!important;opacity:1}
+body.ngt .ncard small{grid-column:1;font-size:9px}
+body.ngt .ncard h3{grid-column:1;font-size:18px;margin:2px 0 0;line-height:1.35}
+body.ngt .ncard p{grid-column:1;max-width:100%;font-size:12px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.ngt .ncard .row{grid-column:2;grid-row:1/4;margin:0;flex-direction:column}
 body.pilot .ncard .row #nprev,body.pilot .ncard .row #ncut{display:none}
-body.pilot .ncard .row button.g{padding:11px 18px;font-size:14px;box-shadow:0 0 20px rgba(216,180,106,.35)}
-body.pilot .ncard::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);animation:sweep 2.4s linear infinite}
+body.ngt:not(.pilot) .ncard .row{flex-direction:row;gap:6px}body.ngt:not(.pilot) .ncard .row button{padding:9px 11px;font-size:12px}body.ngt:not(.pilot) .ncard .row button.g{padding:9px 14px}
+body.ngt .ncard .row button.g{padding:11px 18px;font-size:14px;box-shadow:0 0 20px rgba(216,180,106,.35)}
+body.ngt .ncard::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);animation:sweep 2.4s linear infinite}
 @keyframes sweep{0%{transform:scaleX(.2);opacity:.2}50%{transform:scaleX(1);opacity:1}100%{transform:scaleX(.2);opacity:.2}}
-body.pilot .nttl{display:none}
+body.ngt .nttl{display:none}
 body.pilot .ngl{top:150px;bottom:auto;transform:translate(-50%,0)}body.pilot .ngl span{font-size:16px}
 body.pilot.lock .nrec,body.pilot.lock .ntel,body.pilot.lock .naw{opacity:0}
-@media (min-width:761px) and (hover:hover){body.pilot .ncard{top:70px!important}}
-@media (hover:none),(max-width:760px){body.pilot .ncard{top:58px!important}body.pilot .ngl{top:142px}body.pilot .nmode{top:auto!important;bottom:40px!important;left:50%!important;transform:translateX(-50%)}body.pilot .nday{top:auto!important;bottom:92px!important;right:auto!important;left:50%!important;transform:translateX(-50%)}}
+@media (min-width:761px) and (hover:hover){body.ngt .ncard{top:70px!important}}
+@media (hover:none),(max-width:760px){body.ngt .ncard{top:58px!important}body.pilot .ngl{top:142px}body.pilot .nmode{top:auto!important;bottom:40px!important;left:50%!important;transform:translateX(-50%)}body.pilot .nday{top:auto!important;bottom:92px!important;right:auto!important;left:50%!important;transform:translateX(-50%)}}
+
+.nfs{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:1.5px solid rgba(127,227,255,.55);background:radial-gradient(circle,rgba(127,227,255,.1),rgba(6,7,13,.25));opacity:0;transform:scale(.7);transition:opacity .2s,transform .25s;pointer-events:none}
+.nfs.on{opacity:1;transform:scale(1)}.nfs i{position:absolute;left:38px;top:38px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--gold2),var(--gold));box-shadow:0 0 22px rgba(216,180,106,.7)}
+.nhint{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);width:min(320px,calc(100% - 40px));text-align:center;font:600 12.5px/1.7 "IBM Plex Sans Arabic";color:#e8f8ff;background:rgba(6,7,13,.7);border:1px solid rgba(127,227,255,.4);border-radius:14px;padding:9px 12px;opacity:0;pointer-events:none;transition:opacity .5s}
+.nhint b{font-size:16px}
+@media (hover:none),(max-width:760px){
+ body.pilot .njoy,body.pilot .nalt{display:none!important}
+ body.pilot:not(.moved) .nhint{opacity:1;animation:hintB 1.8s ease-in-out infinite}
+ @keyframes hintB{50%{transform:translate(-50%,-6px)}}
+ body.ngt .nmode{top:auto!important;bottom:22px!important;left:22px!important;right:auto!important;transform:none!important}
+ body.ngt .nday{top:auto!important;bottom:22px!important;right:22px!important;left:auto!important;transform:none!important}
+ body.ngt:not(.pilot) .ncard{grid-template-columns:1fr!important}
+ body.ngt:not(.pilot) .ncard .row{grid-column:1!important;grid-row:auto!important;margin-top:8px!important;flex-direction:row!important}
+ body.ngt:not(.pilot) .ncard .row button.g{flex:1}
+}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -422,13 +438,13 @@ body.pilot.lock .nrec,body.pilot.lock .ntel,body.pilot.lock .naw{opacity:0}
  <div class="ncard hit" id="ncard"><small id="nsc"></small><h3 id="nt"></h3><p id="nk"></p>
   <div class="row"><button type="button" id="nprev" aria-label="اللقطة اللي فاتت">◂</button><button type="button" class="g" id="nin">ادخل</button><button type="button" class="cut" id="ncut">CUT TO ▸</button></div></div>
  <div class="nstart hit" id="nstart">
-  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07</span></div>
+  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v4</span></div>
    <small>MISSION BRIEF · ليلة تصوير</small><h1>إنت دلوقتي ماسك<br>درون التصوير.</h1>
    <ol><li>قدّامك مدينة معتز الإبداعية: <b>٩ مباني</b>، وكل مبنى فيها مشروع حقيقي: أفلام وإعلانات، منتجات رقمية، وهوية براند.</li>
     <li>قرّب من أي مبنى: الكشاف هيقفل عليه، والمبنى يصحى ويوريك الشغل اللي جوّاه.</li>
     <li>نوّر المدينة كلها… وفي الآخر مفاجأة في السما.</li></ol>
    <div class="ntelg"><span>BAT <b>100%</b></span><span>ALT <b>27M</b></span><span>SIGNAL <b>▮▮▮▮</b></span><span>TARGETS <b>09</b></span></div>
-   <div class="nkeys"><span class="dk"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> حركة · <kbd>E</kbd><kbd>Q</kbd> طلوع ونزول · اسحب بالماوس تلفّ</span><span class="mb">الجويستيك للحركة · اسحب بصباعك تلفّ · ▲▼ للارتفاع</span></div>
+   <div class="nkeys"><span class="dk"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> حركة · <kbd>E</kbd><kbd>Q</kbd> طلوع ونزول · اسحب بالماوس تلفّ</span><span class="mb">اسحب بصباعك على الشاشة: الدرون يمشي في نفس الاتجاه · بصباعين: طلوع ونزول ولفّ · دوسة على أي مبنى تطير له</span></div>
    <button type="button" class="nday2" id="nday2">☀ / ☾ اختار نهار أو ليل</button>
    <div class="row"><button type="button" id="npl"><i></i>سوق بنفسك</button><button type="button" class="ghost" id="ngo">▶ جولة سريعة</button></div>
    <a href="../">أو شوف الشغل في صفحة واحدة</a></div></div>
@@ -442,6 +458,8 @@ body.pilot.lock .nrec,body.pilot.lock .ntel,body.pilot.lock .naw{opacity:0}
  <button type="button" class="nday hit" id="nday">☀ نهار</button>
  <div class="ntel" id="ntel" aria-hidden="true"></div>
  <div class="njoy hit" id="njoy" aria-label="تحريك الدرون"><i></i></div>
+ <div class="nfs" id="nfs" aria-hidden="true"><i></i></div>
+ <div class="nhint" id="nhint" aria-hidden="true"><b>☝</b> اسحب بصباعك على الشاشة عشان تحرّك الدرون · بصباعين تطلّعه وتنزّله وتلفّ</div>
  <div class="nalt hit"><button type="button" id="nup" aria-label="طلوع">▲</button><button type="button" id="ndn" aria-label="نزول">▼</button></div>
 </div>
 <div class="settings" id="set" role="dialog" aria-modal="true"><div class="box"><h3>الإعدادات · أهم المشاريع</h3><p>علّم لحد ٥ مشاريع، ورتّبهم بالأسهم. «جرّب» بيوريك الشكل عندك بس. «انسخ» بيجهّز الإعدادات عشان تحطها في config.json فتظهر لكل الناس.</p><ol id="setL"></ol><div class="row"><button class="pill gold" id="setTry" type="button">جرّب عندي</button><button class="pill" id="setCopy" type="button">انسخ الإعدادات</button><a class="pill" id="setGH" target="_blank" rel="noopener" href="https://github.com/moatazsayed-ai/moatazsayed-ai.github.io/edit/main/new/city/config.json">افتح config.json ↗</a><button class="pill" id="setX" type="button">إغلاق</button></div><pre id="setOut" hidden></pre></div></div>
@@ -1102,8 +1120,18 @@ const MV=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRi
 addEventListener('keydown',e=>{if(!NGT.on||state==='fin')return;if(!MV.includes(e.code))return;if(e.target.closest&&e.target.closest('input,textarea'))return;
  if(e.code==='Space'&&state!=='pilot')return;keys[e.code]=1;if(state!=='pilot'&&state!=='enter'&&e.code!=='Space')pilotStart();if(state==='pilot')e.preventDefault();});
 addEventListener('keyup',e=>{keys[e.code]=0;});addEventListener('blur',()=>{keys={};});
-let look=null;renderer.domElement.addEventListener('pointerdown',e=>{if(state==='pilot')look={x:e.clientX,y:e.clientY,yaw:cyaw,p:cpitch,id:e.pointerId};});
-addEventListener('pointermove',e=>{if(look&&e.pointerId===look.id&&state==='pilot'){cyaw=look.yaw-(e.clientX-look.x)*(MOBILE?.009:.006);cpitch=Math.min(1.15,Math.max(.06,look.p+(e.clientY-look.y)*(MOBILE?.006:.004)));}});
+let look=null;const TP=new Map();let two=null;const fs=$('#nfs'),fsk=fs&&fs.querySelector('i');
+renderer.domElement.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='touch'&&NGT.on&&state!=='fin'&&state!=='enter'){TP.set(e.pointerId,{x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,t:performance.now()});
+  if(TP.size===2){const [a,b]=[...TP.values()];two={y:(a.y+b.y)/2,x:(a.x+b.x)/2,yaw:cyaw};jx=jy=0;fs&&fs.classList.remove('on');}return;}
+ if(state==='pilot')look={x:e.clientX,y:e.clientY,yaw:cyaw,p:cpitch,id:e.pointerId};});
+addEventListener('pointermove',e=>{const P=TP.get(e.pointerId);if(!P)return;P.x=e.clientX;P.y=e.clientY;
+ if(TP.size===1){const dx=P.x-P.x0,dy=P.y-P.y0,l=Math.hypot(dx,dy);if(l>10){if(state!=='pilot')pilotStart();document.body.classList.add('moved');const R=70;const k=Math.min(1,l/R);jx=dx/l*k;jy=dy/l*k;
+   if(fs){fs.style.left=P.x0+'px';fs.style.top=P.y0+'px';fs.classList.add('on');fsk.style.transform=`translate(${jx*R*.6}px,${jy*R*.6}px)`;}}}
+ else if(TP.size===2&&two){const [a,b]=[...TP.values()];const my=(a.y+b.y)/2,mx=(a.x+b.x)/2;if(state!=='pilot')pilotStart();jv=Math.max(-1,Math.min(1,(two.y-my)/60));cyaw=two.yaw-(mx-two.x)*.008;}});
+const tEnd=e=>{if(!TP.has(e.pointerId))return;TP.delete(e.pointerId);if(TP.size<2){two=null;jv=0;}if(TP.size===0){jx=jy=0;fs&&fs.classList.remove('on');}};
+addEventListener('pointerup',tEnd);addEventListener('pointercancel',tEnd);
+addEventListener('pointermove',e=>{if(look&&e.pointerId===look.id&&state==='pilot'&&e.pointerType!=='touch'){cyaw=look.yaw-(e.clientX-look.x)*(MOBILE?.009:.006);cpitch=Math.min(1.15,Math.max(.06,look.p+(e.clientY-look.y)*(MOBILE?.006:.004)));}});
 addEventListener('pointerup',e=>{if(look&&e.pointerId===look.id)look=null;});
 {const J=$('#njoy'),K=J&&J.querySelector('i');let jid=null;
  const mv=e=>{const r=J.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=(e.clientX-cx)/(r.width/2),dy=(e.clientY-cy)/(r.height/2);const l=Math.hypot(dx,dy);if(l>1){dx/=l;dy/=l;}jx=dx;jy=dy;K.style.transform=`translate(${dx*34}px,${dy*34}px)`;};
