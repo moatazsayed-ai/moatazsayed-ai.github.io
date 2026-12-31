@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
-<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>ليلة تصوير · مدينة معتز</title>
 <meta name="description" content="مدينة أفلام: كل مبنى فيلم إعلاني عربي أو منتج معمول بالذكاء الاصطناعي. معتز سيد، مخرج إبداعي.">
 <meta name="theme-color" content="#06070D">
@@ -512,7 +512,7 @@ body.nside-on .nzone{opacity:0}
  <div class="ncard hit" id="ncard"><small id="nsc"></small><h3 id="nt"></h3><p id="nk"></p>
   <div class="row"><button type="button" id="nprev" aria-label="اللقطة اللي فاتت">◂</button><button type="button" class="g" id="nin">ادخل</button><button type="button" class="cut" id="ncut">CUT TO ▸</button></div></div>
  <div class="nstart hit" id="nstart">
-  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v21</span></div>
+  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v22</span></div>
    <small>MISSION BRIEF · ليلة تصوير</small><h1>إنت دلوقتي ماسك<br>درون التصوير.</h1>
    <ol><li>قدّامك كومباوند معتز الإبداعي، مقسوم <b>٤ أحياء</b>: الأفلام والإعلانات، المنتجات الرقمية، البراند والسوشيال، وساحة الاستوديو في النص.</li>
     <li>قرّب من أي مبنى: الكشاف هيقفل عليه، والمبنى يصحى ويوريك الشغل اللي جوّاه.</li>
@@ -875,11 +875,11 @@ if(introOn){rig.pos.copy(introFrom);rig.tgt.copy(introTgt);}else{rig.pos.copy(ri
 const ray=new THREE.Raycaster(),mp=new THREE.Vector2();let hover=-1;
 function pick(e){mp.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mp,cam);const hit=ray.intersectObjects(B.map(b=>b.g),true)[0];return hit?B.findIndex(b=>b.id===hit.object.userData.bid):-1;}
 if(GL){
- renderer.domElement.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,th:orbit.th,ph:orbit.ph,moved:0};});
+ renderer.domElement.addEventListener('pointerdown',e=>{if(window.NGT&&NGT.on){drag=null;return;}if(drag)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,th:orbit.th,ph:orbit.ph,moved:0};});
  addEventListener('pointermove',e=>{if(!MOBILE&&e.target===renderer.domElement){const i=pick(e);if(i!==hover){hover=i;renderer.domElement.style.cursor=i>=0?'pointer':'grab';}}
-  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved=Math.max(drag.moved,Math.abs(dx)+Math.abs(dy));
+  if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved=Math.max(drag.moved,Math.abs(dx)+Math.abs(dy));
   if(drag.moved>6&&focusIdx<0&&!introOn&&!trailer){orbit.th=drag.th+dx*.005;orbit.ph=THREE.MathUtils.clamp(drag.ph+dy*.003,.32,1.15);overview();}});
- addEventListener('pointerup',e=>{if(drag&&drag.moved<6&&e.target===renderer.domElement){if(trailer)stopTrailer();else{finishIntro();const i=pick(e);if(i>=0)go(i);else if(focusIdx>=0)back();}}drag=null;});
+ addEventListener('pointerup',e=>{if(drag&&e.pointerId!==drag.id)return;if(drag&&drag.moved<6&&e.target===renderer.domElement){if(trailer)stopTrailer();else{finishIntro();const i=pick(e);if(i>=0)go(i);else if(focusIdx>=0)back();}}drag=null;});
  renderer.domElement.addEventListener('wheel',e=>{if(focusIdx>=0)return;orbit.r=THREE.MathUtils.clamp(orbit.r+e.deltaY*.06,90,250);overview();},{passive:true});
 }
 
@@ -1308,15 +1308,15 @@ let look=null;const TP=new Map();let two=null;const fs=$('#nfs'),fsk=fs&&fs.quer
 renderer.domElement.addEventListener('pointerdown',e=>{
  if(false){TP.set(e.pointerId,{x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,t:performance.now()});
   if(TP.size===2){const [a,b]=[...TP.values()];two={y:(a.y+b.y)/2,x:(a.x+b.x)/2,yaw:cyaw};jx=jy=0;fs&&fs.classList.remove('on');}return;}
- if(state==='pilot')look={x:e.clientX,y:e.clientY,yaw:cyaw,p:cpitch,id:e.pointerId};});
+ if(state==='pilot'&&!look){look={x:e.clientX,y:e.clientY,id:e.pointerId};try{renderer.domElement.setPointerCapture(e.pointerId);}catch(_){}}});
 addEventListener('pointermove',e=>{const P=TP.get(e.pointerId);if(!P)return;P.x=e.clientX;P.y=e.clientY;
  if(TP.size===1){const dx=P.x-P.x0,dy=P.y-P.y0,l=Math.hypot(dx,dy);if(l>10){if(state!=='pilot')pilotStart();document.body.classList.add('moved');const R=70;const k=Math.min(1,l/R);jx=dx/l*k;jy=dy/l*k;
    if(fs){fs.style.left=P.x0+'px';fs.style.top=P.y0+'px';fs.classList.add('on');fsk.style.transform=`translate(${jx*R*.6}px,${jy*R*.6}px)`;}}}
  else if(TP.size===2&&two){const [a,b]=[...TP.values()];const my=(a.y+b.y)/2,mx=(a.x+b.x)/2;if(state!=='pilot')pilotStart();jv=Math.max(-1,Math.min(1,(two.y-my)/60));cyaw=two.yaw-(mx-two.x)*.008;}});
 const tEnd=e=>{if(!TP.has(e.pointerId))return;TP.delete(e.pointerId);if(TP.size<2){two=null;jv=0;}if(TP.size===0){jx=jy=0;fs&&fs.classList.remove('on');}};
 addEventListener('pointerup',tEnd);addEventListener('pointercancel',tEnd);
-addEventListener('pointermove',e=>{if(look&&e.pointerId===look.id&&state==='pilot'){cyaw=look.yaw-(e.clientX-look.x)*(MOBILE?.009:.006);cpitch=Math.min(1.15,Math.max(.06,look.p+(e.clientY-look.y)*(MOBILE?.006:.004)));}});
-addEventListener('pointerup',e=>{if(look&&e.pointerId===look.id)look=null;});
+addEventListener('pointermove',e=>{if(look&&e.pointerId===look.id&&state==='pilot'){const dx=e.clientX-look.x,dy=e.clientY-look.y;look.x=e.clientX;look.y=e.clientY;cyaw-=dx*(MOBILE?.0085:.006);cpitch=Math.min(1.15,Math.max(.06,cpitch+dy*(MOBILE?.005:.004)));}});
+{const lend=e=>{if(look&&e.pointerId===look.id)look=null;};addEventListener('pointerup',lend);addEventListener('pointercancel',lend);}
 {const J=$('#njoy'),K=J&&J.querySelector('i');let jid=null;
  const mv=e=>{const r=J.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=(e.clientX-cx)/(r.width/2),dy=(e.clientY-cy)/(r.height/2);const l=Math.hypot(dx,dy);if(l>1){dx/=l;dy/=l;}jx=dx;jy=dy;K.style.transform=`translate(${dx*34}px,${dy*34}px)`;};
  if(J){J.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();jid=e.pointerId;try{J.setPointerCapture(jid);}catch(_){}if(state!=='pilot')pilotStart();mv(e);});
