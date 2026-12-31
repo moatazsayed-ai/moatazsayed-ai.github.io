@@ -1228,6 +1228,13 @@ sky.count=si;scene.add(sky);
 const dM=std({color:0x12131c,roughness:.28,metalness:.85}),gM=std({color:GOLD,emissive:GOLD,emissiveIntensity:1.6,roughness:.25,metalness:.8});
 const drone=new THREE.Group(),dIn=new THREE.Group();drone.add(dIn);
 dIn.add(box(1.25,.3,1.25,dM,.14));
+// studio mark on the drone's back, drawn from the logo's own vector paths at 1024px so it stays sharp up close
+{const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');x.scale(10.24,10.24);x.translate(7,-6);
+ x.lineCap='round';x.strokeStyle='#F1ECE3';x.lineWidth=10;x.beginPath();x.arc(62,40,25,0,Math.PI*2);x.stroke();
+ x.beginPath();x.moveTo(37,40);x.bezierCurveTo(37,66,28,82,10,88);x.stroke();x.fillStyle='#D8B46A';x.beginPath();x.arc(62,40,9,0,Math.PI*2);x.fill();
+ const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=renderer.capabilities.getMaxAnisotropy();
+ const lg=new THREE.Mesh(new THREE.PlaneGeometry(.78,.78),new THREE.MeshStandardMaterial({map:tx,transparent:true,roughness:.35,metalness:.2,emissive:0xffffff,emissiveMap:tx,emissiveIntensity:.35,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));
+ lg.rotation.set(-Math.PI/2,0,Math.PI);lg.position.set(0,.152,.1);dIn.add(lg);}
 {const r=new THREE.Mesh(new THREE.TorusGeometry(.72,.045,8,40),gM);r.rotation.x=Math.PI/2;r.position.y=.02;dIn.add(r);}
 
 const rotors=[];
@@ -1239,11 +1246,11 @@ const gim=new THREE.Mesh(new THREE.SphereGeometry(.22,16,12),dM);gim.position.se
 const lens=new THREE.Mesh(new THREE.CircleGeometry(.11,18),std({color:0x7FE3FF,emissive:0x7FE3FF,emissiveIntensity:2.4}));lens.position.set(0,-.3,.43);dIn.add(lens);
 const navR=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),std({color:0xff3344,emissive:0xff3344,emissiveIntensity:3}));navR.position.set(-1.02,.05,1.02);dIn.add(navR);
 const navG=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),std({color:0x33ff99,emissive:0x33ff99,emissiveIntensity:3}));navG.position.set(1.02,.05,1.02);dIn.add(navG);
-const strobe=new THREE.Mesh(new THREE.SphereGeometry(.075,10,8),new THREE.MeshBasicMaterial({color:0xff2030,toneMapped:false}));strobe.position.set(0,.22,-.4);dIn.add(strobe);
+const strobe=new THREE.Mesh(new THREE.SphereGeometry(.075,10,8),new THREE.MeshBasicMaterial({color:0xff2030,toneMapped:false}));strobe.position.set(0,.2,-.56);dIn.add(strobe);
 // aviation beacon: soft red glow + two faint side rays, like a plane's anti-collision light
 const beacon=new THREE.Group();beacon.position.copy(strobe.position);dIn.add(beacon);
 {const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,90,90,1)');g.addColorStop(.18,'rgba(255,40,50,.55)');g.addColorStop(1,'rgba(255,0,20,0)');x.fillStyle=g;x.fillRect(0,0,128,128);
- const tx=new THREE.CanvasTexture(c);const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));glow.scale.setScalar(1.4);beacon.add(glow);
+ const tx=new THREE.CanvasTexture(c);const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));glow.scale.setScalar(.9);beacon.add(glow);
  const r=document.createElement('canvas');r.width=256;r.height=16;const y=r.getContext('2d'),h=y.createLinearGradient(0,0,256,0);h.addColorStop(0,'rgba(255,40,50,0)');h.addColorStop(.5,'rgba(255,70,70,.9)');h.addColorStop(1,'rgba(255,40,50,0)');y.fillStyle=h;y.fillRect(0,0,256,16);const v=y.createLinearGradient(0,0,0,16);
  const rt=new THREE.CanvasTexture(r);const rayM=new THREE.MeshBasicMaterial({map:rt,transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,toneMapped:false});
  const ray=new THREE.Mesh(new THREE.PlaneGeometry(3.4,.09),rayM);beacon.add(ray);const ray2=ray.clone();ray2.rotation.x=Math.PI/2;beacon.add(ray2);}
