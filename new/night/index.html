@@ -512,7 +512,7 @@ body.nside-on .nzone{opacity:0}
  <div class="ncard hit" id="ncard"><small id="nsc"></small><h3 id="nt"></h3><p id="nk"></p>
   <div class="row"><button type="button" id="nprev" aria-label="اللقطة اللي فاتت">◂</button><button type="button" class="g" id="nin">ادخل</button><button type="button" class="cut" id="ncut">CUT TO ▸</button></div></div>
  <div class="nstart hit" id="nstart">
-  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v18</span></div>
+  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v19</span></div>
    <small>MISSION BRIEF · ليلة تصوير</small><h1>إنت دلوقتي ماسك<br>درون التصوير.</h1>
    <ol><li>قدّامك كومباوند معتز الإبداعي، مقسوم <b>٤ أحياء</b>: الأفلام والإعلانات، المنتجات الرقمية، البراند والسوشيال، وساحة الاستوديو في النص.</li>
     <li>قرّب من أي مبنى: الكشاف هيقفل عليه، والمبنى يصحى ويوريك الشغل اللي جوّاه.</li>
@@ -1154,6 +1154,7 @@ const roofM=std({color:0x1c1f2c,roughness:.85,metalness:.15});
  for(let x=-86;x<=86;x+=5.4)for(let z=-86;z<=86;z+=5.4){if(Math.abs(x)<68&&Math.abs(z)<68)continue;
   if(RDW.some(r=>Math.abs(x-r)<5.2||Math.abs(z-r)<5.2))continue;
   if(Math.abs(x)<7&&Math.abs(z)<7)continue;
+  if(Math.abs(x)<22&&z>58)continue; // keep the main-gate approach open so the drone is never hidden at start
   if(B.some(b=>b.bb&&x>b.bb.min.x-7&&x<b.bb.max.x+7&&z>b.bb.min.z-7&&z<b.bb.max.z+7))continue;
   if(inCorr(x,z))continue;if(Math.random()<.42)continue;cells.push([x+(Math.random()-.5)*1.2,z+(Math.random()-.5)*1.2]);}
  const N=Math.min(cells.length,MOBILE?110:220),im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),fillM,N),rm=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),roofM,N);im.castShadow=!MOBILE;im.receiveShadow=true;
