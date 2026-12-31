@@ -394,15 +394,32 @@ body.pilot.lock .nrec,body.pilot.lock .ntel,body.pilot.lock .naw{opacity:0}
 .nhint{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);width:min(320px,calc(100% - 40px));text-align:center;font:600 12.5px/1.7 "IBM Plex Sans Arabic";color:#e8f8ff;background:rgba(6,7,13,.7);border:1px solid rgba(127,227,255,.4);border-radius:14px;padding:9px 12px;opacity:0;pointer-events:none;transition:opacity .5s}
 .nhint b{font-size:16px}
 @media (hover:none),(max-width:760px){
- body.pilot .njoy,body.pilot .nalt{display:none!important}
- body.pilot:not(.moved) .nhint{opacity:1;animation:hintB 1.8s ease-in-out infinite}
  @keyframes hintB{50%{transform:translate(-50%,-6px)}}
- body.ngt .nmode{top:auto!important;bottom:22px!important;left:22px!important;right:auto!important;transform:none!important}
- body.ngt .nday{top:auto!important;bottom:22px!important;right:22px!important;left:auto!important;transform:none!important}
+ body.ngt:not(.pilot) .nmode{top:auto!important;bottom:22px!important;left:22px!important;right:auto!important;transform:none!important}
+ body.ngt:not(.pilot) .nday{top:auto!important;bottom:22px!important;right:22px!important;left:auto!important;transform:none!important}
  body.ngt:not(.pilot) .ncard{grid-template-columns:1fr!important}
  body.ngt:not(.pilot) .ncard .row{grid-column:1!important;grid-row:auto!important;margin-top:8px!important;flex-direction:row!important}
  body.ngt:not(.pilot) .ncard .row button.g{flex:1}
 }
+
+/* card pops: warm gold glass on the dark city, red laser from the drone */
+body.ngt .ncard{background:linear-gradient(150deg,#FBEBC4,#E9C984 55%,#D8B46A)!important;border:1px solid #fff3d4!important;box-shadow:0 0 0 3px rgba(255,42,58,.35),0 0 40px rgba(255,60,70,.35),0 18px 50px rgba(0,0,0,.55)!important;color:#1a1207}
+body.ngt .ncard.on{animation:cardPulse 1.6s ease-in-out infinite}
+@keyframes cardPulse{0%,100%{box-shadow:0 0 0 3px rgba(255,42,58,.35),0 0 30px rgba(255,60,70,.3),0 18px 50px rgba(0,0,0,.55)}50%{box-shadow:0 0 0 5px rgba(255,42,58,.6),0 0 55px rgba(255,60,70,.55),0 18px 50px rgba(0,0,0,.55)}}
+body.ngt .ncard small{color:#8a1520!important}
+body.ngt .ncard h3{color:#140d05!important}
+body.ngt .ncard p{color:#3d2e14!important}
+body.ngt .ncard .row button{background:rgba(20,13,5,.08)!important;border:1px solid rgba(20,13,5,.3)!important;color:#140d05!important}
+body.ngt .ncard .row button.g{background:#140d05!important;color:#F3D99B!important;border:0!important;box-shadow:0 0 0 2px rgba(255,42,58,.55)!important}
+body.ngt .ncard .row button.cut{color:#140d05!important;border-color:rgba(20,13,5,.35)!important}
+body.ngt .ncard::after{background:linear-gradient(90deg,transparent,#ff2a3a,transparent)!important}
+.nlz{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .35s;overflow:visible}
+.nlz.on{opacity:1}
+.nlz #lzl{stroke:url(#lzg);stroke:#ff2a3a;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:14 9;animation:lzd .6s linear infinite;filter:drop-shadow(0 0 4px #ff2a3a) drop-shadow(0 0 10px rgba(255,42,58,.8))}
+.nlz #lzl2{stroke:rgba(255,80,90,.25);stroke-width:7;stroke-linecap:round;filter:blur(3px)}
+.nlz #lzd{fill:#ff2a3a;filter:drop-shadow(0 0 8px #ff2a3a);animation:lzp 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.nlz #lzs{fill:#fff;filter:drop-shadow(0 0 6px #ff2a3a)}
+@keyframes lzd{to{stroke-dashoffset:-23}}@keyframes lzp{50%{transform:scale(1.7)}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -444,7 +461,7 @@ body.pilot.lock .nrec,body.pilot.lock .ntel,body.pilot.lock .naw{opacity:0}
     <li>قرّب من أي مبنى: الكشاف هيقفل عليه، والمبنى يصحى ويوريك الشغل اللي جوّاه.</li>
     <li>نوّر المدينة كلها… وفي الآخر مفاجأة في السما.</li></ol>
    <div class="ntelg"><span>BAT <b>100%</b></span><span>ALT <b>27M</b></span><span>SIGNAL <b>▮▮▮▮</b></span><span>TARGETS <b>09</b></span></div>
-   <div class="nkeys"><span class="dk"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> حركة · <kbd>E</kbd><kbd>Q</kbd> طلوع ونزول · اسحب بالماوس تلفّ</span><span class="mb">اسحب بصباعك على الشاشة: الدرون يمشي في نفس الاتجاه · بصباعين: طلوع ونزول ولفّ · دوسة على أي مبنى تطير له</span></div>
+   <div class="nkeys"><span class="dk"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> حركة · <kbd>E</kbd><kbd>Q</kbd> طلوع ونزول · اسحب بالماوس تلفّ</span><span class="mb">الجويستيك للحركة · اسحب بصباعك تلفّ · ▲▼ للارتفاع · دوسة على أي مبنى تطير له</span></div>
    <button type="button" class="nday2" id="nday2">☀ / ☾ اختار نهار أو ليل</button>
    <div class="row"><button type="button" id="npl"><i></i>سوق بنفسك</button><button type="button" class="ghost" id="ngo">▶ جولة سريعة</button></div>
    <a href="../">أو شوف الشغل في صفحة واحدة</a></div></div>
@@ -458,6 +475,7 @@ body.pilot.lock .nrec,body.pilot.lock .ntel,body.pilot.lock .naw{opacity:0}
  <button type="button" class="nday hit" id="nday">☀ نهار</button>
  <div class="ntel" id="ntel" aria-hidden="true"></div>
  <div class="njoy hit" id="njoy" aria-label="تحريك الدرون"><i></i></div>
+ <svg class="nlz" id="nlz" aria-hidden="true"><defs><linearGradient id="lzg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a66"/><stop offset="1" stop-color="#ff1f33"/></linearGradient></defs><line id="lzl2" x1="0" y1="0" x2="0" y2="0"/><line id="lzl" x1="0" y1="0" x2="0" y2="0"/><circle id="lzd" r="5" cx="0" cy="0"/><circle id="lzs" r="4" cx="0" cy="0"/></svg>
  <div class="nfs" id="nfs" aria-hidden="true"><i></i></div>
  <div class="nhint" id="nhint" aria-hidden="true"><b>☝</b> اسحب بصباعك على الشاشة عشان تحرّك الدرون · بصباعين تطلّعه وتنزّله وتلفّ</div>
  <div class="nalt hit"><button type="button" id="nup" aria-label="طلوع">▲</button><button type="button" id="ndn" aria-label="نزول">▼</button></div>
@@ -1122,7 +1140,7 @@ addEventListener('keydown',e=>{if(!NGT.on||state==='fin')return;if(!MV.includes(
 addEventListener('keyup',e=>{keys[e.code]=0;});addEventListener('blur',()=>{keys={};});
 let look=null;const TP=new Map();let two=null;const fs=$('#nfs'),fsk=fs&&fs.querySelector('i');
 renderer.domElement.addEventListener('pointerdown',e=>{
- if(e.pointerType==='touch'&&NGT.on&&state!=='fin'&&state!=='enter'){TP.set(e.pointerId,{x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,t:performance.now()});
+ if(false){TP.set(e.pointerId,{x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,t:performance.now()});
   if(TP.size===2){const [a,b]=[...TP.values()];two={y:(a.y+b.y)/2,x:(a.x+b.x)/2,yaw:cyaw};jx=jy=0;fs&&fs.classList.remove('on');}return;}
  if(state==='pilot')look={x:e.clientX,y:e.clientY,yaw:cyaw,p:cpitch,id:e.pointerId};});
 addEventListener('pointermove',e=>{const P=TP.get(e.pointerId);if(!P)return;P.x=e.clientX;P.y=e.clientY;
@@ -1131,7 +1149,7 @@ addEventListener('pointermove',e=>{const P=TP.get(e.pointerId);if(!P)return;P.x=
  else if(TP.size===2&&two){const [a,b]=[...TP.values()];const my=(a.y+b.y)/2,mx=(a.x+b.x)/2;if(state!=='pilot')pilotStart();jv=Math.max(-1,Math.min(1,(two.y-my)/60));cyaw=two.yaw-(mx-two.x)*.008;}});
 const tEnd=e=>{if(!TP.has(e.pointerId))return;TP.delete(e.pointerId);if(TP.size<2){two=null;jv=0;}if(TP.size===0){jx=jy=0;fs&&fs.classList.remove('on');}};
 addEventListener('pointerup',tEnd);addEventListener('pointercancel',tEnd);
-addEventListener('pointermove',e=>{if(look&&e.pointerId===look.id&&state==='pilot'&&e.pointerType!=='touch'){cyaw=look.yaw-(e.clientX-look.x)*(MOBILE?.009:.006);cpitch=Math.min(1.15,Math.max(.06,look.p+(e.clientY-look.y)*(MOBILE?.006:.004)));}});
+addEventListener('pointermove',e=>{if(look&&e.pointerId===look.id&&state==='pilot'){cyaw=look.yaw-(e.clientX-look.x)*(MOBILE?.009:.006);cpitch=Math.min(1.15,Math.max(.06,look.p+(e.clientY-look.y)*(MOBILE?.006:.004)));}});
 addEventListener('pointerup',e=>{if(look&&e.pointerId===look.id)look=null;});
 {const J=$('#njoy'),K=J&&J.querySelector('i');let jid=null;
  const mv=e=>{const r=J.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=(e.clientX-cx)/(r.width/2),dy=(e.clientY-cy)/(r.height/2);const l=Math.hypot(dx,dy);if(l>1){dx/=l;dy/=l;}jx=dx;jy=dy;K.style.transform=`translate(${dx*34}px,${dy*34}px)`;};
@@ -1253,6 +1271,11 @@ NGT.tick=(dt,t)=>{
  LIFE.planes&&LIFE.planes.forEach(P=>{const a=t*P.s+P.ph;P.g.position.set(Math.cos(a)*170,P.y,Math.sin(a*.7)*120);P.r.visible=(t+P.ph)%1.3<.15;P.w.visible=(t+P.ph+.5)%1.1<.08;});
  // finale points
  if(pts){pts.material.uniforms.p.value=Math.min(1.6,(now-ptsT)/2600);pts.material.uniforms.t.value=t;}
+ // laser: drone points at the project card
+ {const on=ncard.classList.contains('on')&&!document.body.classList.contains('dron')&&(state==='arr'||(state==='pilot'&&lockB));const L=$('#nlz');L.classList.toggle('on',on);
+  if(on){tmp.copy(drone.position);tmp.y-=.2;tmp.project(cam);const dx=(tmp.x+1)/2*innerWidth,dy=(1-tmp.y)/2*innerHeight;const r=ncard.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.bottom+2;
+   const a=$('#lzl'),b=$('#lzl2');[a,b].forEach(l=>{l.setAttribute('x1',dx);l.setAttribute('y1',dy);l.setAttribute('x2',cx);l.setAttribute('y2',cy);});
+   $('#lzd').setAttribute('cx',cx);$('#lzd').setAttribute('cy',cy);$('#lzs').setAttribute('cx',dx);$('#lzs').setAttribute('cy',dy);}}
  // HUD
  if(NGT.on){const f=Math.floor((now-t0)/1000*24),F=f%24,S=Math.floor(f/24)%60,Mi=Math.floor(f/1440)%60,H=Math.floor(f/86400);ntc.textContent=[H,Mi,S,F].map(x=>String(x).padStart(2,'0')).join(':');}
  const fb=state==='arr'?B[TOUR[cur]]:(state==='pilot'?lockB:null);
