@@ -7,7 +7,7 @@
 <meta name="description" content="مدينة أفلام: كل مبنى فيلم إعلاني عربي أو منتج معمول بالذكاء الاصطناعي. معتز سيد، مخرج إبداعي.">
 <meta name="theme-color" content="#06070D">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Cinzel:wght@500;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#06070D;--paper:#F1ECE3;--cream:#F4EEE3;--gold:#D8B46A;--gold2:#F3D99B;--goldD:#8A6A2E;--mute:rgba(241,236,227,.64);--glass:rgba(14,16,30,.72);--line:rgba(241,236,227,.14);--vio:#B4A0F5;--live:#7BD8A6}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font:400 15px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -463,7 +463,7 @@ body.ngt .nmap{opacity:1}
  <div class="ncard hit" id="ncard"><small id="nsc"></small><h3 id="nt"></h3><p id="nk"></p>
   <div class="row"><button type="button" id="nprev" aria-label="اللقطة اللي فاتت">◂</button><button type="button" class="g" id="nin">ادخل</button><button type="button" class="cut" id="ncut">CUT TO ▸</button></div></div>
  <div class="nstart hit" id="nstart">
-  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v13</span></div>
+  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v14</span></div>
    <small>MISSION BRIEF · ليلة تصوير</small><h1>إنت دلوقتي ماسك<br>درون التصوير.</h1>
    <ol><li>قدّامك كومباوند معتز الإبداعي، مقسوم <b>٤ أحياء</b>: الأفلام والإعلانات، المنتجات الرقمية، البراند والسوشيال، وساحة الاستوديو في النص.</li>
     <li>قرّب من أي مبنى: الكشاف هيقفل عليه، والمبنى يصحى ويوريك الشغل اللي جوّاه.</li>
@@ -1050,7 +1050,7 @@ const FACE0=new Set(['about','order']);
   const bb=new THREE.Box3().setFromObject(o);if(!isFinite(bb.min.x))return;const sz=bb.getSize(new THREE.Vector3());if(sz.x>10||sz.z>10)return;
   const c=bb.getCenter(new THREE.Vector3());if(boxes.some(x=>x.containsPoint(c)))scene.remove(o);});}
 /* parcels, district signs, compound wall and the main gate */
-const ZSIGN=[];
+const ZSIGN=[],WALLS_EXTRA=[];
 {const mkTxt=(t,e,col)=>{const c=document.createElement('canvas');c.width=1024;c.height=256;const x=c.getContext('2d');x.clearRect(0,0,1024,256);
   x.fillStyle='rgba(8,9,16,.78)';const r=40;x.beginPath();x.moveTo(r,20);x.arcTo(1004,20,1004,236,r);x.arcTo(1004,236,20,236,r);x.arcTo(20,236,20,20,r);x.arcTo(20,20,1004,20,r);x.fill();
   x.strokeStyle='#'+new THREE.Color(col).getHexString();x.lineWidth=6;x.stroke();
@@ -1062,9 +1062,19 @@ const ZSIGN=[];
    const pl=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshStandardMaterial({color:col.clone().multiplyScalar(.045),roughness:.75,metalness:.15,transparent:true,opacity:.7}));pl.rotation.x=-Math.PI/2;pl.position.set(cx,.035,cz);pl.receiveShadow=true;scene.add(pl);
    const em=new THREE.MeshStandardMaterial({color:z.c,emissive:z.c,emissiveIntensity:1.4});
    [[w,.12,cx,z0],[w,.12,cx,z1],[.12,d,x0,cz],[.12,d,x1,cz]].forEach(([ww,dd,xx,zz])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(ww,.06,dd),em);m.position.set(xx,.07,zz);scene.add(m);});});
-  const r=z.rects[0],sx=(r[0]+r[1])/2,sz=z.id==='film'?-22:(z.id==='studio'?12:(r[2]+r[3])/2);
-  const sp=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:mkTxt(z.t,z.e,z.c),transparent:true,depthWrite:false,toneMapped:false,opacity:.92}));sp.rotation.x=-Math.PI/2;sp.scale.set(30,7.5,1);
-  const hx=z.id==='film'?0:(z.id==='prod'?40:(z.id==='brand'?-40:0)),hz=z.id==='film'?-25:(z.id==='studio'?7:-16);sp.position.set(hx,.09,hz);if(z.id==='studio'){sp.scale.set(18,4.5,1);}sp.renderOrder=5;scene.add(sp);ZSIGN.push(sp);});
+  const G={film:{p:[-14,-21],r:0},prod:{p:[21,-12],r:-Math.PI/2},brand:{p:[-21,12],r:Math.PI/2},studio:{p:[11,11],r:0}}[z.id];
+  const sg=new THREE.Group();sg.position.set(G.p[0],0,G.p[1]);sg.rotation.y=G.r;
+  const postM=std({color:0x15161f,roughness:.4,metalness:.7}),acc=std({color:z.c,emissive:z.c,emissiveIntensity:1.6});
+  [-3.6,3.6].forEach(x=>{const p=new THREE.Mesh(new THREE.BoxGeometry(.28,5.6,.28),postM);p.position.set(x,2.8,0);sg.add(p);const l=new THREE.Mesh(new THREE.BoxGeometry(.06,5.2,.3),acc);l.position.set(x,2.8,0);sg.add(l);});
+  const cv=document.createElement('canvas');cv.width=1024;cv.height=256;const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;
+  const draw=()=>{const x=cv.getContext('2d'),hc='#'+new THREE.Color(z.c).getHexString();x.clearRect(0,0,1024,256);const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#0d0e16');g.addColorStop(1,'#07080d');x.fillStyle=g;x.fillRect(0,0,1024,256);
+   x.strokeStyle=hc;x.lineWidth=4;x.strokeRect(10,10,1004,236);x.globalAlpha=.5;x.strokeRect(22,22,980,212);x.globalAlpha=1;
+   x.fillStyle='#f3eee2';x.font='700 84px "Reem Kufi", Alexandria, sans-serif';x.textAlign='center';x.textBaseline='middle';x.direction='rtl';x.fillText(z.t,512,104);
+   x.fillStyle=hc;x.font='500 34px Cinzel, serif';x.direction='ltr';x.letterSpacing='10px';x.fillText(z.e,512,190);tx.needsUpdate=true;};
+  draw();document.fonts&&Promise.all([document.fonts.load('700 84px "Reem Kufi"'),document.fonts.load('500 34px Cinzel')]).then(draw).catch(()=>{});
+  [1,-1].forEach(sd=>{const pl=new THREE.Mesh(new THREE.PlaneGeometry(7,1.75),new THREE.MeshBasicMaterial({map:tx,toneMapped:false}));pl.position.set(0,5.1,sd*.16);if(sd<0)pl.rotation.y=Math.PI;sg.add(pl);});
+  const bar=new THREE.Mesh(new THREE.BoxGeometry(7.6,.12,.3),acc);bar.position.set(0,6.05,0);sg.add(bar);
+  scene.add(sg);ZSIGN.push(sg);WALLS_EXTRA.push(new THREE.Box3().setFromObject(sg).expandByScalar(.6));});
  /* compound wall with a lit top, opening for the gate in the south */
  const wallM=std({color:0x1b1d29,roughness:.8,metalness:.1}),topM=std({color:GOLD,emissive:GOLD,emissiveIntensity:1.2}),E=61;
  const seg=(x0,z0,x1,z1)=>{const L=Math.hypot(x1-x0,z1-z0),m=new THREE.Mesh(new THREE.BoxGeometry(L,1.6,.7),wallM);m.position.set((x0+x1)/2,.8,(z0+z1)/2);m.rotation.y=-Math.atan2(z1-z0,x1-x0);scene.add(m);
@@ -1073,15 +1083,18 @@ const ZSIGN=[];
  /* main gate */
  const pil=std({color:0x15161f,roughness:.35,metalness:.7});[-11,11].forEach(x=>{const p=new THREE.Mesh(new THREE.BoxGeometry(2.2,14,2.2),pil);p.position.set(x,7,E);scene.add(p);const l=new THREE.Mesh(new THREE.BoxGeometry(.12,13,2.3),topM);l.position.set(x+(x<0?1.15:-1.15),7,E);scene.add(l);});
  const beam=new THREE.Mesh(new THREE.BoxGeometry(24.4,2.6,2.4),pil);beam.position.set(0,14.2,E);scene.add(beam);
- const gc=document.createElement('canvas');gc.width=1024;gc.height=112;{const x=gc.getContext('2d');x.fillStyle='#0c0d14';x.fillRect(0,0,1024,112);x.fillStyle='#F3D99B';x.font='800 64px Alexandria, sans-serif';x.textAlign='center';x.textBaseline='middle';x.direction='rtl';x.fillText('مدينة معتز الإبداعية',512,60);}
- const gt=new THREE.CanvasTexture(gc);gt.colorSpace=THREE.SRGBColorSpace;[1,-1].forEach(sd=>{const pl=new THREE.Mesh(new THREE.PlaneGeometry(23,2.5),new THREE.MeshBasicMaterial({map:gt,toneMapped:false}));pl.position.set(0,14.2,E+sd*1.22);if(sd<0)pl.rotation.y=Math.PI;scene.add(pl);});
+ const gc=document.createElement('canvas');gc.width=1024;gc.height=112;const gt=new THREE.CanvasTexture(gc);gt.colorSpace=THREE.SRGBColorSpace;
+ const gdraw=()=>{const x=gc.getContext('2d');x.fillStyle='#0c0d14';x.fillRect(0,0,1024,112);x.strokeStyle='rgba(216,180,106,.6)';x.lineWidth=2;x.strokeRect(14,12,996,88);
+  x.fillStyle='#F3D99B';x.font='700 34px "Reem Kufi", Alexandria, sans-serif';x.textAlign='center';x.textBaseline='middle';x.direction='rtl';x.fillText('مدينة معتز الإبداعية',512,38);
+  x.fillStyle='rgba(243,217,155,.7)';x.font='500 17px Cinzel, serif';x.direction='ltr';x.letterSpacing='12px';x.fillText('MOATAZ CREATIVE CITY',512,82);gt.needsUpdate=true;};
+ gdraw();document.fonts&&Promise.all([document.fonts.load('700 40px "Reem Kufi"'),document.fonts.load('500 20px Cinzel')]).then(gdraw).catch(()=>{});[1,-1].forEach(sd=>{const pl=new THREE.Mesh(new THREE.PlaneGeometry(23,2.5),new THREE.MeshBasicMaterial({map:gt,toneMapped:false}));pl.position.set(0,14.2,E+sd*1.22);if(sd<0)pl.rotation.y=Math.PI;scene.add(pl);});
 }
 const zoneAt=(x,z)=>ZONES.find(Z=>Z.rects.some(([x0,x1,z0,z1])=>x>=x0-4&&x<=x1+4&&z>=z0-4&&z<=z1+4));
 const WALLS=[];/* boxes the drone can't fly through */
 const NCAM0={efham:[.45,1],rasmeti:[-.8,.6],nano:[-.45,1],coffee:[.55,1],skawr:[.55,1],aqar:[1,.45],badelha:[.6,1],dukhoon:[.35,1],about:[.35,-1]};
 const CORR=B.filter(b=>NCAM0[b.id]&&b.bb).map(b=>{const c=b.bb.getCenter(new THREE.Vector3()),d=new THREE.Vector3(NCAM0[b.id][0],0,NCAM0[b.id][1]).normalize();return [c,d,Math.max(b.bb.max.y-b.bb.min.y,(b.bb.max.x-b.bb.min.x)*.9)*1.5+19];});
 const inCorr=(x,z)=>CORR.some(([c,d,L])=>{const px=x-c.x,pz=z-c.z,t=px*d.x+pz*d.z;if(t<-3||t>L+10)return false;const ex=px-d.x*t,ez=pz-d.z*t;return Math.hypot(ex,ez)<7+t*.42;});
-B.forEach(b=>{if(b.bb)WALLS.push(b.bb.clone().expandByScalar(1.1));});
+B.forEach(b=>{if(b.bb)WALLS.push(b.bb.clone().expandByScalar(1.1));});WALLS_EXTRA.forEach(w=>WALLS.push(w));
 /* window texture shared by the filler city and the far skyline */
 const wc=document.createElement('canvas');wc.width=64;wc.height=128;{const x=wc.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,64,128);for(let r=0;r<16;r++)for(let c=0;c<8;c++){if(Math.random()<.13){const w=Math.random();x.fillStyle=w<.75?`rgba(150,175,215,${.25+Math.random()*.3})`:`rgba(230,205,160,${.25+Math.random()*.25})`;x.fillRect(c*8+2,r*8+2,4,5);}}}
 const wt=new THREE.CanvasTexture(wc);wt.colorSpace=THREE.SRGBColorSpace;wt.wrapS=wt.wrapT=THREE.RepeatWrapping;wt.repeat.set(2,3);
@@ -1430,7 +1443,7 @@ window.__go=go;window.__back=back;window.__trailer=startTrailer;
 <script>
 /* Sound: ambient music + UI sound design (Web Audio). Starts on the first tap/click; toggle remembered. */
 (()=>{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-let humO=null,humO2=null,humF=null,humG=null;let ctx=null,master,musicG,sfxG,airG,airF,music=null,musicReady=false,on=true,duck=false,lastTick=0;
+let humO=null,humO2=null,humF=null,humG=null,washF=null,washG=null;let ctx=null,master,musicG,sfxG,airG,airF,music=null,musicReady=false,on=true,duck=false,lastTick=0;
 try{if(localStorage.getItem('city-sound')==='off')on=false;}catch(e){}
 const btn=document.getElementById('sndBtn');
 const MUSIC='../city/p/audio/ambient.mp3?v=1',MVOL=.22;
@@ -1457,8 +1470,8 @@ const SND={
  enter(){whoosh(1.2,300,5200,.18);tone(55,1.4,.2,'sine',.1,35);tone(1568,.9,.03,'sine',1.05);},
  wake(){tone(523,1.2,.05,'sine',0);tone(784,1.4,.04,'sine',.12);tone(1046,1.6,.03,'sine',.24);tone(70,.9,.14,'sine',0,48);},
  show(){[0,.18,.36,.54,.72,1.1].forEach((d,i)=>tone([392,494,587,740,880,1175][i],2.2,.035,'sine',d));whoosh(2.4,200,4000,.08,0);},
- hum(level,sp=0){if(!ok())return;if(!humO){humO=ctx.createOscillator();humO2=ctx.createOscillator();humF=ctx.createBiquadFilter();humG=ctx.createGain();humO.type='sawtooth';humO2.type='sawtooth';humO.frequency.value=118;humO2.frequency.value=121;humF.type='lowpass';humF.frequency.value=520;humG.gain.value=0;humO.connect(humF);humO2.connect(humF);humF.connect(humG).connect(sfxG);humO.start();humO2.start();}
-  const t=ctx.currentTime;humG.gain.setTargetAtTime(.012*level*(1+sp*1.6),t,.2);humO.frequency.setTargetAtTime(110+sp*70,t,.25);humO2.frequency.setTargetAtTime(113+sp*74,t,.25);humF.frequency.setTargetAtTime(420+sp*900,t,.25);}
+ hum(level,sp=0){if(!ok())return;if(!humO){humO=ctx.createOscillator();humO2=ctx.createOscillator();humF=ctx.createBiquadFilter();humG=ctx.createGain();humO.type='triangle';humO2.type='sine';humO.frequency.value=142;humO2.frequency.value=213;humF.type='lowpass';humF.frequency.value=420;humF.Q.value=.4;humG.gain.value=0;humO.connect(humF);humO2.connect(humF);humF.connect(humG).connect(sfxG);humO.start();humO2.start();const v=ctx.createOscillator(),vg=ctx.createGain();v.frequency.value=5.5;vg.gain.value=1.6;v.connect(vg);vg.connect(humO.frequency);v.start();const ws=ctx.createBufferSource();ws.buffer=noiseBuf(2);ws.loop=true;washF=ctx.createBiquadFilter();washF.type='bandpass';washF.frequency.value=900;washF.Q.value=.5;washG=ctx.createGain();washG.gain.value=0;ws.connect(washF).connect(washG).connect(sfxG);ws.start();}
+  const t=ctx.currentTime;humG.gain.setTargetAtTime(.0045*level*(1+sp*.9),t,.35);humO.frequency.setTargetAtTime(138+sp*34,t,.4);humO2.frequency.setTargetAtTime(207+sp*50,t,.4);humF.frequency.setTargetAtTime(380+sp*420,t,.4);washG.gain.setTargetAtTime(.006*level*(.4+sp),t,.4);washF.frequency.setTargetAtTime(700+sp*900,t,.4);}
 };
 window.SND=SND;
 // first gesture starts audio
