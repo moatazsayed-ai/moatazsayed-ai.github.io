@@ -464,7 +464,7 @@ body.ngt .nmap{opacity:1}
  <div class="ncard hit" id="ncard"><small id="nsc"></small><h3 id="nt"></h3><p id="nk"></p>
   <div class="row"><button type="button" id="nprev" aria-label="اللقطة اللي فاتت">◂</button><button type="button" class="g" id="nin">ادخل</button><button type="button" class="cut" id="ncut">CUT TO ▸</button></div></div>
  <div class="nstart hit" id="nstart">
-  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v15</span></div>
+  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v16</span></div>
    <small>MISSION BRIEF · ليلة تصوير</small><h1>إنت دلوقتي ماسك<br>درون التصوير.</h1>
    <ol><li>قدّامك كومباوند معتز الإبداعي، مقسوم <b>٤ أحياء</b>: الأفلام والإعلانات، المنتجات الرقمية، البراند والسوشيال، وساحة الاستوديو في النص.</li>
     <li>قرّب من أي مبنى: الكشاف هيقفل عليه، والمبنى يصحى ويوريك الشغل اللي جوّاه.</li>
@@ -1219,7 +1219,7 @@ function fit(b,asp){let w=Math.min(b.S.x*.62,6.2),h=w/asp;if(h>b.S.y*.7){h=b.S.y
  pframe.children.forEach(m=>{if(m.name==='t'){m.scale.set(w+th*2,th,1);m.position.set(0,h/2+th/2,0);}if(m.name==='b'){m.scale.set(w+th*2,th,1);m.position.set(0,-h/2-th/2,0);}if(m.name==='l'){m.scale.set(th,h,1);m.position.set(-w/2-th/2,0,0);}if(m.name==='r'){m.scale.set(th,h,1);m.position.set(w/2+th/2,0,0);}});}
 /* --- flight state --- */
 const dpos=new THREE.Vector3(0,16,10),dvel=V(),fwd=new THREE.Vector3(0,0,-1);drone.position.copy(dpos);
-let cyaw=Math.PI,cpitch=.5,keys={},jx=0,jy=0,jv=0,lockB=null,lockT=0,prevState='arr',telT=0;let fovT=0,enT=0,enS=null,fl=null,cur=-1,arrT=0,state='idle',P0=V(),T0=V(),proj0=0;
+let shK=0,shP=null,shT=null,cyaw=Math.PI,cpitch=.5,keys={},jx=0,jy=0,jv=0,lockB=null,lockT=0,prevState='arr',telT=0;let fovT=0,enT=0,enS=null,fl=null,cur=-1,arrT=0,state='idle',P0=V(),T0=V(),proj0=0;
 const NCAM=new Proxy({},{get:(o,id)=>{const b=B.find(x=>x.id===id);if(!b)return null;const n=new THREE.Vector3(...b.nrm).applyAxisAngle(new THREE.Vector3(0,1,0),.32);return [n.x,n.z];}});
 function camFor(b){const c=NCAM[b.id]||[0,1],dir=new THREE.Vector3(c[0],0,c[1]).normalize();const sz=Math.max(b.S.y,b.S.x*.9);const d=(sz*1.5+17)*(MOBILE?1.8:1.4);
  T0.copy(b.F).lerp(b.C,.45);P0.copy(T0).addScaledVector(dir,d).add(new THREE.Vector3(0,d*.42+2,0));if(MOBILE)T0.y-=1.5;scene.fog.density=.0035;}
@@ -1356,6 +1356,13 @@ NGT.tick=(dt,t)=>{
   const kf=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-jy,kr=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+jx,ku=(keys.KeyE||keys.Space?1:0)-(keys.KeyQ||keys.KeyC?1:0)+jv;
   const boost=keys.ShiftLeft||keys.ShiftRight?1.8:1,f=new THREE.Vector3(Math.sin(cyaw),0,Math.cos(cyaw)),rr=new THREE.Vector3(-Math.cos(cyaw),0,Math.sin(cyaw));
   const tv=f.clone().multiplyScalar(kf*12*boost).addScaledVector(rr,kr*12*boost).add(new THREE.Vector3(0,ku*7,0));
+  const idleIn=Math.abs(kf)+Math.abs(kr)+Math.abs(ku)<.05&&!look;
+  // showcase: when you stop near a landmark, the drone glides to its screen and the camera frames the facade
+  const showOn=lockB&&idleIn&&now-lockT>450;shK=Math.min(1,Math.max(0,shK+(showOn?dt/1.6:-dt/.5)));
+  if(lockB&&shK>0){if(!shP){shP=V();shT=V();}const b=lockB,c=NCAM[b.id]||[0,1],dir=new THREE.Vector3(c[0],0,c[1]).normalize();const sz=Math.max(b.S.y,b.S.x*.9);const d=(sz*1.5+17)*(MOBILE?1.8:1.4);
+   shT.copy(b.F).lerp(b.C,.45);if(MOBILE)shT.y-=1.5;shP.copy(shT).addScaledVector(dir,d).add(new THREE.Vector3(0,d*.42+2,0));
+   if(showOn){const g=1-Math.pow(.25,dt);drone.position.lerp(b.H,g*.9);dvel.multiplyScalar(1-g);
+    const ty=Math.atan2(-dir.x,-dir.z);let dy=ty-cyaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));cyaw+=dy*g;}}
   dvel.lerp(tv,1-Math.pow(.004,dt));const np=drone.position.clone().addScaledVector(dvel,dt);
   np.y=Math.min(40,Math.max(3.2,np.y));const hr=Math.hypot(np.x,np.z);if(hr>95){np.x*=95/hr;np.z*=95/hr;}
   for(const w of WALLS){if(np.x>w.min.x&&np.x<w.max.x&&np.z>w.min.z&&np.z<w.max.z&&np.y<w.max.y){const dx1=np.x-w.min.x,dx2=w.max.x-np.x,dz1=np.z-w.min.z,dz2=w.max.z-np.z,dy=w.max.y-np.y,m=Math.min(dx1,dx2,dz1,dz2,dy);
@@ -1367,6 +1374,7 @@ NGT.tick=(dt,t)=>{
   if(lockB){aimW.copy(lockB.F);const idx=B.indexOf(lockB);if(!VISITED.has(idx)&&now-lockT>700){VISITED.add(idx);awake();setProj(lockB);arrT=now;if(lockB.id==='nano')ngl.classList.add('on');window.SND&&SND.wake&&SND.wake();}}
   else{aimW.copy(np).addScaledVector(f,12);aimW.y=0;}
   const cd=MOBILE?34:28;rig.wantPos.copy(np).addScaledVector(f,-cd*Math.cos(cpitch)).add(new THREE.Vector3(0,cd*Math.sin(cpitch)+2,0));rig.wantTgt.copy(np).addScaledVector(f,14).add(new THREE.Vector3(0,-3,0));
+  if(shK>0&&shP){const e=shK*shK*(3-2*shK);rig.wantPos.lerp(shP,e);rig.wantTgt.lerp(shT,e);if(lockB)aimW.copy(lockB.F);}
   if(now-telT>120){telT=now;$('#ntel').textContent=`ALT ${Math.round(np.y*3)}M · SPD ${Math.round(speed*7)} KM/H · BAT ${Math.max(12,100-Math.floor((now-t0)/9000))}%`;}}
  else if(state==='idle'){const a=t*.18;drone.position.set(Math.sin(a)*9,14+Math.sin(t*.7)*.6,Math.cos(a)*9+2);fwd.set(Math.cos(a),0,-Math.sin(a));aimW.set(Math.sin(t*.31)*16,0,Math.cos(t*.23)*14);}
  else if(state==='fin'){drone.position.lerp(tmp.set(0,26,8),1-Math.pow(.3,dt));aimW.set(Math.sin(t*.5)*10,0,Math.cos(t*.4)*10);}
