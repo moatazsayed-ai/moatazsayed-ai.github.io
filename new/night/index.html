@@ -455,7 +455,7 @@ body.ngt .ncard::after{background:linear-gradient(90deg,transparent,#ff2a3a,tran
  <div class="ncard hit" id="ncard"><small id="nsc"></small><h3 id="nt"></h3><p id="nk"></p>
   <div class="row"><button type="button" id="nprev" aria-label="اللقطة اللي فاتت">◂</button><button type="button" class="g" id="nin">ادخل</button><button type="button" class="cut" id="ncut">CUT TO ▸</button></div></div>
  <div class="nstart hit" id="nstart">
-  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v10</span></div>
+  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v11</span></div>
    <small>MISSION BRIEF · ليلة تصوير</small><h1>إنت دلوقتي ماسك<br>درون التصوير.</h1>
    <ol><li>قدّامك مدينة معتز الإبداعية: <b>٩ مباني</b>، وكل مبنى فيها مشروع حقيقي: أفلام وإعلانات، منتجات رقمية، وهوية براند.</li>
     <li>قرّب من أي مبنى: الكشاف هيقفل عليه، والمبنى يصحى ويوريك الشغل اللي جوّاه.</li>
@@ -1117,7 +1117,7 @@ const coneM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending
 const coneG=new THREE.CylinderGeometry(.08,1,1,32,1,true);coneG.translate(0,-.5,0);
 const cone=new THREE.Mesh(coneG,coneM);scene.add(cone);
 const pool=new THREE.Mesh(new THREE.CircleGeometry(1,40),new THREE.MeshBasicMaterial({color:0xDDF2FF,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));pool.rotation.x=-Math.PI/2;scene.add(pool);
-const aim=new THREE.Vector3(0,0,6),aimW=new THREE.Vector3(0,0,6);
+const aim=new THREE.Vector3(0,0,6),aimW=new THREE.Vector3(0,0,6);const BEAM_C=new THREE.Color(0xDDF2FF),BEAM_W=new THREE.Color(0xFFC46B),BEAM_N=new THREE.Color(0xB48CFF);
 /* --- projection on the facade --- */
 const pv=document.createElement('video');pv.muted=true;pv.loop=true;pv.playsInline=true;pv.setAttribute('playsinline','');pv.setAttribute('muted','');pv.crossOrigin='anonymous';
 const vt=new THREE.VideoTexture(pv);vt.colorSpace=THREE.SRGBColorSpace;
@@ -1304,7 +1304,7 @@ NGT.tick=(dt,t)=>{
  aim.lerp(aimW,1-Math.pow(state==='fly'?.02:.08,dt));
  const src=drone.position.clone().add(new THREE.Vector3(0,-.45,0));const dir=aim.clone().sub(src),len=dir.length();dir.normalize();
  let k=state==='idle'?.75:1;if((state==='arr'&&B[TOUR[cur]].id==='nano')||(state==='pilot'&&lockB&&lockB.id==='nano'))k*=.55+.45*Math.random()*Math.random()*2;
- const warm=false;coneM.uniforms.c.value.lerp(warm?new THREE.Color(0xFFE6B0):new THREE.Color(0xDDF2FF),1-Math.pow(.1,dt));
+ const warm=state==='arr'||state==='enter'||(state==='pilot'&&lockB);const bc=warm?(lockB&&lockB.id==='nano'&&state==='pilot'||(state==='arr'&&B[TOUR[cur]].id==='nano')?BEAM_N:BEAM_W):BEAM_C;coneM.uniforms.c.value.lerp(bc,1-Math.pow(.08,dt));sl.color.lerp(bc,1-Math.pow(.08,dt));pool.material.color.lerp(bc,1-Math.pow(.08,dt));
  coneM.uniforms.k.value=k*(DAY?.35:1)*(state==='arr'||(state==='pilot'&&lockB)?(MOBILE?.32:.5):1);q.setFromUnitVectors(dn,dir);cone.quaternion.copy(q);cone.position.copy(src);const r=len*Math.tan(sl.angle)*.85;cone.scale.set(r,len,r);
  sl.position.copy(src);sl.target.position.copy(aim);sl.intensity=(MOBILE?4.6:5.2)*k*(state==='fin'?.5:1)*(state==='arr'?.6:1)*(DAY?.35:1);
  const hit=aim.clone();hit.y=.06;pool.position.copy(hit);pool.scale.setScalar(Math.max(1.2,r*.9));pool.material.opacity=(aim.y<1.5?.16:.04)*k*(state==='arr'?.6:1)*(DAY?.3:1);
