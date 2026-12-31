@@ -258,10 +258,10 @@ if(window.GC){const s=document.createElement('script');s.async=true;s.dataset.go
 <body>
 <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="bar" aria-hidden="true"></div>
-<nav class="menu" id="menu" aria-label="Menu"><a href="#work">Work</a><a href="#images">Images</a><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="../night/">Moataz City</a></nav>
+<nav class="menu" id="menu" aria-label="Menu"><a href="#work">Work</a><a href="#images">Images</a><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="night/">Moataz City</a></nav>
 <div class="hud">
   <div class="tl"><a class="brand" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="62" cy="40" r="25" fill="none" stroke="#F1ECE3" stroke-width="10"/><circle cx="62" cy="40" r="9" fill="#D8B46A"/><path d="M37 40 C37 66 28 82 10 88" fill="none" stroke="#F1ECE3" stroke-width="10" stroke-linecap="round"/></svg>Moataz Sayed</a></div>
-  <div class="tr"><nav><a href="#work">Work</a><a href="#images">Images</a><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="../night/">Moataz City</a></nav><a class="lang" href="../" hreflang="ar" lang="ar" aria-label="النسخة العربية">عربي</a><a href="#order" aria-label="Start a project">Start<span class="lg">&nbsp;a project</span></a><button class="mbtn" id="mbtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 1h18M0 6h18M0 11h18" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+  <div class="tr"><nav><a href="#work">Work</a><a href="#images">Images</a><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="night/">Moataz City</a></nav><a class="lang" href="../" hreflang="ar" lang="ar" aria-label="النسخة العربية">عربي</a><a href="#order" aria-label="Start a project">Start<span class="lg">&nbsp;a project</span></a><button class="mbtn" id="mbtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 1h18M0 6h18M0 11h18" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
   <div class="bl"><span class="rec" aria-hidden="true"></span><span class="tc" id="tc">00:00:00:00</span></div>
   <div class="br chap" id="chap">Scene 01 · Opening</div>
 </div>
@@ -379,7 +379,7 @@ if(window.GC){const s=document.createElement('script');s.async=true;s.dataset.go
     <button class="btn ghost ord2" type="button" data-pick="Campaign and product images">Request campaign images</button>
     <div class="cityband reveal" id="city">
       <img src="../../img/city-crop.jpg" alt="A 3D city at night where every building is a project" loading="lazy">
-      <div><h2>Fly through the work.</h2><p>Every project is a building in a 3D city. Fly your drone close and it opens the work inside. The city’s text is in Arabic.</p><a class="btn" href="../night/">Enter Moataz City →</a></div>
+      <div><h2>Fly through the work.</h2><p>Every project is a building in a 3D city. Fly your drone close and it opens the work inside.</p><a class="btn" href="night/">Enter Moataz City →</a></div>
     </div>
   </div>
 </section>
@@ -518,7 +518,7 @@ const WORK=[
   s:'Colouring and learning books where the child is the hero. Product idea, design and website build, in Arabic and English.'},
  {t:'Bait Dukhoon',c:'Brand identity · Saudi incense',f:'id',pic:'../city/p/dukhoon-identity.jpg',d:'BRAND',
   s:'A complete brand for a fictional client: name, positioning, logo, colours and style guide, then the posts and ads.'},
- {t:'Moataz City',two:1,c:'Interactive 3D website',f:'web',own:1,pic:'../../img/city-crop.jpg',d:'3D WEB',url:'../night/',ul:'Enter the city →',
+ {t:'Moataz City',two:1,c:'Interactive 3D website',f:'web',own:1,pic:'../../img/city-crop.jpg',d:'3D WEB',url:'night/',ul:'Enter the city →',
   s:'A portfolio where you fly a drone between buildings, and every building is a project.'}
 ];
 $('#workGrid').innerHTML=WORK.map((w,i)=>`<button class="w${w.wide?' wide':''}${w.two?' two':''}" type="button" data-i="${i}" data-f="${w.f}">
