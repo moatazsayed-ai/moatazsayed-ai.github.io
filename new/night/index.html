@@ -455,7 +455,7 @@ body.ngt .ncard::after{background:linear-gradient(90deg,transparent,#ff2a3a,tran
  <div class="ncard hit" id="ncard"><small id="nsc"></small><h3 id="nt"></h3><p id="nk"></p>
   <div class="row"><button type="button" id="nprev" aria-label="اللقطة اللي فاتت">◂</button><button type="button" class="g" id="nin">ادخل</button><button type="button" class="cut" id="ncut">CUT TO ▸</button></div></div>
  <div class="nstart hit" id="nstart">
-  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v9</span></div>
+  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v10</span></div>
    <small>MISSION BRIEF · ليلة تصوير</small><h1>إنت دلوقتي ماسك<br>درون التصوير.</h1>
    <ol><li>قدّامك مدينة معتز الإبداعية: <b>٩ مباني</b>، وكل مبنى فيها مشروع حقيقي: أفلام وإعلانات، منتجات رقمية، وهوية براند.</li>
     <li>قرّب من أي مبنى: الكشاف هيقفل عليه، والمبنى يصحى ويوريك الشغل اللي جوّاه.</li>
@@ -1146,10 +1146,10 @@ function fit(b,asp){let w=Math.min(b.S.x*.62,6.2),h=w/asp;if(h>b.S.y*.7){h=b.S.y
  pframe.children.forEach(m=>{if(m.name==='t'){m.scale.set(w+th*2,th,1);m.position.set(0,h/2+th/2,0);}if(m.name==='b'){m.scale.set(w+th*2,th,1);m.position.set(0,-h/2-th/2,0);}if(m.name==='l'){m.scale.set(th,h,1);m.position.set(-w/2-th/2,0,0);}if(m.name==='r'){m.scale.set(th,h,1);m.position.set(w/2+th/2,0,0);}});}
 /* --- flight state --- */
 const dpos=new THREE.Vector3(0,16,10),dvel=V(),fwd=new THREE.Vector3(0,0,-1);drone.position.copy(dpos);
-let cyaw=Math.PI,cpitch=.36,keys={},jx=0,jy=0,jv=0,lockB=null,lockT=0,prevState='arr',telT=0;let fovT=0,enT=0,enS=null,fl=null,cur=-1,arrT=0,state='idle',P0=V(),T0=V(),proj0=0;
+let cyaw=Math.PI,cpitch=.5,keys={},jx=0,jy=0,jv=0,lockB=null,lockT=0,prevState='arr',telT=0;let fovT=0,enT=0,enS=null,fl=null,cur=-1,arrT=0,state='idle',P0=V(),T0=V(),proj0=0;
 const NCAM=NCAM0;
-function camFor(b){const c=NCAM[b.id]||[0,1],dir=new THREE.Vector3(c[0],0,c[1]).normalize();const sz=Math.max(b.S.y,b.S.x*.9);const d=(sz*1.5+17)*(MOBILE?1.35:1);
- T0.copy(b.F).lerp(b.C,.45);P0.copy(T0).addScaledVector(dir,d).add(new THREE.Vector3(0,d*.3+1.5,0));if(MOBILE)T0.y-=1.5;scene.fog.density=.0035;}
+function camFor(b){const c=NCAM[b.id]||[0,1],dir=new THREE.Vector3(c[0],0,c[1]).normalize();const sz=Math.max(b.S.y,b.S.x*.9);const d=(sz*1.5+17)*(MOBILE?1.8:1.4);
+ T0.copy(b.F).lerp(b.C,.45);P0.copy(T0).addScaledVector(dir,d).add(new THREE.Vector3(0,d*.42+2,0));if(MOBILE)T0.y-=1.5;scene.fog.density=.0035;}
 const STY={efham:'crane',rasmeti:'orbit',nano:'push',coffee:'push',skawr:'orbit',aqar:'crane',badelha:'orbit',dukhoon:'push',about:'push'};
 const bez=(a,b,c,t)=>a.clone().multiplyScalar((1-t)*(1-t)).addScaledVector(b,2*(1-t)*t).addScaledVector(c,t*t);
 const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
@@ -1290,11 +1290,11 @@ NGT.tick=(dt,t)=>{
   if(best!==lockB){lockB=best;lockT=now;document.body.classList.toggle('lock',!!best);if(best){const k=TOUR.indexOf(B.indexOf(best));card(best,k);document.body.classList.toggle('ncls',best.id==='nano');}else{ncard.classList.remove('on');document.body.classList.remove('ncls');setProj(null);ngl.classList.remove('on');}}
   if(lockB){aimW.copy(lockB.F);const idx=B.indexOf(lockB);if(!VISITED.has(idx)&&now-lockT>700){VISITED.add(idx);awake();setProj(lockB);arrT=now;if(lockB.id==='nano')ngl.classList.add('on');window.SND&&SND.wake&&SND.wake();}}
   else{aimW.copy(np).addScaledVector(f,12);aimW.y=0;}
-  const cd=MOBILE?19:14;rig.wantPos.copy(np).addScaledVector(f,-cd*Math.cos(cpitch)).add(new THREE.Vector3(0,cd*Math.sin(cpitch)+1.4,0));rig.wantTgt.copy(np).addScaledVector(f,5).add(new THREE.Vector3(0,.4,0));
+  const cd=MOBILE?34:28;rig.wantPos.copy(np).addScaledVector(f,-cd*Math.cos(cpitch)).add(new THREE.Vector3(0,cd*Math.sin(cpitch)+2,0));rig.wantTgt.copy(np).addScaledVector(f,14).add(new THREE.Vector3(0,-3,0));
   if(now-telT>120){telT=now;$('#ntel').textContent=`ALT ${Math.round(np.y*3)}M · SPD ${Math.round(speed*7)} KM/H · BAT ${Math.max(12,100-Math.floor((now-t0)/9000))}%`;}}
  else if(state==='idle'){const a=t*.18;drone.position.set(Math.sin(a)*9,14+Math.sin(t*.7)*.6,Math.cos(a)*9+2);fwd.set(Math.cos(a),0,-Math.sin(a));aimW.set(Math.sin(t*.31)*16,0,Math.cos(t*.23)*14);}
  else if(state==='fin'){drone.position.lerp(tmp.set(0,26,8),1-Math.pow(.3,dt));aimW.set(Math.sin(t*.5)*10,0,Math.cos(t*.4)*10);}
- if(state==='fly'){const hv=new THREE.Vector3(dvel.x,0,dvel.z);const dir=hv.lengthSq()>4?hv.normalize():fwd.clone();const cp=drone.position.clone().addScaledVector(dir,-12).add(new THREE.Vector3(0,4.2,0));camDir.lerp(dir,1-Math.pow(.06,dt)).normalize();rig.wantPos.copy(drone.position).addScaledVector(camDir,-12).add(new THREE.Vector3(0,4.2,0));rig.wantTgt.copy(drone.position).addScaledVector(camDir,8).add(new THREE.Vector3(0,-1.8,0));}
+ if(state==='fly'){const hv=new THREE.Vector3(dvel.x,0,dvel.z);const dir=hv.lengthSq()>4?hv.normalize():fwd.clone();const cp=drone.position.clone().addScaledVector(dir,-12).add(new THREE.Vector3(0,4.2,0));camDir.lerp(dir,1-Math.pow(.06,dt)).normalize();rig.wantPos.copy(drone.position).addScaledVector(camDir,MOBILE?-26:-22).add(new THREE.Vector3(0,MOBILE?14:11,0));rig.wantTgt.copy(drone.position).addScaledVector(camDir,14).add(new THREE.Vector3(0,-4,0));}
  {const u=(performance.now()-fovT)/1000,base=32;let f=base;if(u<1.4)f=base+14*Math.sin(Math.min(1,u/1.4)*Math.PI)*(1-u/1.6);if(state==='enter'){const e=Math.min(1,(performance.now()-enT)/1200);f=base-12*e*e;}if(Math.abs(cam.fov-f)>.01){cam.fov=f;cam.updateProjectionMatrix();}}NGT.cam=NGT.on&&state!=='idle';plates.forEach(p=>p.visible=false);
  // pose
  const yaw=Math.atan2(fwd.x,fwd.z);drone.rotation.y+=((yaw-drone.rotation.y+Math.PI*3)%(Math.PI*2)-Math.PI)*(1-Math.pow(.02,dt));
