@@ -426,8 +426,9 @@ body.ngt .ncard::after{background:linear-gradient(90deg,transparent,#ff2a3a,tran
 body.ngt .nzone{opacity:1}.nzone.pop{animation:zp .7s cubic-bezier(.2,1.4,.3,1)}@keyframes zp{0%{transform:translateY(-8px) scale(.92);opacity:.2}100%{transform:none;opacity:1}}
 .nmap{position:absolute;left:28px;bottom:28px;width:132px;height:132px;border-radius:50%;border:1px solid rgba(216,180,106,.5);box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;transition:opacity .5s;pointer-events:none}
 body.ngt .nmap{opacity:1}
-@media (hover:none),(max-width:760px){.nzone{left:22px;top:auto;bottom:auto;top:96px;font-size:11.5px;padding:5px 10px}body.pilot .ntel{display:none}
- .nmap{left:auto;right:16px;bottom:auto;top:96px;width:84px;height:84px}body.ngt .naw{display:none}}
+@media (hover:none),(max-width:760px){.nzone{left:16px;top:var(--cb,96px);bottom:auto;font-size:11.5px;padding:5px 10px;transition:top .5s cubic-bezier(.2,.8,.2,1),opacity .5s}body.pilot .ntel{display:none}
+ .nmap{left:auto;right:14px;bottom:auto;top:var(--cb,96px);width:80px;height:80px;transition:top .5s cubic-bezier(.2,.8,.2,1),opacity .5s}body.ngt .naw{display:none}
+ body.ngt .ncard h3{font-size:17px!important}body.ngt .ncard .row button.g{white-space:nowrap}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -463,7 +464,7 @@ body.ngt .nmap{opacity:1}
  <div class="ncard hit" id="ncard"><small id="nsc"></small><h3 id="nt"></h3><p id="nk"></p>
   <div class="row"><button type="button" id="nprev" aria-label="اللقطة اللي فاتت">◂</button><button type="button" class="g" id="nin">ادخل</button><button type="button" class="cut" id="ncut">CUT TO ▸</button></div></div>
  <div class="nstart hit" id="nstart">
-  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v14</span></div>
+  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v15</span></div>
    <small>MISSION BRIEF · ليلة تصوير</small><h1>إنت دلوقتي ماسك<br>درون التصوير.</h1>
    <ol><li>قدّامك كومباوند معتز الإبداعي، مقسوم <b>٤ أحياء</b>: الأفلام والإعلانات، المنتجات الرقمية، البراند والسوشيال، وساحة الاستوديو في النص.</li>
     <li>قرّب من أي مبنى: الكشاف هيقفل عليه، والمبنى يصحى ويوريك الشغل اللي جوّاه.</li>
@@ -1402,6 +1403,8 @@ NGT.tick=(dt,t)=>{
   if(on){tmp.copy(drone.position);tmp.y-=.2;tmp.project(cam);const dx=(tmp.x+1)/2*innerWidth,dy=(1-tmp.y)/2*innerHeight;const r=ncard.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.bottom+2;
    const a=$('#lzl'),b=$('#lzl2');[a,b].forEach(l=>{l.setAttribute('x1',dx);l.setAttribute('y1',dy);l.setAttribute('x2',cx);l.setAttribute('y2',cy);});
    $('#lzd').setAttribute('cx',cx);$('#lzd').setAttribute('cy',cy);$('#lzs').setAttribute('cx',dx);$('#lzs').setAttribute('cy',dy);}}
+ // keep the district pill and minimap below the project card
+ {const on=ncard.classList.contains('on')&&getComputedStyle(ncard).opacity>.2;const cb=on?Math.round(ncard.getBoundingClientRect().bottom)+8:88;if(NGT._cb!==cb){NGT._cb=cb;document.documentElement.style.setProperty('--cb',cb+'px');}}
  // district + minimap
  {const z=zoneAt(drone.position.x,drone.position.z),el=$('#nzone');const key=z?z.id:'out';
   if(NGT.on&&el.dataset.k!==key){el.dataset.k=key;el.querySelector('span').textContent=z?z.t:(Math.abs(drone.position.z)>58||Math.abs(drone.position.x)>58?'برّه الكومباوند · ادخل من البوابة':'الشوارع الرئيسية');el.style.setProperty('--zc','#'+new THREE.Color(z?z.c:0x9fdcf0).getHexString());el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');}
