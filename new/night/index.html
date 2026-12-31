@@ -455,7 +455,7 @@ body.ngt .ncard::after{background:linear-gradient(90deg,transparent,#ff2a3a,tran
  <div class="ncard hit" id="ncard"><small id="nsc"></small><h3 id="nt"></h3><p id="nk"></p>
   <div class="row"><button type="button" id="nprev" aria-label="اللقطة اللي فاتت">◂</button><button type="button" class="g" id="nin">ادخل</button><button type="button" class="cut" id="ncut">CUT TO ▸</button></div></div>
  <div class="nstart hit" id="nstart">
-  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v8</span></div>
+  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v9</span></div>
    <small>MISSION BRIEF · ليلة تصوير</small><h1>إنت دلوقتي ماسك<br>درون التصوير.</h1>
    <ol><li>قدّامك مدينة معتز الإبداعية: <b>٩ مباني</b>، وكل مبنى فيها مشروع حقيقي: أفلام وإعلانات، منتجات رقمية، وهوية براند.</li>
     <li>قرّب من أي مبنى: الكشاف هيقفل عليه، والمبنى يصحى ويوريك الشغل اللي جوّاه.</li>
@@ -1153,8 +1153,12 @@ function camFor(b){const c=NCAM[b.id]||[0,1],dir=new THREE.Vector3(c[0],0,c[1]).
 const STY={efham:'crane',rasmeti:'orbit',nano:'push',coffee:'push',skawr:'orbit',aqar:'crane',badelha:'orbit',dukhoon:'push',about:'push'};
 const bez=(a,b,c,t)=>a.clone().multiplyScalar((1-t)*(1-t)).addScaledVector(b,2*(1-t)*t).addScaledVector(c,t*t);
 const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
-function flyTo(b){const from=drone.position.clone(),to=b.H.clone(),d=from.distanceTo(to);const mid=from.clone().lerp(to,.5);mid.y=Math.max(from.y,to.y)+Math.min(10,d*.25)+2;
- fl={from,mid,to,t0:performance.now(),T:Math.min(4.2,Math.max(1.8,d/10))*1000,b};state='fly';}
+/* autopilot flies like a real drone: climbs, banks into turns, brakes, swings round to face the screen, settles */
+function flyTo(b){const p=drone.position.clone(),d=Math.hypot(b.H.x-p.x,b.H.z-p.z);const cruise=Math.max(p.y,b.H.y+3,d>28?27:16);
+ const app=b.H.clone().addScaledVector(b.N,7);app.y=b.H.y+1.6;const hi=app.clone();hi.y=cruise;
+ const wps=[];if(p.y<cruise-1.5)wps.push(new THREE.Vector3(p.x+(hi.x-p.x)*.35,cruise,p.z+(hi.z-p.z)*.35));wps.push(hi,app,b.H.clone());
+ fl={wps,i:0,b,t0:performance.now()};state='fly';camDir.copy(rig.wantTgt).sub(rig.wantPos).setY(0).normalize();}
+const acc=new THREE.Vector3(),pv0=new THREE.Vector3(),camDir=new THREE.Vector3(0,0,-1);
 /* --- UI --- */
 const nsc=$('#nsc'),nt=$('#nt'),nk=$('#nk'),ntk=$('#ntk'),naw=$('#naw'),nawb=$('#nawb'),nawn=$('#nawn'),ntc=$('#ntc'),nfb=$('#nfb'),nfl=$('#nfl'),ngl=$('#ngl');
 function ticker(b){const L=[];if(b.cat)L.push(['TYPE',b.cat]);if(b.st)L.push(['STATUS',STL[b.st]||b.st]);if(b.d)L.push(['المدة',b.d]);if(b.k)L.push(['ايه',b.k]);if(b.role)L.push(['دوري',b.role]);if(b.got)L.push(['اتسلّم',b.got]);if(b.tools)L.push(['أدوات',b.tools.join(' · ')]);
@@ -1257,10 +1261,16 @@ NGT.tick=(dt,t)=>{
  
  // drone flight
  let speed=0;
- if(state==='fly'&&fl){const u=Math.min(1,(now-fl.t0)/fl.T),e=ease(u);const p=bez(fl.from,fl.mid,fl.to,e);tmp.copy(p).sub(drone.position);speed=tmp.length()/Math.max(dt,1e-3);if(tmp.lengthSq()>1e-5)fwd.lerp(tmp.clone().setY(0).normalize(),.2);drone.position.copy(p);
-  aimW.copy(drone.position).addScaledVector(fwd,9);aimW.y=0;
-  if(u>=1){state='arr';arrT=now;const b=fl.b;titleCard(b);VISITED.add(B.indexOf(b));awake();camFor(b);setProj(b);if(b.id==='nano')ngl.classList.add('on');window.SND&&SND.wake&&SND.wake();}}
- else if(state==='arr'){const b=B[TOUR[cur]];const bob=Math.sin(t*1.6)*.18;drone.position.lerp(tmp.copy(b.H).add(new THREE.Vector3(0,bob,0)),1-Math.pow(.1,dt));fwd.lerp(b.N.clone().negate(),1-Math.pow(.05,dt));aimW.copy(b.F);
+ if(state==='fly'&&fl){const last=fl.i===fl.wps.length-1,wp=fl.wps[fl.i];const to=wp.clone().sub(drone.position),dist=to.length();
+  if(!last&&dist<(fl.i===fl.wps.length-2?2.2:4.5)){fl.i++;}
+  const vmax=fl.i>=fl.wps.length-2?7:16,v=last?Math.min(vmax,dist*1.15):vmax;const want=to.normalize().multiplyScalar(v);
+  pv0.copy(dvel);const dv=want.clone().sub(dvel),amax=last?7:10,dl=dv.length();if(dl>amax*dt)dv.multiplyScalar(amax*dt/dl);dvel.add(dv);acc.copy(dvel).sub(pv0).divideScalar(Math.max(dt,1e-3));
+  const np=drone.position.clone().addScaledVector(dvel,dt);for(const w of WALLS){if(np.x>w.min.x&&np.x<w.max.x&&np.z>w.min.z&&np.z<w.max.z&&np.y<w.max.y){np.y=w.max.y+.3;dvel.y=Math.max(dvel.y,1);}}drone.position.copy(np);speed=dvel.length();
+  const hv=new THREE.Vector3(dvel.x,0,dvel.z),near=fl.i>=fl.wps.length-2&&drone.position.distanceTo(fl.b.H)<9;
+  if(near)fwd.lerp(fl.b.N.clone().negate(),1-Math.pow(.15,dt));else if(hv.lengthSq()>1)fwd.lerp(hv.normalize(),1-Math.pow(.12,dt));fwd.y=0;fwd.normalize();
+  if(near)aimW.lerp(fl.b.F,1-Math.pow(.2,dt));else{aimW.copy(drone.position).addScaledVector(fwd,10);aimW.y=0;}
+  if(last&&dist<.28&&speed<.4||(now-fl.t0)>14000){state='arr';arrT=now;const b=fl.b;titleCard(b);VISITED.add(B.indexOf(b));awake();camFor(b);setProj(b);if(b.id==='nano')ngl.classList.add('on');window.SND&&SND.wake&&SND.wake();}}
+ else if(state==='arr'){const b=B[TOUR[cur]];const bob=Math.sin(t*1.6)*.18;dvel.multiplyScalar(Math.pow(.05,dt));acc.multiplyScalar(Math.pow(.05,dt));drone.position.lerp(tmp.copy(b.H).add(new THREE.Vector3(Math.sin(t*.7)*.12,bob,0)),1-Math.pow(.35,dt));fwd.lerp(b.N.clone().negate(),1-Math.pow(.05,dt));aimW.copy(b.F);
   const u=(now-arrT)/1000,st=STY[b.id]||'push';
   if(st==='crane'){rig.wantPos.copy(P0).add(new THREE.Vector3(0,-4+Math.min(u,9)*.55,0));rig.wantTgt.copy(T0);}
   else if(st==='orbit'){const a=Math.min(u,14)*.045-.2;tmp.copy(P0).sub(T0).applyAxisAngle(up,a);rig.wantPos.copy(T0).add(tmp);rig.wantTgt.copy(T0);}
@@ -1284,11 +1294,11 @@ NGT.tick=(dt,t)=>{
   if(now-telT>120){telT=now;$('#ntel').textContent=`ALT ${Math.round(np.y*3)}M · SPD ${Math.round(speed*7)} KM/H · BAT ${Math.max(12,100-Math.floor((now-t0)/9000))}%`;}}
  else if(state==='idle'){const a=t*.18;drone.position.set(Math.sin(a)*9,14+Math.sin(t*.7)*.6,Math.cos(a)*9+2);fwd.set(Math.cos(a),0,-Math.sin(a));aimW.set(Math.sin(t*.31)*16,0,Math.cos(t*.23)*14);}
  else if(state==='fin'){drone.position.lerp(tmp.set(0,26,8),1-Math.pow(.3,dt));aimW.set(Math.sin(t*.5)*10,0,Math.cos(t*.4)*10);}
- if(state==='fly'){const b=fl.b;const cp=drone.position.clone().addScaledVector(fwd,-11).add(new THREE.Vector3(0,4.8,0));rig.wantPos.copy(cp);rig.wantTgt.copy(drone.position).addScaledVector(fwd,10).add(new THREE.Vector3(0,-2.5,0));}
+ if(state==='fly'){const hv=new THREE.Vector3(dvel.x,0,dvel.z);const dir=hv.lengthSq()>4?hv.normalize():fwd.clone();const cp=drone.position.clone().addScaledVector(dir,-12).add(new THREE.Vector3(0,4.2,0));camDir.lerp(dir,1-Math.pow(.06,dt)).normalize();rig.wantPos.copy(drone.position).addScaledVector(camDir,-12).add(new THREE.Vector3(0,4.2,0));rig.wantTgt.copy(drone.position).addScaledVector(camDir,8).add(new THREE.Vector3(0,-1.8,0));}
  {const u=(performance.now()-fovT)/1000,base=32;let f=base;if(u<1.4)f=base+14*Math.sin(Math.min(1,u/1.4)*Math.PI)*(1-u/1.6);if(state==='enter'){const e=Math.min(1,(performance.now()-enT)/1200);f=base-12*e*e;}if(Math.abs(cam.fov-f)>.01){cam.fov=f;cam.updateProjectionMatrix();}}NGT.cam=NGT.on&&state!=='idle';plates.forEach(p=>p.visible=false);
  // pose
  const yaw=Math.atan2(fwd.x,fwd.z);drone.rotation.y+=((yaw-drone.rotation.y+Math.PI*3)%(Math.PI*2)-Math.PI)*(1-Math.pow(.02,dt));
- {const lf=state==='pilot'?dvel.dot(fwd)/15*.32:(state==='fly'?.22:0);const lr=state==='pilot'?dvel.dot(new THREE.Vector3(-fwd.z,0,fwd.x))/13*.3:0;dIn.rotation.x=THREE.MathUtils.lerp(dIn.rotation.x,lf,1-Math.pow(.05,dt));dIn.rotation.z=THREE.MathUtils.lerp(dIn.rotation.z,lr+Math.sin(t*1.3)*.03,1-Math.pow(.05,dt));}
+ {const rgt=new THREE.Vector3(-fwd.z,0,fwd.x);const lf=state==='pilot'?dvel.dot(fwd)/15*.32:(state==='fly'?THREE.MathUtils.clamp(dvel.dot(fwd)/16*.22+acc.dot(fwd)*.035,-.35,.4):0);const lr=state==='pilot'?dvel.dot(rgt)/13*.3:(state==='fly'?THREE.MathUtils.clamp(acc.dot(rgt)*.05+dvel.dot(rgt)*.02,-.45,.45):0);dIn.rotation.x=THREE.MathUtils.lerp(dIn.rotation.x,lf,1-Math.pow(.05,dt));dIn.rotation.z=THREE.MathUtils.lerp(dIn.rotation.z,lr+Math.sin(t*1.3)*.03,1-Math.pow(.05,dt));}
  rotors.forEach((r,i)=>r.rotation.y+=dt*(38+i*3));strobe.visible=(t%1.1)<.08;navR.visible=navG.visible=(t%.9)<.6;
  // beam
  aim.lerp(aimW,1-Math.pow(state==='fly'?.02:.08,dt));
