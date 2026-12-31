@@ -279,7 +279,7 @@ body.pilot .ncard{bottom:auto;top:150px;left:auto;right:20px;transform:none;widt
 body.pilot .ncard.on{transform:none}body.pilot .ncard #nprev{display:none}
 body.pilot .ntk{display:none}
 @media (hover:none),(max-width:760px){
- .nkeys .dk{display:none}.nkeys .mb{display:inline}
+ .nkeys{display:none}
  body.pilot .njoy{display:block;position:absolute;left:22px;bottom:26px;width:120px;height:120px;border-radius:50%;border:1px solid rgba(127,227,255,.45);background:radial-gradient(circle,rgba(127,227,255,.08),rgba(6,7,13,.55));touch-action:none}
  body.pilot .njoy i{position:absolute;left:38px;top:38px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--gold2),var(--gold));box-shadow:0 0 18px rgba(216,180,106,.6);transition:transform .12s}
  body.pilot .nalt{display:flex;flex-direction:column;gap:10px;position:absolute;right:22px;bottom:30px}
@@ -512,13 +512,12 @@ body.nside-on .nzone{opacity:0}
  <div class="ncard hit" id="ncard"><small id="nsc"></small><h3 id="nt"></h3><p id="nk"></p>
   <div class="row"><button type="button" id="nprev" aria-label="اللقطة اللي فاتت">◂</button><button type="button" class="g" id="nin">ادخل</button><button type="button" class="cut" id="ncut">CUT TO ▸</button></div></div>
  <div class="nstart hit" id="nstart">
-  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v24</span></div>
+  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span data-v="24">LINK SECURE · CH 07</span></div>
    <small>MISSION BRIEF · ليلة تصوير</small><h1>إنت دلوقتي ماسك<br>درون التصوير.</h1>
    <ol><li>قدّامك كومباوند معتز الإبداعي، مقسوم <b>٤ أحياء</b>: الأفلام والإعلانات، المنتجات الرقمية، البراند والسوشيال، وساحة الاستوديو في النص.</li>
-    <li>قرّب من أي مبنى: الكشاف هيقفل عليه، والمبنى يصحى ويوريك الشغل اللي جوّاه.</li>
-    <li>نوّر المدينة كلها… وفي الآخر مفاجأة في السما.</li></ol>
+    <li>قرّب من أي مبنى: الكشاف هيقفل عليه، والمبنى يصحى ويوريك الشغل اللي جوّاه.</li></ol>
    <div class="ntelg"><span>BAT <b>100%</b></span><span>ALT <b>27M</b></span><span>SIGNAL <b>▮▮▮▮</b></span><span>TARGETS <b>09</b></span></div>
-   <div class="nkeys"><span class="dk"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> حركة · <kbd>E</kbd><kbd>Q</kbd> طلوع ونزول · اسحب بالماوس تلفّ</span><span class="mb">الجويستيك للحركة · اسحب بصباعك تلفّ · ▲▼ للارتفاع · دوسة على أي مبنى تطير له</span></div>
+   <div class="nkeys"><span class="dk"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> حركة · <kbd>E</kbd><kbd>Q</kbd> طلوع ونزول · اسحب بالماوس تلفّ</span></div>
    <button type="button" class="nday2" id="nday2">☀ / ☾ اختار نهار أو ليل</button>
    <div class="row"><button type="button" id="npl"><i></i>سوق بنفسك</button><button type="button" class="ghost" id="ngo">▶ جولة سريعة</button></div>
    <a href="../">أو شوف الشغل في صفحة واحدة</a></div></div>
