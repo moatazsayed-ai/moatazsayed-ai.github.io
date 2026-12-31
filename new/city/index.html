@@ -807,8 +807,9 @@ const SND={
 };
 window.SND=SND;
 // first gesture starts audio
-const start=()=>{if(!ctx)init();if(ctx.state==='suspended')ctx.resume().then(()=>{ui();fadeMusic();});ui();};
-['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,start,{once:true,passive:true}));
+const GEST=['pointerdown','pointerup','touchstart','touchend','click','keydown'];
+const start=()=>{if(!ctx)init();if(ctx.state!=='running'){const r=ctx.resume();r&&r.then&&r.then(()=>{ui();fadeMusic();if(ctx.state==='running')GEST.forEach(ev=>removeEventListener(ev,start,true));}).catch(()=>{});}else GEST.forEach(ev=>removeEventListener(ev,start,true));ui();};
+GEST.forEach(ev=>addEventListener(ev,start,{capture:true,passive:true}));
 if(btn)btn.addEventListener('click',e=>{e.stopPropagation();if(!ctx){init();ctx.resume();if(!on)setOn(true);ui();return;}setOn(!on);});
 // hover ticks on interactive things
 addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest&&e.target.closest('.hs,#strip button,.pill,.chip,.cats button,.drawer button,.drawer a');if(el&&!el.contains(e.relatedTarget))SND.tick();});
