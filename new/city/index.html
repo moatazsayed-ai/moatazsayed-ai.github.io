@@ -18,7 +18,7 @@ button{font:inherit;color:inherit}
 .top{position:absolute;top:16px;inset-inline:20px;display:flex;justify-content:space-between;align-items:center;opacity:0;transition:opacity 1s}
 body.ready .top{opacity:1}
 .brand{display:flex;align-items:center;gap:10px;font:500 15px "Alexandria"}
-.brand svg{width:40px;height:17px}
+.brand svg{width:28px;height:28px;flex:none}
 .rec{display:inline-flex;align-items:center;gap:6px;font:500 10.5px "JetBrains Mono";letter-spacing:.14em;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:4px 9px;background:var(--glass);cursor:pointer;user-select:none}
 .rec i{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:bl 1.6s steps(2,start) infinite}@keyframes bl{to{visibility:hidden}}
 .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-radius:99px;padding:9px 16px;font:500 13px "IBM Plex Sans Arabic";color:var(--paper);text-decoration:none;cursor:pointer;transition:border-color .2s,background .2s;white-space:nowrap}
@@ -236,10 +236,10 @@ body.trailer .tcap{opacity:1}
 .pill.snd.on i:nth-child(2){animation-delay:-.35s}.pill.snd.on i:nth-child(3){animation-delay:-.7s}.pill.snd.on i:nth-child(4){animation-delay:-.2s}
 @keyframes eq{0%,100%{height:4px}50%{height:13px}}
 @media (max-width:760px){.pill.snd span{display:none}.pill.snd{padding-inline:10px}.brand{white-space:nowrap}}
-@media (max-width:420px){.brand{gap:6px}.brand svg{width:34px;height:auto}.hud .tr{gap:6px}}
+@media (max-width:420px){.brand{gap:6px}.brand svg{width:24px;height:24px}.hud .tr{gap:6px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-</head>
+<link rel="icon" type="image/svg+xml" href="/img/logo/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/img/logo/favicon-32.png"><link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png"></head>
 <body>
 <div id="stage"></div>
 <div class="photo" id="photo" aria-label="المدينة"><div class="pw" id="pw"><img class="base" src="p/city-real.jpg?v=logos1" alt="مدينة معتز الإبداعية" width="1280" height="720"><div class="glowv"></div><div class="sl"><i></i><i></i></div><div class="smk"><i></i><i></i><i></i></div></div></div>
@@ -250,7 +250,7 @@ body.trailer .tcap{opacity:1}
 
 <div class="ui">
   <div class="top">
-    <div class="brand hit"><svg viewBox="0 0 58 24" aria-hidden="true"><mask id="mk"><rect width="58" height="24" fill="#fff"/><circle cx="7.6" cy="12" r="7.6" fill="#000"/></mask><rect x="7.6" y="2" width="49" height="20" rx="1.2" fill="#F1ECE3" mask="url(#mk)"/><circle cx="7.6" cy="12" r="5.2" fill="#D8B46A"/></svg>معتز سيد <span class="rec" id="rec" role="button" tabindex="0" aria-label="REC"><i></i>REC</span></div>
+    <div class="brand hit"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="62" cy="40" r="25" fill="none" stroke="#F1ECE3" stroke-width="10"/><circle cx="62" cy="40" r="9" fill="#D8B46A"/><path d="M37 40 C37 66 28 82 10 88" fill="none" stroke="#F1ECE3" stroke-width="10" stroke-linecap="round"/></svg>معتز سيد <span class="rec" id="rec" role="button" tabindex="0" aria-label="REC"><i></i>REC</span></div>
     <div class="hit" style="display:flex;gap:8px"><button class="pill snd" id="sndBtn" type="button" aria-pressed="false" title="الصوت"><i></i><i></i><i></i><i></i><span>صوت</span></button><button class="pill mode" id="modeBtn" type="button">3D</button><a class="pill" href="../" title="كل الشغل في صفحة واحدة، وفيه زرار يرجّعك للمدينة">كل الشغل</a><a class="pill gold" href="../#order">ابدأ مشروعك</a></div>
   </div>
   <div class="title"><span class="eyebrow">AI CREATIVE DIRECTOR · EGYPT &amp; GCC</span><h1>استوديو إبداعي<br><span>بالذكاء الاصطناعي.</span></h1><p>أفلام وإعلانات، ريلز، هوية براند، ومواقع ومنتجات رقمية. كل مبنى في المدينة دي شغل حقيقي، دوس عليه وادخل.</p>
