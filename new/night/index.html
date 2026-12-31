@@ -403,23 +403,23 @@ body.pilot.lock .nrec,body.pilot.lock .ntel,body.pilot.lock .naw{opacity:0}
 }
 
 /* card pops: warm gold glass on the dark city, red laser from the drone */
-body.ngt .ncard{background:linear-gradient(150deg,#FBEBC4,#E9C984 55%,#D8B46A)!important;border:1px solid #fff3d4!important;box-shadow:0 0 0 3px rgba(255,42,58,.35),0 0 40px rgba(255,60,70,.35),0 18px 50px rgba(0,0,0,.55)!important;color:#1a1207}
+body.ngt .ncard{background:linear-gradient(150deg,#FBEBC4,#E9C984 55%,#D8B46A)!important;border:1px solid #fff3d4!important;box-shadow:0 0 0 2px rgba(255,120,110,.22),0 0 24px rgba(255,120,110,.18),0 18px 50px rgba(0,0,0,.55)!important;color:#1a1207}
 body.ngt .ncard.on{animation:cardPulse 1.6s ease-in-out infinite}
-@keyframes cardPulse{0%,100%{box-shadow:0 0 0 3px rgba(255,42,58,.35),0 0 30px rgba(255,60,70,.3),0 18px 50px rgba(0,0,0,.55)}50%{box-shadow:0 0 0 5px rgba(255,42,58,.6),0 0 55px rgba(255,60,70,.55),0 18px 50px rgba(0,0,0,.55)}}
+@keyframes cardPulse{0%,100%{box-shadow:0 0 0 2px rgba(255,120,110,.2),0 0 20px rgba(255,120,110,.15),0 18px 50px rgba(0,0,0,.55)}50%{box-shadow:0 0 0 3px rgba(255,120,110,.32),0 0 32px rgba(255,120,110,.25),0 18px 50px rgba(0,0,0,.55)}}
 body.ngt .ncard small{color:#8a1520!important}
 body.ngt .ncard h3{color:#140d05!important}
 body.ngt .ncard p{color:#3d2e14!important}
 body.ngt .ncard .row button{background:rgba(20,13,5,.08)!important;border:1px solid rgba(20,13,5,.3)!important;color:#140d05!important}
-body.ngt .ncard .row button.g{background:#140d05!important;color:#F3D99B!important;border:0!important;box-shadow:0 0 0 2px rgba(255,42,58,.55)!important}
+body.ngt .ncard .row button.g{background:#140d05!important;color:#F3D99B!important;border:0!important;box-shadow:none!important}
 body.ngt .ncard .row button.cut{color:#140d05!important;border-color:rgba(20,13,5,.35)!important}
 body.ngt .ncard::after{background:linear-gradient(90deg,transparent,#ff2a3a,transparent)!important}
 .nlz{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .35s;overflow:visible}
 .nlz.on{opacity:1}
-.nlz #lzl{stroke:url(#lzg);stroke:#ff2a3a;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:14 9;animation:lzd .6s linear infinite;filter:drop-shadow(0 0 4px #ff2a3a) drop-shadow(0 0 10px rgba(255,42,58,.8))}
-.nlz #lzl2{stroke:rgba(255,80,90,.25);stroke-width:7;stroke-linecap:round;filter:blur(3px)}
-.nlz #lzd{fill:#ff2a3a;filter:drop-shadow(0 0 8px #ff2a3a);animation:lzp 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.nlz #lzs{fill:#fff;filter:drop-shadow(0 0 6px #ff2a3a)}
-@keyframes lzd{to{stroke-dashoffset:-23}}@keyframes lzp{50%{transform:scale(1.7)}}
+.nlz #lzl{stroke:#ff8a8a;stroke-opacity:.72;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:6 10;animation:lzd 1.4s linear infinite;filter:drop-shadow(0 0 3px rgba(255,110,110,.45))}
+.nlz #lzl2{stroke:rgba(255,120,120,.08);stroke-width:4;stroke-linecap:round;filter:blur(2px)}
+.nlz #lzd{fill:#ff9a9a;fill-opacity:.75;filter:drop-shadow(0 0 4px rgba(255,110,110,.5));animation:lzp 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.nlz #lzs{fill:#ffe0e0;fill-opacity:.8;filter:drop-shadow(0 0 3px rgba(255,110,110,.5))}
+@keyframes lzd{to{stroke-dashoffset:-16}}@keyframes lzp{50%{transform:scale(1.3)}}
 
 .nzone{position:absolute;left:34px;top:156px;display:flex;align-items:center;gap:8px;padding:7px 13px 7px 11px;border-radius:99px;background:rgba(6,7,13,.72);border:1px solid var(--zc,#9fdcf0);color:#fff;font:700 13px "IBM Plex Sans Arabic";opacity:0;transition:opacity .5s;backdrop-filter:blur(8px);direction:rtl}
 .nzone i{width:9px;height:9px;border-radius:50%;background:var(--zc,#9fdcf0);box-shadow:0 0 10px var(--zc,#9fdcf0)}
@@ -463,7 +463,7 @@ body.ngt .nmap{opacity:1}
  <div class="ncard hit" id="ncard"><small id="nsc"></small><h3 id="nt"></h3><p id="nk"></p>
   <div class="row"><button type="button" id="nprev" aria-label="اللقطة اللي فاتت">◂</button><button type="button" class="g" id="nin">ادخل</button><button type="button" class="cut" id="ncut">CUT TO ▸</button></div></div>
  <div class="nstart hit" id="nstart">
-  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v12</span></div>
+  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v13</span></div>
    <small>MISSION BRIEF · ليلة تصوير</small><h1>إنت دلوقتي ماسك<br>درون التصوير.</h1>
    <ol><li>قدّامك كومباوند معتز الإبداعي، مقسوم <b>٤ أحياء</b>: الأفلام والإعلانات، المنتجات الرقمية، البراند والسوشيال، وساحة الاستوديو في النص.</li>
     <li>قرّب من أي مبنى: الكشاف هيقفل عليه، والمبنى يصحى ويوريك الشغل اللي جوّاه.</li>
@@ -485,7 +485,7 @@ body.ngt .nmap{opacity:1}
  <div class="nzone" id="nzone" aria-live="polite"><i></i><span></span></div>
  <canvas class="nmap" id="nmap" width="264" height="264" aria-hidden="true"></canvas>
  <div class="njoy hit" id="njoy" aria-label="تحريك الدرون"><i></i></div>
- <svg class="nlz" id="nlz" aria-hidden="true"><defs><linearGradient id="lzg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a66"/><stop offset="1" stop-color="#ff1f33"/></linearGradient></defs><line id="lzl2" x1="0" y1="0" x2="0" y2="0"/><line id="lzl" x1="0" y1="0" x2="0" y2="0"/><circle id="lzd" r="5" cx="0" cy="0"/><circle id="lzs" r="4" cx="0" cy="0"/></svg>
+ <svg class="nlz" id="nlz" aria-hidden="true"><defs><linearGradient id="lzg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a66"/><stop offset="1" stop-color="#ff1f33"/></linearGradient></defs><line id="lzl2" x1="0" y1="0" x2="0" y2="0"/><line id="lzl" x1="0" y1="0" x2="0" y2="0"/><circle id="lzd" r="3.5" cx="0" cy="0"/><circle id="lzs" r="2.5" cx="0" cy="0"/></svg>
  <div class="nfs" id="nfs" aria-hidden="true"><i></i></div>
  <div class="nalt hit"><button type="button" id="nup" aria-label="طلوع">▲</button><button type="button" id="ndn" aria-label="نزول">▼</button></div>
 </div>
