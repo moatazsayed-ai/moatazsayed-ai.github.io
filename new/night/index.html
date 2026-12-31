@@ -431,15 +431,15 @@ body.ngt .nmap{opacity:1}
  body.ngt .ncard h3{font-size:17px!important}body.ngt .ncard .row button.g{white-space:nowrap}}
 
 /* cinematic side brief when the beam locks on a building */
-.nside{position:fixed;z-index:31;right:24px;top:92px;bottom:100px;width:340px;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;pointer-events:none;opacity:0;
+.nside{position:fixed;z-index:31;right:24px;top:92px;max-height:calc(100% - 192px);width:340px;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;pointer-events:none;opacity:0;
  transform:translateX(calc(100% + 40px));transition:transform .75s cubic-bezier(.16,1,.3,1),opacity .4s;
  background:linear-gradient(180deg,rgba(14,12,10,.86),rgba(8,8,12,.92));border:1px solid rgba(243,217,155,.28);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,236,200,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);direction:rtl}
 .nside.on{transform:none;opacity:1;pointer-events:auto}
 .nside .nsl{position:absolute;right:0;top:0;width:2px;height:0;background:linear-gradient(#f3d99b,#c9963f);transition:height .9s .15s cubic-bezier(.16,1,.3,1);z-index:2}
 .nside.on .nsl{height:100%}
-.nsm{position:relative;flex:1 1 auto;min-height:150px;overflow:hidden;background:#0b0a09}
-.nsm img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.14);filter:saturate(1.05) contrast(1.04);transition:transform 9s linear,opacity .6s;opacity:0}
-.nside.on .nsm img.ok{transform:scale(1.02);opacity:1}
+.nsm{position:relative;flex:0 1 auto;aspect-ratio:4/5;min-height:0;overflow:hidden;background:#0b0a09}
+.nsm img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);transition:transform 9s linear,opacity .6s;opacity:0}
+.nside.on .nsm img.ok{transform:scale(1);opacity:1}
 .nsm::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(8,8,12,.95));pointer-events:none}
 .nsrec{position:absolute;top:10px;left:12px;z-index:2;font:600 9.5px/1 "IBM Plex Mono",monospace;letter-spacing:.18em;color:#ffd9d4;direction:ltr;text-shadow:0 1px 6px #000}
 .nsrec b{color:#f3d99b;font-weight:600}
@@ -466,9 +466,9 @@ body.ngt .nmap{opacity:1}
 body.nside-on .ncard{opacity:0!important;pointer-events:none!important;transform:translate(-50%,-140%)!important}
 body.nside-on .nzone{opacity:0}
 @media (hover:none),(max-width:760px){
- .nside{right:10px;width:min(48vw,200px);top:84px;bottom:84px;border-radius:14px}
- body.pilot .nside{bottom:178px}
- .nsm{flex:1 1 auto;aspect-ratio:auto;min-height:90px}
+ .nside{right:10px;width:min(48vw,200px);top:84px;max-height:calc(100% - 168px);border-radius:14px}
+ body.pilot .nside{max-height:calc(100% - 262px)}
+ .nsm{aspect-ratio:1/1}
  .nsrec{font-size:7.5px;top:7px;left:8px;letter-spacing:.12em}
  .nsb{margin-top:-18px;padding:0 11px 11px}.nsb h4{font-size:17px;margin-top:5px}.nsb small{font-size:8px;letter-spacing:.2em}
  .nsk{font-size:10.5px}.nsd{font-size:11.5px;line-height:1.55;margin-top:6px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.nsr{display:none}
@@ -512,7 +512,7 @@ body.nside-on .nzone{opacity:0}
  <div class="ncard hit" id="ncard"><small id="nsc"></small><h3 id="nt"></h3><p id="nk"></p>
   <div class="row"><button type="button" id="nprev" aria-label="اللقطة اللي فاتت">◂</button><button type="button" class="g" id="nin">ادخل</button><button type="button" class="cut" id="ncut">CUT TO ▸</button></div></div>
  <div class="nstart hit" id="nstart">
-  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v20</span></div>
+  <div class="nbr"><div class="nbh"><b>● DRONE CTRL</b><span>LINK SECURE · CH 07 · v21</span></div>
    <small>MISSION BRIEF · ليلة تصوير</small><h1>إنت دلوقتي ماسك<br>درون التصوير.</h1>
    <ol><li>قدّامك كومباوند معتز الإبداعي، مقسوم <b>٤ أحياء</b>: الأفلام والإعلانات، المنتجات الرقمية، البراند والسوشيال، وساحة الاستوديو في النص.</li>
     <li>قرّب من أي مبنى: الكشاف هيقفل عليه، والمبنى يصحى ويوريك الشغل اللي جوّاه.</li>
@@ -1338,7 +1338,7 @@ function sideFill(b){const Z=ZB[b.id],k=TOUR.indexOf(B.indexOf(b));$('#nsz').tex
  const nano=b.id==='nano';$('#nsd').textContent=nano?'مشروع جديد تحت الإنشاء. التفاصيل قريبًا.':(b.what||(b.need&&b.got?`${b.need}. اللي اتسلّم: ${b.got}.`:b.need||''));
  $('#nsr').textContent=nano?'':(b.role?'الدور: '+b.role:'');$('#nstag').textContent=SIDE_ST[b.st]||'';$('#nscam').textContent='CAM '+String(k+1).padStart(2,'0');
  $('#nscut').textContent=k===TOUR.length-1?'الختام ✦':'CUT TO ▸';const bt=$('#nsin');bt.disabled=nano;bt.textContent=nano?'مقفول · قريبًا':(b.film?'شغّل الفيلم ◂':b.type==='app'?'ادخل المنتج ◂':b.type==='brand'?'ادخل البراند ◂':'ادخل المبنى ◂');
- const im=$('#nsimg');im.classList.remove('ok');if(nano){im.removeAttribute('src');return;}const src='../city/p/shots/'+b.id+'.jpg?v=logo1';im.onload=()=>im.classList.add('ok');im.src=src;if(im.complete&&im.naturalWidth)im.classList.add('ok');}
+ const src='p/shots/'+b.id+'.jpg?v=2';const FP={efham:'66% 50%',skawr:'66% 45%',aqar:'69% 48%',coffee:'44% 52%',dukhoon:'52% 55%',rasmeti:'64% 55%',badelha:'48% 60%',about:'37% 55%',order:'53% 52%'};['#nsimg'].forEach(q=>{const im=$(q);im.style.objectPosition=FP[b.id]||'50% 50%';im.classList.remove('ok');if(nano){im.removeAttribute('src');return;}im.onload=()=>im.classList.add('ok');im.src=src;if(im.complete&&im.naturalWidth)im.classList.add('ok');});}
 $('#nsin').onclick=()=>$('#nin').click();$('#nscut').onclick=()=>$('#ncut').click();
 function sideTick(now,dt){const want=state==='arr'&&now-arrT>650&&focusIdx>=0?B[focusIdx]:(state==='pilot'&&lockB&&shK>.7?lockB:null);
  if(want!==sideB){sideB=want;if(want){sideFill(want);}nside.classList.toggle('on',!!want);document.body.classList.toggle('nside-on',!!want);}
