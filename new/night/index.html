@@ -797,7 +797,7 @@ const tree=(x,z,s)=>{put(box(.22*s,1.1*s,.22*s,M.trunk,0),x,.55*s,z);const c=new
 {const g=new THREE.Group();
  const shell=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.4,8,40,1,false,0,Math.PI),M.dark);shell.rotation.z=Math.PI/2;shell.castShadow=shell.receiveShadow=true;put(shell,0,0,0,g);
  put(box(8,.5,6.8,M.dark,.1),0,.25,0,g);put(new THREE.Mesh(new THREE.CircleGeometry(3.4,40,0,Math.PI),M.stone),0,0,3.38,g);
- put(box(2.6,2.6,.12,M.warm,.04),0,1.3,3.42,g);put(imgScreen('../../img/moataz.jpg',1.6,2),2.25,1.4,3.43,g);put(sign('استوديو',3,.8),0,3.05,3.45,g);
+ put(box(2.6,2.6,.12,M.warm,.04),0,1.3,3.42,g);put(imgScreen('../../img/moataz-director.jpg',1.6,2),2.25,1.4,3.43,g);put(sign('استوديو',3,.8),0,3.05,3.45,g);
  put(box(.1,.1,6.8,M.goldLit,0),-4,.05,0,g);put(box(.1,.1,6.8,M.goldLit,0),4,.05,0,g);
  g.rotation.y=Math.PI;building('about',g,0,-17.5,[0,1.8,-20.9],[0,0,-1],1,.9);}
 
