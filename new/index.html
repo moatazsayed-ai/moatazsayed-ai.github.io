@@ -64,46 +64,6 @@ section{position:relative}
 .head{padding:clamp(100px,15vh,170px) 0 clamp(34px,5vh,56px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 60px;align-items:end}
 .head h2{margin:14px 0 0;font:800 clamp(34px,5vw,72px)/1.4 var(--disp)}
 .head p{margin:0;color:var(--mute);font-size:clamp(16px,1.35vw,18px)}
-/* case */
-.case .player{position:relative;border-radius:8px;overflow:hidden;background:#000;border:1px solid var(--line)}
-.case .player video{width:100%;aspect-ratio:21/9;object-fit:cover}
-.case .player .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(0deg,rgba(10,9,16,.6),transparent 60%);border:0;cursor:pointer;color:#fff}
-.case .player .play span{display:flex;align-items:center;gap:14px;font:600 17px var(--body)}
-.case .player .play i{width:76px;height:76px;border-radius:50%;background:var(--sig);display:grid;place-items:center;transition:transform .3s}
-.case .player .play:hover i{transform:scale(1.07)}
-.case .player.on .play{display:none}
-.brief-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(30px,4vw,48px);border-top:1px solid var(--line)}
-.brief-grid>div{padding:22px 0 0;padding-inline-end:28px}
-.brief-grid h3{margin:0 0 10px;font:500 14px var(--body);color:var(--sig)}
-.brief-grid p{margin:0;font-size:16px;color:rgba(241,236,227,.86)}
-.brief-grid ul{margin:0;padding:0;list-style:none;font-size:16px;color:rgba(241,236,227,.86)}
-.brief-grid li{padding:2px 0}.brief-grid li::before{content:"— ";color:var(--mute)}
-.stills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:clamp(30px,4vw,44px)}
-.stills img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
-.tagc{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--body);border:1px solid rgba(216,180,106,.6);border-radius:99px;padding:5px 12px;margin-top:18px}
-.tagc i{width:7px;height:7px;border-radius:50%;background:var(--sig)}
-/* services */
-.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.card{position:relative;background:var(--ink2);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
-.card .vid{position:relative;aspect-ratio:16/8;background:#000;overflow:hidden}
-.card .vid video,.card .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.card .vid.tall video,.card .vid.tall img{object-fit:contain;background:#0d0b12}
-.card .vid .ex{position:absolute;bottom:10px;right:12px;font:500 12px var(--body);background:rgba(10,9,16,.75);padding:4px 10px;border-radius:99px;color:var(--mute)}
-.card .in{padding:24px 26px 26px;display:flex;flex-direction:column}
-.card .no{font:500 12px var(--mono);color:var(--sig);direction:ltr;text-align:right}
-.card h3{margin:6px 0 8px;font:800 clamp(24px,2.2vw,32px)/1.45 var(--disp)}
-.card .for{font-size:15px;color:var(--mute);margin:0}
-.card ul{margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);list-style:none;display:grid;gap:6px;font-size:15.5px}
-.card li{display:flex;gap:10px}.card li::before{content:"";flex:none;width:6px;height:6px;margin-top:.7em;border-radius:50%;background:var(--sig)}
-.card .ord{margin-top:20px;align-self:flex-start;font:600 14px var(--body);color:var(--paper);text-decoration:none;border-bottom:1px solid var(--sig);padding-bottom:2px;background:none;border-top:0;border-inline:0;cursor:pointer}
-/* why */
-.why{background:var(--paper);color:var(--ink)}
-.why .head p,.why .kicker{color:rgba(10,9,16,.6)}.why .why-grid .n{color:#8A6A2E}.why .kicker::before{background:#8A6A2E}
-.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-bottom:clamp(90px,13vh,150px);border-top:1px solid rgba(10,9,16,.15)}
-.why-grid>div{padding:28px 0 26px;padding-inline-end:36px;border-bottom:1px solid rgba(10,9,16,.15)}
-.why-grid b{display:block;font:800 clamp(20px,1.8vw,25px)/1.45 var(--disp);margin-bottom:10px}
-.why-grid p{margin:0;font-size:16px;color:rgba(10,9,16,.72)}
-.why-grid .n{display:block;font:500 12px var(--mono);color:var(--sig);direction:ltr;text-align:right;margin-bottom:12px}
 /* work */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .filters button{background:none;border:1px solid var(--line);color:var(--mute);font:500 14px var(--body);padding:8px 16px;border-radius:99px;cursor:pointer}
@@ -211,11 +171,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .modal .x{position:fixed;z-index:2;background:var(--ink)}
 @media (max-width:640px){.modal img{max-height:58vh}.solid .hud .bl,.solid .hud .br{display:none}}
 .modal.pic img{display:block}.modal.pic video{display:none}
-/* city */
-.cityband{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--ink2);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:clamp(60px,9vh,100px)}
-.cityband img{width:100%;height:100%;min-height:300px;object-fit:cover}
-.cityband>div{padding:clamp(26px,4vw,56px);align-self:center}
-.cityband h2{margin:0 0 14px;font:800 clamp(28px,3.4vw,48px)/1.4 var(--disp)}.cityband p{margin:0 0 26px;color:var(--mute)}
 .w.two{grid-column:span 8}.w.two .vid img,.w.two:hover .vid img{transform:scale(1.75);transform-origin:0 45%}.w.two .vid{aspect-ratio:auto;height:100%}
 @media (max-width:980px){
  .w.two{grid-column:span 12}.w.two .vid{aspect-ratio:16/9;height:auto}
@@ -248,6 +203,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  .specs{gap:6px 16px;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.rec{animation:none}html{scroll-behavior:auto}}
+/* light layout */
+.sec{padding:clamp(72px,11vh,120px) 0 0}
+.sec h2{margin:0 0 clamp(24px,4vh,40px);font:800 clamp(30px,4vw,54px)/1.35 var(--disp)}
+.solid .hud .bl,.solid .hud .br{display:none}
+.work{gap:14px;padding:0}
+.w.wide,.w.two{grid-column:1/-1;grid-row:auto}.w.wide .vid,.w.two .vid{aspect-ratio:21/9;height:auto;min-height:0}
+.w .vid img{object-position:center}.w .meta h3{margin:0}
+.w.two .vid img,.w.two:hover .vid img{transform:none}
+.w:not(.wide):not(.two) .meta{position:static;padding:10px 2px 14px}.w:not(.wide):not(.two) .vid::after{content:none}
+.note{padding:0;margin:18px 0 0;font-size:14px}
+.shots{margin:0}.shots button{display:block;width:100%}
+.svc{background:var(--paper);color:var(--ink);margin-top:clamp(72px,11vh,120px);padding-bottom:clamp(72px,11vh,120px)}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,5vw,72px)}
+.list button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:76px;background:none;border:0;border-top:1px solid rgba(10,9,16,.18);color:inherit;font:800 clamp(20px,2vw,27px)/1.45 var(--disp);text-align:start;cursor:pointer;padding:12px 0}
+.list button::after{content:"+";font:300 28px/1 var(--mono);color:#8A6A2E}.list button:hover{color:#8A6A2E}
+.list :focus-visible{outline-color:#8A6A2E}
+.steps{margin-top:clamp(56px,8vh,90px)}.step h3{margin:8px 0 2px}
+.about{padding:0;grid-template-columns:minmax(0,3fr) minmax(0,8fr)}.about h2{margin:0 0 16px}
+.faq{padding:0}
+.order{margin-top:clamp(72px,11vh,120px);padding:clamp(72px,11vh,120px) 0 90px}.order h2{margin:0;font-size:clamp(34px,5vw,68px);line-height:1.35}
+form{margin-top:32px;max-width:860px;grid-template-columns:1fr}
+@media (max-width:980px){.w,.w.wide,.w.two{grid-row:auto}.w{grid-column:span 4}.about{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.about img{max-width:none}}@media (max-width:980px){.shots{margin-inline:calc(var(--pad)*-1)}.shots button{flex:0 0 min(58vw,250px)}.steps{gap:24px 14px}}
+@media (max-width:640px){.w{grid-column:span 6}.w.wide,.w.two{grid-column:1/-1}.w:not(.wide):not(.two) .vid{aspect-ratio:1}.w.wide .vid,.w.two .vid{aspect-ratio:16/10}.w:not(.wide):not(.two) .meta h3{font-size:17px}.work{gap:10px}
+ .list{grid-template-columns:1fr}.list button{min-height:64px}.steps{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}.about img{aspect-ratio:1;object-position:50% 15%}}
 </style>
 <script>/* analytics: paste your GoatCounter code between the quotes to switch it on (free, no cookies) */
 window.GC='';window.track=n=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:n,title:n,event:true});}catch(e){}};
@@ -256,10 +235,10 @@ if(window.GC){const s=document.createElement('script');s.async=true;s.dataset.go
 <body>
 <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="bar" aria-hidden="true"></div>
-<nav class="menu" id="menu" aria-label="القائمة"><a href="#work">الشغل</a><a href="#images">صور</a><a href="#services">الخدمات</a><a href="#process">طريقة الشغل</a><a href="#faq">أسئلة</a><a href="night/">مدينة معتز</a></nav>
+<nav class="menu" id="menu" aria-label="القائمة"><a href="#work">الشغل</a><a href="#services">الخدمات</a><a href="#about">عنّي</a><a href="night/">مدينة معتز</a></nav>
 <div class="hud">
   <div class="tl"><a class="brand" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="62" cy="40" r="25" fill="none" stroke="#F1ECE3" stroke-width="10"/><circle cx="62" cy="40" r="9" fill="#D8B46A"/><path d="M37 40 C37 66 28 82 10 88" fill="none" stroke="#F1ECE3" stroke-width="10" stroke-linecap="round"/></svg>معتز سيد</a></div>
-  <div class="tr"><nav><a href="#work">الشغل</a><a href="#images">صور</a><a href="#services">الخدمات</a><a href="#process">طريقة الشغل</a><a href="#faq">أسئلة</a><a href="night/">مدينة معتز</a></nav><a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a><a href="#order">ابدأ مشروعك</a><button class="mbtn" id="mbtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="menu"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 1h18M0 6h18M0 11h18" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+  <div class="tr"><nav><a href="#work">الشغل</a><a href="#services">الخدمات</a><a href="#about">عنّي</a><a href="night/">مدينة معتز</a></nav><a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a><a href="#order">ابدأ مشروعك</a><button class="mbtn" id="mbtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="menu"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 1h18M0 6h18M0 11h18" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
   <div class="bl"><span class="rec" aria-hidden="true"></span><span class="tc" id="tc">00:00:00:00</span></div>
   <div class="br chap" id="chap">المشهد ٠١ · البداية</div>
 </div>
@@ -271,226 +250,26 @@ if(window.GC){const s=document.createElement('script');s.async=true;s.dataset.go
   <div class="shade"></div>
   <div class="txt">
     <h1>براندك كله،<br><span>من الفيلم للتطبيق.</span></h1>
-    <p>أنا معتز سيد، مخرج إبداعي. بعمل أفلام وإعلانات UGC وصور حملات، وبصمّم مواقع وتطبيقات وبروتوتايب على Figma، لبراندات مصر والخليج.</p>
+    <p>أنا معتز سيد، مخرج إبداعي لبراندات مصر والخليج.</p>
     <div class="cta"><button class="btn" type="button" id="heroPlay"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg>شغّل الفيلم · ٥٩ ثانية</button><a class="btn ghost" href="#order">ابدأ مشروعك ←</a></div>
-    <div class="specs"><span>اللهجات: <b>مصري · سعودي · خليجي</b></span><span>المقاسات: <b class="mono">21:9 · 16:9 · 9:16 · 1:1</b></span><span>اللغات: <b>عربي وإنجليزي</b></span></div>
   </div>
 </section>
-
-<section class="case" id="case" data-chap="المشهد ٠٢ · شغل لعميل">
-  <div class="wrap">
-    <div class="head reveal">
-      <div><span class="kicker">شغل لعميل · Efham AI</span><h2>«حبًا في إفهم»<br>فيلم براند لجمهور مصر والخليج.</h2></div>
-      <p>منصة تعليم ذكاء اصطناعي عربية، جمهورها في مصر والخليج. كانت محتاجة فيلم يقول هي غيّرت إيه في حياة الناس، من غير ما يبقى شرح مميزات.</p>
-    </div>
-    <div class="player reveal" id="casePlayer">
-      <video src="../films/cin-efham-wm.mp4" poster="../films/cin-efham.jpg" playsinline preload="none" id="caseV"></video><script>(()=>{if(matchMedia("(max-width:900px),(hover:none)").matches){const v=document.getElementById("caseV");v.src="../films/cin-efham-wm-720.mp4";}})()</script>
-      <button class="play" type="button" aria-label="شغّل الفيلم"><span><i><svg width="22" height="22" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="#0A0910"/></svg></i>شغّل الفيلم بالصوت · ٥٩ ثانية</span></button>
-    </div>
-    <div class="brief-grid reveal">
-      <div><h3>السؤال</h3><p>إيه اللي إفهم غيّرته فعلًا؟</p></div>
-      <div><h3>الفكرة</h3><p>الذكاء الاصطناعي كان بيتكلم بلغة مش لغتنا… لحد ما إفهم فتحت الباب.</p></div>
-      <div><h3>الجمهور على الشاشة</h3><p>بنت مصرية وشاب سعودي. لما الباب بيتفتح، كل واحد بيسمع الذكاء الاصطناعي بلهجته.</p></div>
-      <div><h3>اتسلّم</h3><ul><li>فيلم ٥٩ ثانية بمقاس سينمائي</li><li>فويس أوفر مصري وسعودي</li><li>مزيكا معمولة للفيلم</li><li>موشن وجرافيك بهوية البراند</li></ul></div>
-    </div>
-    <div class="stills reveal"><img src="../img/efham-1.jpg" alt="" loading="lazy"><img src="../img/efham-2.jpg" alt="" loading="lazy"><img src="../img/efham-3.jpg" alt="" loading="lazy"><img src="../img/efham-4.jpg" alt="" loading="lazy"></div>
-  </div>
-</section>
-
-<section id="services" data-chap="المشهد ٠٣ · تطلب إيه">
-  <div class="wrap">
-    <div class="head reveal">
-      <div><span class="kicker">الخدمات</span><h2>تطلب مني إيه؟</h2></div>
-      <p>من الفيديو للموقع للتطبيق. كل حاجة بتبدأ بفكرة توافق عليها، وبتخلص بشغل جاهز للنشر أو للتنفيذ.</p>
-    </div>
-    <div class="svc">
-      <article class="card reveal"><div class="vid"><video data-src="pv/efham.mp4" poster="pv/efham.jpg" muted loop playsinline preload="none"></video><span class="ex">مثال: إفهم</span></div>
-        <div class="in"><span class="no">01</span><h3>فيلم براند</h3><p class="for">لما تكون عايز الناس تحس بالبراند قبل ما تفهمه: إطلاق هوية، رمضان والأعياد، أو فيلم «إحنا مين».</p>
-        <ul><li>فيلم من 45 لـ 90 ثانية</li><li>سكريبت بلهجة جمهورك</li><li>فويس أوفر ومزيكا معمولة للفيلم</li><li>نسخ أقصر للسوشيال</li></ul>
-        <button class="ord" type="button" data-pick="فيلم براند">اطلب فيلم براند</button></div></article>
-      <article class="card reveal"><div class="vid tall"><video data-src="pv/coffee.mp4" poster="pv/coffee.jpg" muted loop playsinline preload="none"></video><span class="ex">مثال: Concept Lab</span></div>
-        <div class="in"><span class="no">02</span><h3>إعلانات سوشيال وUGC</h3><p class="for">لما تكون عايز إعلانات تشتغل على ريلز وتيك توك وستوريز، وتجرّب أكتر من نسخة.</p>
-        <ul><li>فيديوهات رأسية بهوك في أول 3 ثواني</li><li>أكتر من هوك للفيديو الواحد عشان تختبر</li><li>أسلوب UGC أو سينمائي</li><li>حملة كاملة على فكرة واحدة: فيديو وبوستات وكاروسيل</li></ul>
-        <button class="ord" type="button" data-pick="إعلانات سوشيال">اطلب إعلانات سوشيال</button></div></article>
-      <article class="card reveal"><div class="vid"><video data-src="pv/skawr.mp4" poster="pv/skawr.jpg" muted loop playsinline preload="none"></video><span class="ex">مثال: SKAWR · شغل لعميل</span></div>
-        <div class="in"><span class="no">03</span><h3>فيلم إطلاق منتج أو تطبيق</h3><p class="for">لما يكون عندك منتج أو ميزة جديدة، ومحتاج الناس تفهمها في أقل من دقيقة.</p>
-        <ul><li>فيلم بيبدأ من مشكلة العميل وبيخلص بالحل</li><li>شاشات المنتج متحركة بشكل نضيف</li><li>نسخة عربي ونسخة إنجليزي</li><li>نسخ للمتاجر والإعلانات</li></ul>
-        <button class="ord" type="button" data-pick="فيلم إطلاق منتج">اطلب فيلم إطلاق</button></div></article>
-      <article class="card reveal"><div class="vid"><video data-src="pv/aqar.mp4" poster="pv/aqar.jpg" muted loop playsinline preload="none"></video><span class="ex">مثال: Concept Lab</span></div>
-        <div class="in"><span class="no">04</span><h3>شرح بالأرقام</h3><p class="for">لما تكون خدمتك محتاجة إقناع بالأرقام: عقارات، تمويل، اشتراكات، أو أي عرض فيه حسبة.</p>
-        <ul><li>موشن جرافيك بيخلّي الأرقام تحكي</li><li>فويس أوفر بلهجة جمهورك</li><li>بهوية البراند وألوانه</li><li>مقاس سينمائي ورأسي</li></ul>
-        <button class="ord" type="button" data-pick="شرح بالأرقام">اطلب فيديو شرح</button></div></article>
-      <article class="card reveal"><div class="vid"><img src="city/p/rasmeti-3-books-pricing.jpg" alt="موقع رسمتي" loading="lazy" style="object-position:top"><span class="ex">مثال: رسمتي · منتجي</span></div>
-        <div class="in"><span class="no">05</span><h3>موقع أو صفحة هبوط</h3><p class="for">لما تكون محتاج مكان يشرح اللي بتبيعه، ويخلّي الزائر يطلب أو يكلمك.</p>
-        <ul><li>موقع كامل أو صفحة لحملة واحدة</li><li>الكلام والتصميم مع بعض</li><li>عربي وإنجليزي</li><li>متظبط على الموبايل</li></ul>
-        <button class="ord" type="button" data-pick="موقع أو صفحة هبوط">اطلب موقع</button></div></article>
-      <article class="card reveal"><div class="vid"><img src="../img/badelha-63.jpg" alt="شاشة من تطبيق بادلها" loading="lazy"><span class="ex">مثال: بادلها · Concept Lab</span></div>
-        <div class="in"><span class="no">06</span><h3>تطبيق وبروتوتايب Figma</h3><p class="for">لما يكون عندك فكرة تطبيق، وعايز تشوفها وتجرّبها قبل ما تدفع في البرمجة.</p>
-        <ul><li>شاشات تطبيق موبايل أو ويب</li><li>بروتوتايب على Figma بتدوس عليه وتجرّبه</li><li>ملفات تصميم جاهزة للمبرمج</li><li>فيديو ديمو للتطبيق لو محتاجه</li></ul>
-        <button class="ord" type="button" data-pick="تطبيق أو بروتوتايب Figma">اطلب بروتوتايب</button></div></article>
-    </div>
-  </div>
-</section>
-
-<section class="why" id="why" data-chap="المشهد ٠٤ · ليه كده">
-  <div class="wrap">
-    <div class="head reveal">
-      <div><span class="kicker">ليه الإنتاج بالذكاء الاصطناعي</span><h2>نفس إحساس الفيلم.<br>من غير تعقيد التصوير.</h2></div>
-      <p>الفكرة والقصة والذوق شغل إنسان. الذكاء الاصطناعي بيشيل عنك الجزء التقيل في الإنتاج.</p>
-    </div>
-    <div class="why-grid reveal">
-      <div><span class="n">01</span><b>من غير يوم تصوير</b><p>مفيش لوكيشن ولا تصاريح ولا معدات ولا جدول ممثلين. المشهد بيتبني زي ما السكريبت عايزه.</p></div>
-      <div><span class="n">02</span><b>بتشوف الفيلم قبل ما يتعمل</b><p>الستوري بورد بيكون فريمات بشكل الفيلم النهائي، فبتوافق على حاجة شايفها، مش على وصف.</p></div>
-      <div><span class="n">03</span><b>بلهجة جمهورك</b><p>مصري، سعودي، خليجي. نفس الفيلم ممكن يتعمل بأكتر من لهجة لأكتر من سوق.</p></div>
-      <div><span class="n">04</span><b>كل المقاسات من إنتاج واحد</b><p>سينمائي لليوتيوب، رأسي لريلز وتيك توك، ومربع للبوستات، من غير ما تدفع إنتاج لكل مقاس.</p></div>
-      <div><span class="n">05</span><b>التعديل مش إعادة تصوير</b><p>عايز تغيّر مشهد أو جملة أو لبس؟ بيتعدّل المشهد ده بس، والباقي زي ما هو.</p></div>
-      <div><span class="n">06</span><b>مش باين إنه «مولَّد»</b><p>الهدف لقطة سينمائية بإضاءة وعدسة وإحساس، مش صورة لامعة باين عليها الذكاء الاصطناعي.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="work" data-chap="المشهد ٠٥ · الشغل">
-  <div class="wrap">
-    <div class="head reveal">
-      <div><span class="kicker">الشغل</span><h2>شوف بنفسك.</h2></div>
-      <p>إفهم وSKAWR شغل لعملاء. رسمتي ومدينة معتز مشاريعي أنا. والباقي من الـConcept Lab: أفكار عملتها كاملة من غير تكليف، بنفس مستوى شغل العملاء.</p>
-    </div>
-    <div class="filters reveal" id="filters">
-      <button class="on" data-f="all" type="button">الكل</button><button data-f="brand" type="button">أفلام براند</button><button data-f="social" type="button">سوشيال وUGC</button><button data-f="product" type="button">منتجات وتطبيقات</button><button data-f="web" type="button">مواقع</button><button data-f="id" type="button">هوية</button>
-    </div>
-    <div class="work" id="workGrid"></div>
-    <p class="note">مشاريع الـConcept Lab مبادرات شخصية ومش بتكليف من البراندات. الأسماء والعلامات التجارية ملك أصحابها.</p>
-  </div>
-</section>
-
-<section id="images" data-chap="المشهد ٠٦ · صور">
-  <div class="wrap">
-    <div class="head reveal" style="padding-top:0">
-      <div><span class="kicker">صور بالذكاء الاصطناعي</span><h2>لقطة واحدة تكفي.</h2></div>
-      <p>صور حملات ومنتجات بنفس طريقة الأفلام: فكرة الأول، وبعدها شخصية ومنتج ثابتين في كل مشهد.</p>
-    </div>
-    <div class="sub reveal"><h3>نفس الشخصية، خمس مشاهد</h3><p>الوش واللوجو ثابتين، والمكان والإضاءة بيتغيروا.</p></div>
-    <div class="shots reveal" id="people"></div>
-    <div class="sub reveal"><h3>بوستات وشاشات</h3><p>نفس الهوية من البوست لحد شاشة التطبيق.</p></div>
-    <div class="shots six reveal" id="posts"></div>
-    <p class="note" style="padding-bottom:22px">كل الصور هنا من Concept Lab لبراند Dancing Goat، من غير تكليف من البراند.</p>
-    <button class="btn ghost ord2" type="button" data-pick="صور حملات ومنتجات">اطلب صور لحملتك</button>
-    <div class="cityband reveal" id="city">
-      <img src="night/og.jpg" alt="مدينة ثلاثية الأبعاد بالليل، كل مبنى فيها مشروع" loading="lazy">
-      <div><h2>لفّ في الشغل بدرون.</h2><p>كل مشروع مبنى في مدينة ثلاثية الأبعاد. قرّب من المبنى، وهيفتحلك الشغل اللي جوّاه.</p><a class="btn" href="night/">ادخل مدينة معتز ←</a></div>
-    </div>
-  </div>
-</section>
-
-<section id="process" data-chap="المشهد ٠٧ · طريقة الشغل">
-  <div class="wrap">
-    <div class="head reveal">
-      <div><span class="kicker">طريقة الشغل</span><h2>أربع خطوات.<br>وإنت بتوافق في كل واحدة.</h2></div>
-      <p>جاي من خلفية إدارة مشاريع، فمفيش مفاجآت: بريف واضح، ومراحل مراجعة محددة، وما بنتقلش لخطوة قبل ما توافق على اللي قبلها.</p>
-    </div>
-    <div class="steps reveal">
-      <div class="step"><h3>البريف</h3><p>بنتكلم عن الهدف والجمهور والمنصة. وبترجعلك فكرة واتجاه وعرض سعر.</p><span class="you">الهدف، والجمهور، والمنصات.</span></div>
-      <div class="step"><h3>التصوّر</h3><p>للفيديو: سكريبت وستوري بورد بشكل الفيلم النهائي. للموقع والتطبيق: تصميم الشاشات على Figma.</p><span class="you">موافقة أو تعديلات.</span></div>
-      <div class="step"><h3>الإنتاج</h3><p>بنفّذ اللي وافقت عليه: مشاهد وصوت ومونتاج، أو صفحات وشاشات. وبتستلم أول نسخة كاملة.</p><span class="you">ملاحظاتك على النسخة الأولى.</span></div>
-      <div class="step"><h3>التسليم</h3><p>التعديلات، وبعدين الملفات النهائية بالشكل اللي اتفقنا عليه، جاهزة للنشر أو للتنفيذ.</p><span class="you">ولا حاجة. انشر.</span></div>
-    </div>
-    <div class="need reveal">
-      <h3>عشان نبدأ، ابعتلي اللي عندك من دول:</h3>
-      <ul><li>اللوجو والهوية (ألوان، خطوط)</li><li>صور المنتج أو شاشات التطبيق</li><li>الهدف من المشروع في جملة</li><li>المنصات والمقاسات</li><li>أي إعلان عجبك كمرجع</li><li>الميعاد اللي محتاج فيه الشغل</li></ul>
-    </div>
-  </div>
-</section>
-
-<section data-chap="المشهد ٠٨ · مين ورا الكاميرا">
-  <div class="wrap">
-    <div class="about reveal">
-      <img src="../img/moataz-director.jpg" alt="معتز سيد" loading="lazy">
-      <div>
-        <span class="kicker">مين ورا الكاميرا</span>
-        <h2>مخرج إبداعي<br>بعقلية مدير مشاريع.</h2>
-        <p>أنا معتز سيد، شغال من مصر مع براندات في مصر والخليج. جاي من خلفية في إدارة المشاريع، وده بيبان في كل مشروع، فيلم كان أو موقع أو تطبيق: بريف واضح، وخطة بمراحل مراجعة محددة، وسبب ورا كل قرار. الذكاء الاصطناعي أداة الإنتاج، لكن الفكرة والقصة والذوق شغلي أنا.</p>
-        <ul><li>بريف وتصوّر قبل أي تنفيذ</li><li>مراجعات في مراحل واضحة</li><li>تسليم جاهز للنشر أو للتنفيذ</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="faq" data-chap="المشهد ٠٩ · أسئلة">
-  <div class="wrap">
-    <div class="head reveal"><div><span class="kicker">أسئلة بتتسأل قبل أي مشروع</span><h2>قبل ما تسأل.</h2></div></div>
-    <div class="faq reveal">
-      <details><summary>الفيلم هيبان إنه معمول بالذكاء الاصطناعي؟</summary><p>الهدف إحساس سينمائي: عدسة وإضاءة وأداء طبيعي. وبنتفق على الأسلوب من الستوري بورد، فبتشوف شكل الفيلم قبل الإنتاج.</p></details>
-      <details><summary>ينفع منتجي الحقيقي يظهر في الفيلم؟</summary><p>أيوه. بنشتغل من صور منتجك وهويتك الحقيقية، وشاشات تطبيقك لو عندك تطبيق.</p></details>
-      <details><summary>ينفع أستخدم وش شخص حقيقي أو سفير للبراند؟</summary><p>بس بموافقة مكتوبة من الشخص نفسه. من غير كده الشخصيات بتبقى مولّدة ومش شبه حد حقيقي.</p></details>
-      <details><summary>التكلفة بكام؟</summary><p>حسب نوع المشروع وحجمه: مدة الفيلم وعدد النسخ، أو عدد صفحات الموقع وشاشات التطبيق. ابعت البريف، وهيرجعلك فكرة وخطة وعرض سعر واضح.</p></details>
-      <details><summary>بتعمل مواقع وتطبيقات كمان؟</summary><p>أيوه: مواقع وصفحات هبوط، وتصميم تطبيقات موبايل وويب، وبروتوتايب على Figma تجرّبه قبل البرمجة. شوف رسمتي وبادلها في الشغل فوق.</p></details>
-      <details><summary>بتشتغل مع براندات برّه مصر؟</summary><p>أيوه، الشغل كله أونلاين، مع براندات في مصر والخليج. والمراجعات بتتم على لينكات.</p></details>
-      <details><summary>ينفع الفيلم يبقى بالإنجليزي كمان؟</summary><p>أيوه. ينفع نسخة عربي ونسخة إنجليزي من نفس الفيلم، زي فيلم SKAWR في الشغل فوق.</p></details>
-      <details><summary>كام مرة أقدر أعدّل؟</summary><p>فيه مراحل مراجعة متفق عليها في كل خطوة: الفكرة، والسكريبت، والستوري بورد، والنسخة الأولى. وبنحددها في العرض من الأول.</p></details>
-      <details><summary>الملفات النهائية بتبقى بتاعتي؟</summary><p>بتستلم الملفات النهائية تنشرها في حملاتك على كل المنصات اللي اتفقنا عليها.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="order" id="order" data-chap="المشهد ١٠ · مشروعك">
-  <div class="wrap">
-    <span class="kicker reveal">ابدأ مشروعك</span>
-    <h2 class="reveal">مشروعك الجاي<br><span>يبدأ من هنا.</span></h2>
-    <p class="reveal">جاوب على كام سؤال، وهيتبعتلي البريف على واتساب منظّم، وأرجعلك بفكرة وخطة وعرض سعر.</p>
-    <form id="brief" class="reveal" novalidate>
-      <div class="f"><label for="bn">اسم البراند</label><input id="bn" name="brand" autocomplete="organization" placeholder="مثلًا: Dancing Goat"></div>
-      <div class="f"><label for="bw">الموقع أو الإنستجرام <small>(اختياري)</small></label><input id="bw" name="web" dir="ltr" placeholder="instagram.com/brand"></div>
-      <div class="f full"><span>مجال البيزنس</span><div class="chips" id="sector">
-        <label><input type="radio" name="sector" value="عقارات"><span>عقارات</span></label>
-        <label><input type="radio" name="sector" value="مطاعم وكافيهات"><span>مطاعم وكافيهات</span></label>
-        <label><input type="radio" name="sector" value="عيادات وتجميل"><span>عيادات وتجميل</span></label>
-        <label><input type="radio" name="sector" value="تطبيق أو منصة رقمية"><span>تطبيق أو منصة رقمية</span></label>
-        <label><input type="radio" name="sector" value="متجر أونلاين"><span>متجر أونلاين</span></label>
-        <label><input type="radio" name="sector" value="تعليم"><span>تعليم</span></label>
-        <label><input type="radio" name="sector" value="سياحة وفعاليات"><span>سياحة وفعاليات</span></label>
-        <label><input type="radio" name="sector" value="مجال تاني"><span>مجال تاني</span></label>
-      </div></div>
-      <div class="f full"><span>محتاج إيه؟</span><div class="chips" id="type">
-        <label><input type="checkbox" value="فيلم براند"><span>فيلم براند</span></label>
-        <label><input type="checkbox" value="إعلانات سوشيال"><span>إعلانات سوشيال وUGC</span></label>
-        <label><input type="checkbox" value="فيلم إطلاق منتج"><span>فيلم إطلاق منتج أو تطبيق</span></label>
-        <label><input type="checkbox" value="شرح بالأرقام"><span>شرح بالأرقام</span></label>
-        <label><input type="checkbox" value="حملة رمضان أو مناسبة"><span>حملة رمضان أو مناسبة</span></label>
-        <label><input type="checkbox" value="صور حملات ومنتجات"><span>صور حملات ومنتجات</span></label>
-        <label><input type="checkbox" value="موقع أو صفحة هبوط"><span>موقع أو صفحة هبوط</span></label>
-        <label><input type="checkbox" value="تطبيق أو بروتوتايب Figma"><span>تطبيق أو بروتوتايب Figma</span></label>
-        <label><input type="checkbox" value="هوية براند"><span>هوية براند</span></label>
-      </div></div>
-      <div class="f full"><span>هينزل فين؟</span><div class="chips" id="where">
-        <label><input type="checkbox" value="ريلز وتيك توك 9:16"><span>ريلز وتيك توك · 9:16</span></label>
-        <label><input type="checkbox" value="يوتيوب وشاشات 16:9"><span>يوتيوب وشاشات · 16:9</span></label>
-        <label><input type="checkbox" value="سينمائي 21:9"><span>سينمائي · 21:9</span></label>
-        <label><input type="checkbox" value="بوستات 1:1 و4:5"><span>بوستات · 1:1 و4:5</span></label>
-      </div></div>
-      <div class="f"><span>اللهجة</span><div class="chips" id="dialect">
-        <label><input type="checkbox" value="مصري"><span>مصري</span></label>
-        <label><input type="checkbox" value="سعودي"><span>سعودي</span></label>
-        <label><input type="checkbox" value="خليجي"><span>خليجي</span></label>
-        <label><input type="checkbox" value="إنجليزي"><span>إنجليزي</span></label>
-      </div></div>
-      <div class="f"><span>محتاجه إمتى؟</span><div class="chips" id="when">
+<section class="sec" id="work"><div class="wrap"><h2>الشغل</h2><div class="work" id="workGrid"></div><p class="note">إفهم وSKAWR شغل لعملاء، ورسمتي والمدينة مشاريعي. الباقي Concept: أفكار من غير تكليف من البراندات.</p></div></section>
+<section class="sec" id="images"><div class="wrap"><h2>صور بالذكاء الاصطناعي</h2><div class="shots" id="people"></div><p class="note">شخصية واحدة في خمس مشاهد · Concept لبراند Dancing Goat</p></div></section>
+<section class="sec svc" id="services"><div class="wrap"><h2>تطلب إيه؟</h2><div class="list"><button class="ord" type="button" data-pick="فيلم براند">فيلم براند</button><button class="ord" type="button" data-pick="إعلانات سوشيال">إعلانات سوشيال وUGC</button><button class="ord" type="button" data-pick="فيلم إطلاق منتج">فيلم إطلاق أو شرح</button><button class="ord" type="button" data-pick="صور حملات ومنتجات">صور حملات ومنتجات</button><button class="ord" type="button" data-pick="موقع أو صفحة هبوط">موقع أو صفحة هبوط</button><button class="ord" type="button" data-pick="تطبيق أو بروتوتايب Figma">تطبيق وبروتوتايب Figma</button></div></div></section>
+<section class="sec" id="about"><div class="wrap"><div class="about"><img src="../img/moataz-director.jpg" alt="معتز سيد" loading="lazy"><div><h2>مخرج إبداعي<br>بعقلية مدير مشاريع.</h2><p>بريف واضح، ومراجعات محددة، وسبب ورا كل قرار. الذكاء الاصطناعي أداة الإنتاج، والفكرة والذوق شغلي أنا.</p></div></div>
+<div class="steps"><div class="step"><h3>البريف</h3><p>هدفك وجمهورك.</p></div><div class="step"><h3>التصوّر</h3><p>تشوفه وتوافق عليه.</p></div><div class="step"><h3>التنفيذ</h3><p>أول نسخة كاملة.</p></div><div class="step"><h3>التسليم</h3><p>ملفات جاهزة.</p></div></div></div></section>
+<section class="sec" id="faq"><div class="wrap"><h2>أسئلة</h2><div class="faq"><details><summary>التكلفة بكام؟</summary><p>حسب نوع المشروع وحجمه: مدة الفيلم وعدد النسخ، أو عدد صفحات الموقع وشاشات التطبيق. ابعت البريف، وهيرجعلك فكرة وخطة وعرض سعر واضح.</p></details><details><summary>ينفع منتجي الحقيقي يظهر في الفيلم؟</summary><p>أيوه. بنشتغل من صور منتجك وهويتك الحقيقية، وشاشات تطبيقك لو عندك تطبيق.</p></details><details><summary>كام مرة أقدر أعدّل؟</summary><p>فيه مراحل مراجعة متفق عليها في كل خطوة: الفكرة، والسكريبت، والستوري بورد، والنسخة الأولى. وبنحددها في العرض من الأول.</p></details><details><summary>الملفات النهائية بتبقى بتاعتي؟</summary><p>بتستلم الملفات النهائية تنشرها في حملاتك على كل المنصات اللي اتفقنا عليها.</p></details></div></div></section>
+<section class="order" id="order"><div class="wrap"><h2>ابدأ مشروعك</h2>
+<form id="brief"><div class="f"><label for="bn">اسم البراند</label><input id="bn" type="text" autocomplete="organization"></div>
+<div class="f"><span>محتاج إيه؟</span><div class="chips" id="type"><label><input type="checkbox" value="فيلم براند"><span>فيلم براند</span></label><label><input type="checkbox" value="إعلانات سوشيال"><span>إعلانات سوشيال وUGC</span></label><label><input type="checkbox" value="فيلم إطلاق منتج"><span>فيلم إطلاق أو شرح</span></label><label><input type="checkbox" value="صور حملات ومنتجات"><span>صور حملات ومنتجات</span></label><label><input type="checkbox" value="موقع أو صفحة هبوط"><span>موقع أو صفحة هبوط</span></label><label><input type="checkbox" value="تطبيق أو بروتوتايب Figma"><span>تطبيق وبروتوتايب Figma</span></label><label><input type="checkbox" value="هوية براند"><span>هوية براند</span></label></div></div>
+<div class="f"><span>محتاجه إمتى؟</span><div class="chips" id="when">
         <label><input type="radio" name="when" value="الشهر ده"><span>الشهر ده</span></label>
         <label><input type="radio" name="when" value="خلال شهرين"><span>خلال شهرين</span></label>
         <label><input type="radio" name="when" value="لسه بخطط"><span>لسه بخطط</span></label>
       </div></div>
-      <div class="f full"><span>الميزانية التقريبية <small>(بتساعدني أقترح الأنسب ليك)</small></span><div class="chips" id="budget">
-        <label><input type="radio" name="budget" value="أقل من 500$"><span>أقل من 500$</span></label>
-        <label><input type="radio" name="budget" value="500$ – 1,500$"><span dir="ltr">$500 – $1,500</span></label>
-        <label><input type="radio" name="budget" value="1,500$ – 4,000$"><span dir="ltr">$1,500 – $4,000</span></label>
-        <label><input type="radio" name="budget" value="أكتر من 4,000$"><span>أكتر من 4,000$</span></label>
-        <label><input type="radio" name="budget" value="لسه مش محددة"><span>لسه مش محددة</span></label>
-      </div></div>
-      <div class="f full"><label for="bg">الهدف من المشروع في جملة</label><textarea id="bg" name="goal" placeholder="مثلًا: عايزين الناس تحمّل التطبيق في رمضان، والجمهور شباب في السعودية."></textarea></div>
-      <div class="sendrow"><small>هيفتح واتساب والرسالة جاهزة. إنت اللي بتدوس إرسال.</small><button class="btn" type="submit">ابعت البريف على واتساب ←</button></div>
-    </form>
-    <p class="alt reveal">أو كلمني مباشرة: <a href="https://wa.me/201005134040" dir="ltr">+20 100 513 4040</a> · <a href="mailto:moataz.sayed1@gmail.com">moataz.sayed1@gmail.com</a></p>
-  </div>
-</section>
+<div class="f"><label for="bg">احكيلي في جملة</label><textarea id="bg"></textarea></div>
+<div class="sendrow"><small>هيفتح واتساب والرسالة جاهزة. إنت اللي بتدوس إرسال.</small><button class="btn" type="submit">ابعت البريف على واتساب ←</button></div></form><p class="alt">أو كلمني مباشرة: <a href="https://wa.me/201005134040" dir="ltr">+20 100 513 4040</a> · <a href="mailto:moataz.sayed1@gmail.com">moataz.sayed1@gmail.com</a></p></div></section>
 </main>
 
 <footer><div class="wrap"><span>© 2026 معتز سيد · مخرج إبداعي</span><span>أفلام · UGC · صور · هوية · مواقع · تطبيقات</span></div></footer>
@@ -512,27 +291,22 @@ const WORK=[
   s:'فيديو بيشرح منصة عقارات بالأرقام: إزاي تخرج من شقة بالتقسيط من غير ما تخسر فلوسك، على فويس أوفر مصري.'},
  {t:'بادلها',c:'ديمو تطبيق · فويس أوفر مصري',f:'product',v:'../films/cin-badelha.mp4',p:'pv/badelha.mp4',img:'pv/badelha.jpg',d:'1:26',
   s:'تطبيق حجز ملاعب بادل في مصر: فيديو ديمو بيشرح التطبيق خطوة بخطوة، من اختيار الملعب لحد الدفع.'},
- {t:'رسمتي',c:'موقع ومنتج · rasmetikids.com',f:'web',own:1,pic:'city/p/rasmeti-3-books-pricing.jpg',d:'WEB',url:'https://rasmetikids.com',ul:'افتح رسمتي ↗',
+ {t:'رسمتي',c:'موقع ومنتج · rasmetikids.com',f:'web',own:1,pic:'city/p/rasmeti-3-books-pricing.jpg',th:'night/p/shots/rasmeti.jpg',d:'WEB',url:'https://rasmetikids.com',ul:'افتح رسمتي ↗',
   s:'كتب تلوين وتعليم بطلها الطفل نفسه. فكرة المنتج والتصميم وبناء الموقع، بالعربي والإنجليزي.'},
- {t:'بيت دخون',c:'هوية براند · بخور سعودي',f:'id',pic:'city/p/dukhoon-identity.jpg',d:'BRAND',
+ {t:'بيت دخون',c:'هوية براند · بخور سعودي',f:'id',pic:'city/p/dukhoon-identity.jpg',th:'night/p/shots/dukhoon.jpg',d:'BRAND',
   s:'براند كامل لعميل افتراضي: الاسم والتموضع واللوجو والألوان ودليل الأسلوب، وبعدها البوستات والإعلانات.'},
- {t:'مدينة معتز',two:1,c:'موقع تفاعلي ثلاثي الأبعاد',f:'web',own:1,pic:'night/og.jpg',d:'3D WEB',url:'night/',ul:'ادخل المدينة ←',
+ {t:'مدينة معتز',two:1,c:'موقع تفاعلي ثلاثي الأبعاد',f:'web',own:1,pic:'city/p/city-real.jpg',th:'city/p/city-real.jpg',d:'3D WEB',url:'night/',ul:'ادخل المدينة ←',
   s:'بورتفوليو بتسوق فيه درون بين المباني، وكل مبنى مشروع.'}
 ];
+const K=['فيلم براند', 'حملة سوشيال', 'فيلم إطلاق', 'شرح بالأرقام', 'تطبيق', 'موقع', 'هوية براند', 'موقع ثلاثي الأبعاد'];
 $('#workGrid').innerHTML=WORK.map((w,i)=>`<button class="w${w.wide?' wide':''}${w.two?' two':''}" type="button" data-i="${i}" data-f="${w.f}">
- <div class="vid">${w.pic?`<img src="${w.pic}" alt="" loading="lazy" style="object-position:top">`:`<video data-src="${w.p}" poster="${w.img}" muted loop playsinline preload="none"></video>`}</div>
- <span class="pill${w.client?' c':''}">${w.client?'شغل لعميل':w.own?'مشروعي':'Concept Lab'}</span><span class="dur">${w.d}</span>
- <div class="meta"><small>${w.c}</small><h3>${w.t}</h3></div></button>`).join('');
-$$('#filters button').forEach(b=>b.addEventListener('click',()=>{
-  $$('#filters button').forEach(x=>x.classList.toggle('on',x===b));
-  $$('.w').forEach(w=>{const show=b.dataset.f==='all'||w.dataset.f===b.dataset.f; w.hidden=!show; w.classList.toggle('wide',show&&b.dataset.f==='all'&&WORK[w.dataset.i].wide);w.classList.toggle('two',show&&b.dataset.f==='all'&&!!WORK[w.dataset.i].two);});
-}));
+ <div class="vid">${w.pic?`<img src="${w.th}" alt="" loading="lazy">`:`<video data-src="${w.p}" poster="${w.img}" muted loop playsinline preload="none"></video>`}</div>
+ <div class="meta"><small>${K[i]}</small><h3>${w.t}</h3></div></button>`).join('');
 const mv=$('#mv'),mi=$('#mi');
 /* images */
 const PEOPLE=[['dg-beach','على البحر، الصبح'],['dg-cafe','جوه الكافيه'],['dg-pickup','الاستلام من الشباك'],['cm-pickup','يوم شتا في المدينة'],['dg-flash','بالليل جنب العربية']];
-const POSTS=[['dg-rain','بوست يوم مطر'],['dg-study','موسم المذاكرة'],['cm-moods','كروت المودز'],['cm-app','شاشة النتيجة في التطبيق']];
-const shot=x=>`<button type="button" data-n="${x[0]}" data-t="${x[1]}"><i><img src="../img/${x[0]}.jpg" alt="${x[1]}" loading="lazy"></i><span>${x[1]}</span></button>`;
-$('#people').innerHTML=PEOPLE.map(shot).join('');$('#posts').innerHTML=POSTS.map(shot).join('');
+const shot=x=>`<button type="button" data-n="${x[0]}" data-t="${x[1]}"><i><img src="../img/${x[0]}.jpg" alt="${x[1]}" loading="lazy"></i></button>`;
+$('#people').innerHTML=PEOPLE.map(shot).join('');
 $$('.shots button').forEach(b=>b.addEventListener('click',()=>{mi.src='../img/'+b.dataset.n+'.jpg';mi.alt=b.dataset.t;$('#ml').hidden=true;$('#mt').textContent=b.dataset.t;$('#md').textContent='Dancing Goat · Concept Lab · صورة بالذكاء الاصطناعي';$('#modal').classList.add('on','pic');}));
 $('#heroPlay').addEventListener('click',()=>{window.track&&track('film/hero');$('.w').click();});
 /* phone menu */
@@ -544,15 +318,13 @@ const closeM=()=>{mv.pause();mv.removeAttribute('src');mv.load();$('#modal').cla
 $('#close').addEventListener('click',closeM);$('#mo').addEventListener('click',closeM);
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM();});
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();setMenu(false);}});
-/* case player */
-$('#casePlayer .play').addEventListener('click',()=>{window.track&&track('film/efham');const v=$('#caseV');v.controls=true;$('#casePlayer').classList.add('on');v.play().catch(()=>{});});
 /* service → brief */
-$$('.ord,.ord2').forEach(b=>b.addEventListener('click',()=>{$$('#type input').forEach(i=>{if(i.value===b.dataset.pick)i.checked=true;});$('#order').scrollIntoView({behavior:'smooth'});}));
+$$('.ord').forEach(b=>b.addEventListener('click',()=>{$$('#type input').forEach(i=>{if(i.value===b.dataset.pick)i.checked=true;});$('#order').scrollIntoView({behavior:'smooth'});}));
 /* brief → whatsapp */
 $('#brief').addEventListener('submit',e=>{
   e.preventDefault();window.track&&track('brief/whatsapp');
   const vals=id=>$$('#'+id+' input:checked').map(i=>i.value).join('، ');
-  const L=[['البراند',$('#bn').value.trim()],['الموقع',$('#bw').value.trim()],['المجال',vals('sector')],['محتاج',vals('type')],['هينزل على',vals('where')],['اللهجة',vals('dialect')],['الميعاد',vals('when')],['الميزانية',vals('budget')],['الهدف',$('#bg').value.trim()]].filter(x=>x[1]);
+  const L=[['البراند',$('#bn').value.trim()],['محتاج',vals('type')],['الميعاد',vals('when')],['الفكرة',$('#bg').value.trim()]].filter(x=>x[1]);
   const msg='أهلاً معتز، ده بريف مشروع من موقعك:\n'+(L.length?L.map(x=>'• '+x[0]+': '+x[1]).join('\n'):'عايز أتكلم معاك في مشروع.');
   window.open('https://wa.me/201005134040?text='+encodeURIComponent(msg),'_blank','noopener');
 });
@@ -562,11 +334,10 @@ $$('video[data-src]').forEach(v=>io.observe(v));
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}}),{threshold:.1});
 $$('.reveal').forEach(el=>ro.observe(el));
 /* HUD: timecode + scene */
-const tc=$('#tc'),chap=$('#chap'),secs=$$('[data-chap]'),FPS=25,RUN=150,p2=n=>String(n).padStart(2,'0');
+const tc=$('#tc'),FPS=25,RUN=150,p2=n=>String(n).padStart(2,'0');
 const onS=()=>{const max=document.documentElement.scrollHeight-innerHeight,f=Math.round(Math.min(1,scrollY/Math.max(1,max))*RUN*FPS);
   tc.textContent=`00:${p2(Math.floor(f/FPS/60))}:${p2(Math.floor(f/FPS)%60)}:${p2(f%FPS)}`;
-  let c=secs[0];for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.5)c=s;chap.textContent=c.dataset.chap;
-  const H=document.documentElement.classList,w=$('#why').getBoundingClientRect(),y=innerHeight-28;H.toggle('solid',scrollY>40||menu.classList.contains('on'));H.toggle('onpaper',w.top<y&&w.bottom>y);};
+    const H=document.documentElement.classList;H.toggle('solid',scrollY>40||menu.classList.contains('on'));};
 addEventListener('scroll',onS,{passive:true});onS();
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){const h=$('#heroV');h.removeAttribute('autoplay');h.pause();}
 </script>
